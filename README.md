@@ -210,6 +210,7 @@ Same pattern as your other PMR tools:
 
 - **The homepage link is `target="_top"`.** Without it, clicking `postmillenniumrenaissance.com` in the top right loads your whole site *inside* the tool's own embed frame, with no way back out. This is easy to break by accident and invisible until someone clicks it on the live site.
 - **Deep links can be handed in from the wrapper page.** A `#co` on the outer page's URL can never be read from inside a cross-origin iframe. The tool now listens for a `postMessage` of the shape `{type:'pmr-hash', hash:'#co'}` and switches to that region — but only from `postmillenniumrenaissance.com`, checked against an allowlist. The wrapper page can either post that message or just append the hash to the iframe `src`; either works.
+- **The view is reported back out.** On every view change the tool posts `{type:'pmr-hash-set', hash}` to its parent, and the wrapper writes it into its own address bar, so a copied link reopens that view. Tabs are not in the hash (switching tabs does not rewrite it), so the link opens a region, not a tab.
 
 ### Social previews
 
