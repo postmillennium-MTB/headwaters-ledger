@@ -72,6 +72,11 @@
      browser chrome and native form controls (the flow slider) match the page. -->
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E8E2CC">
+<!-- The page readers should find is the wrapper on postmillenniumrenaissance.com. These two keep
+     this GitHub Pages copy out of Google's results while still letting Google index its text as
+     part of a page that iframes it. noindex ALONE would block both, so never drop the second value.
+     Google only: other search engines ignore this tag. -->
+<meta name="googlebot" content="noindex,indexifembedded">
 <link rel="icon" href="favicon.ico">
 <link rel="icon" type="image/png" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4731,7 +4736,7 @@
       '<div class="filters" role="group" aria-label="Filter agreements">' +
         '<button class="filter active" data-f="all">All agreements</button>' +
         '<button class="filter" data-f="perp">Perpetual</button>' +
-        '<button class="filter" data-f="exp">Temporary / in limbo</button>' +
+        '<button class="filter" data-f="exp">Ends or in limbo</button>' +
       '</div><div class="cards" id="cardGrid"></div>';
   }
   function thirdPanel(st){ return THIRD_TAB[st.thirdTab.type].render(st); }
@@ -4897,7 +4902,7 @@
       if (!grid.children.length){
         var empty = document.createElement('div');
         empty.className = 'card';
-        empty.innerHTML = '<h3>Nothing temporary here</h3><p>None of the agreements listed for ' + st.name + ' has an end date or is in limbo. For what is still being argued over, see the \u201c' + thirdTabLabel(st) + '\u201d tab.</p><span class="badge perp">No end dates</span>';
+        empty.innerHTML = '<h3>Nothing ending or in limbo</h3><p>None of the agreements listed for ' + st.name + ' has an end date or is in limbo. For what is still being argued over, see the \u201c' + thirdTabLabel(st) + '\u201d tab.</p><span class="badge perp">No end dates</span>';
         grid.appendChild(empty);
       }
       linkTerms(grid.closest('.panel'));
@@ -5260,6 +5265,12 @@
       '<p class="thesis">The map tells you where the water goes one region at a time. This is the same six regions in one table — sort any column to see who keeps the most, who signed the most paperwork, and whose storage is oldest.</p>' +
       '<div id="cmpHolder">' + compareBody() + '</div>' +
       '<p class="pie-note" style="margin-top:12px">† Annual flow figures are rough averages, not gauge readings, and are not all measured the same way — British Columbia’s ~200 MAF counts the full discharge of rivers that mostly never leave the province, while Colorado’s ~14 MAF is water that is almost entirely spoken for by somebody downstream. Compare the shares with confidence; compare the totals with care.</p>' +
+      /* The home chart and this table answer different questions, so say which this one is. The
+         example figure is computed, so it cannot drift from the chart. */
+      '<p class="pie-note">“Annual flow” here is everything that leaves a region, including water that arrived from a neighbor. ' +
+        'The <a href="#home" style="color:var(--river)">home-page chart</a> subtracts those arrivals, so its figures are smaller ' +
+        '(about ' + Math.round(addedFlows('bc').reduce(function(a, f){ return a + f.maf; }, 0)) + ' MAF for British Columbia, against ~' +
+        regionTotalMaf('bc') + ' here).</p>' +
       '<p class="pie-note">“Stays home” is the share of each region’s own flow used there rather than leaving. “Heads for ocean, bay or lake” is everything else — the two columns add to 100% — and counts the Gulf of Mexico, Hudson Bay, the Gulf of California and the Great Salt Lake alongside the open oceans. It is where the water is headed, not proof it arrives: most of Colorado’s Gulf of California share is used up before it reaches the sea. “Reservoirs” counts only the major storage entered in the Ledger so far — British Columbia and Alberta are not yet populated, so their row reads <i>not yet added</i> rather than zero.</p>';
     document.getElementById('backBtn').addEventListener('click', function(){ go('home'); });
     wireCompare();
