@@ -45,7 +45,7 @@
     · flowSvg() / flowList() ..... desktop diagram + mobile stacked list
     · THE GLOBE .................. topoDecode(), the orthographic projection, and
                                    globeCardHtml()/wireGlobe() — the home-page card
-    · THIRD_TAB registry ......... 'crisis' (Colorado countdown) vs 'stakes'
+    · THIRD_TAB registry ......... 'crisis' (Colorado countdown, then status board) vs 'stakes'
     · TABS registry .............. the five per-region tabs
     · renderState() .............. builds and wires a region page
     · route() / go() ............. hash router (real back-button support)
@@ -524,7 +524,7 @@
   }
   .badge.perp{background:var(--badge-perp-bg);color:var(--river-deep)}
   .badge.exp{background:var(--badge-exp-bg);color:var(--canyon)}
-  .badge.none{background:var(--paper);border:1px dashed var(--ink-soft);color:var(--ink-soft)}
+  .badge.none,.badge.ended{background:var(--paper);border:1px dashed var(--ink-soft);color:var(--ink-soft)}
   [data-theme$="-night"] .badge.perp{color:var(--river)}
 
   /* CRISIS / STAKES */
@@ -543,6 +543,24 @@
     font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;
     font-weight:700;color:var(--ink-soft);display:block;margin-bottom:5px;
   }
+  /* STATUS BOARD: replaces the countdown cards once every deadline has passed. Each state is a word
+     AND an icon (lapsed rules also get a dashed edge), so none of it rides on color alone. */
+  .board{margin-bottom:22px}
+  .board h3{font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
+  .board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .rule{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--river);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow)}
+  .rule.lapsed{border-top:5px dashed var(--ink-soft);box-shadow:none}
+  .rule h4{font-size:var(--fs-base);line-height:1.25;margin:8px 0 4px}
+  .rule .until{font-family:var(--font-label);font-size:1.2rem;font-weight:700;color:var(--ink)}
+  .rule.lapsed .until{color:var(--ink-soft)}
+  .rule p,.court-note p{font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.45;margin-top:4px}
+  .rule-flags{display:flex;flex-wrap:wrap;gap:6px}
+  .flag{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-label);font-size:var(--fs-min);font-weight:700;letter-spacing:var(--track-md);text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:3px 9px;color:var(--river)}
+  .flag svg{width:14px;height:14px;flex:none}
+  .flag.lapsed{color:var(--ink-soft)}
+  .flag.court{color:var(--canyon)}
+  .court-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--canyon);border-radius:0 var(--r-md) var(--r-md) 0;padding:14px 16px;margin-top:14px}
+
   .timeline{list-style:none;border-left:2.5px solid var(--line);margin:8px 0 26px 8px;padding-left:20px}
   .timeline li{position:relative;padding:0 0 16px}
   .timeline li::before{
@@ -977,10 +995,12 @@
   [data-theme^="poster"] .ls-l{margin-inline:auto}
   [data-theme^="poster"] .ls-jump{justify-self:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 
-  /* Phone flow diagram replaces the plain stacked bar on narrow screens (the desktop Sankey takes over at 700px). */
+  /* Phone flow diagram replaces the plain stacked bar on narrow screens (the desktop Sankey takes over at 700px).
+     The hide is scoped to the continental card ON PURPOSE. Only that card has a phone diagram; on a region
+     page the stacked bar is the one flow chart a phone gets, and an unscoped rule left all six blank. */
   .sankey-phone{display:block}
   .sankey-phone .stack-note{margin-top:6px}
-  .stackbar,.stack-note.bar-note{display:none}
+  .cont-card .stackbar,.cont-card .stack-note.bar-note{display:none}
   @media(min-width:700px){.sankey-phone{display:none}}
 
   /* Intro paragraph: upright and full-strength ink (it was gray italic, a stock editorial tell). The bold
@@ -1075,7 +1095,7 @@
   </div>
   <footer>
     <h4>Data notes &amp; confidence</h4>
-    <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket. Columbia River Treaty status from the U.S. State Department and Province of B.C.</p>
+    <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket and its August 2026 Record of Decision; Minute 334 from the International Boundary and Water Commission's announcement; lawsuit dates from the State of Nevada, the Central Arizona Project and news coverage. Columbia River Treaty status from the U.S. State Department and Province of B.C.</p>
     <p><b>Estimates (†):</b> flow averages, aquifer-volume comparisons, and "longest undammed river" style superlatives are widely cited figures that vary by source and measurement method. Percentage splits within tributary compacts are summarized, not quoted. The flow charts are rough proportions assembled from state and provincial water plans plus long-term gauge averages, rounded to whole percents — reliable as shares, not as gauge readings, and annual totals swing enormously between wet and dry years.</p>
     <p><b>Not legal advice:</b> built by a trail advocate, not a water attorney. The Law of the River keeps actual water attorneys extremely busy.</p>
     <!-- Filled from LAST_REVIEWED in the constants block. A tool whose subject is a set
@@ -1096,7 +1116,7 @@
   /* BUMP THIS ON EVERY CONTENT EDIT. It is the only place the freshness date is written,
      and it prints in the footer. This tool's whole subject is expiring paperwork, so a
      page with no visible review date reads as abandoned regardless of how current it is. */
-  var LAST_REVIEWED = 'September 2026';
+  var LAST_REVIEWED = 'December 2026';
 
   /* ==== THEMES REGISTRY \u2014 the single source of truth for every color theme. =====
      TO ADD A THEME: add ONE entry here, then add ONE matching CSS block up in the
@@ -1157,12 +1177,14 @@
                                  A region with no own-use slice (BC, whose consumptive
                                  use is under 1%) simply has no flagged slice and is
                                  rendered as "<1%".
-       compactsSub, compacts[]   {yr, name, states[], kind:'perp'|'exp'|'none', text} for the Agreements tab
+       compactsSub, compacts[]   {yr, name, states[], kind:'perp'|'exp'|'none', ends?, text} for the Agreements tab.
+                                 ends is an ISO date; once it has passed, the card reads "Lapsed".
        thirdTab{type,label,labelAfter?}   type is a key into THIRD_TAB below ('crisis' or 'stakes').
                                  label is the tab button text; a 'crisis' region can also
                                  give labelAfter, used once every dated target has passed
                                  so the tab stops advertising a countdown that is over.
-       crisis{...}               ONLY for type:'crisis' regions \u2014 see THIRD_TAB.crisis below for the exact shape
+       crisis{...}               ONLY for type:'crisis' regions \u2014 see THIRD_TAB.crisis below for the exact shape.
+                                 An optional crisis.board replaces the countdown cards once every target has passed.
        stakes{sub, items[{d,h,p}]}   ONLY for type:'stakes' regions
        reservoirs[]              {name, river, yearBuilt, capacityAF, note?} for the Reservoirs tab (empty array is fine)
        quiz[]                    {q, opts[], a (index of correct option), why}
@@ -1190,7 +1212,7 @@
         {id:'riogrande', sea:'gulfmex', name:'RIO GRANDE', w:7, dest:'NM \u00b7 TX \u00b7 Mexico', meta:'1938 Rio Grande Compact \u00b7 CO \u2013 NM \u2013 TX', h:'Rio Grande',
          text:'Rises in the San Juan Mountains, exits through the San Luis Valley. Colorado owes New Mexico an indexed delivery schedule measured at state-line gauges \u2014 the wetter the year, the more Colorado must send. Perpetual, and famously litigated at the Supreme Court.'},
         {id:'colorado', sea:'gulfcal', name:'COLORADO RIVER', w:18, dest:'UT \u00b7 AZ \u00b7 NV \u00b7 CA \u00b7 Mexico', meta:'1922 Colorado River Compact \u00b7 1948 Upper Basin Compact \u00b7 1944 Mexico Treaty', h:'Colorado River',
-         text:'The big one \u2014 roughly 70% of the water leaving the state. The 1922 Compact splits the river 7.5 MAF per year to each basin at Lee Ferry; the 1948 Compact gives Colorado 51.75% of the Upper Basin\u2019s share. Serves ~40 million people and 30 Tribal Nations. The compacts are perpetual \u2014 but the operating rules on top {{2026-12-31|expire in 2026|lapsed at the end of 2026}}.'},
+         text:'The big one \u2014 roughly 70% of the water leaving the state. The 1922 Compact splits the river 7.5 MAF per year to each basin at Lee Ferry; the 1948 Compact gives Colorado 51.75% of the Upper Basin\u2019s share. Serves ~40 million people and 30 Tribal Nations. The compacts are perpetual \u2014 but the operating rules on top {{2026-12-31|expire in 2026|lapsed at the end of 2026 and were replaced by new federal rules}}.'},
         {id:'sanjuan', sea:'gulfcal', name:'SAN JUAN & LA PLATA', w:7, dest:'NM \u00b7 UT (joins Colorado R.)', meta:'1922 La Plata Compact \u00b7 1969 Animas\u2013La Plata Compact', h:'San Juan & La Plata',
          text:'Southwest Colorado\u2019s rivers cross into New Mexico, then rejoin the Colorado system at Lake Powell. The La Plata Compact (also 1922) alternates flows with New Mexico in dry years \u2014 one of the oldest compacts in the country, and still in force.'}
       ],
@@ -1222,12 +1244,12 @@
         {yr:'1938', name:'Rio Grande Compact', states:['CO','NM','TX'], kind:'perp', text:'Indexed delivery schedules at state-line gauges: wet years mean bigger debts downstream. Chronic accounting disputes; heavyweight litigation.'},
         {yr:'1942', name:'Republican River Compact', states:['CO','KS','NE'], kind:'perp', text:'Allocates the basin\u2019s \u201cvirgin water supply.\u201d Groundwater pumping fights sent all three states to the Supreme Court more than once.'},
         {yr:'1944', name:'Costilla Creek Compact', states:['CO','NM'], kind:'perp', text:'The smallest of the set (amended 1963). Divides a creek in the San Luis Valley \u2014 proof no stream is too small for interstate paperwork.'},
-        {yr:'1944', name:'U.S.\u2013Mexico Water Treaty', states:['USA','MEX'], kind:'exp', text:'Guarantees Mexico 1.5 MAF/yr of Colorado River water. The treaty itself is permanent \u2014 but Minute 323, the implementing shortage-sharing agreement, {{2026-12-31|expires|expired}} Dec 31, 2026.'},
+        {yr:'1944', name:'U.S.\u2013Mexico Water Treaty', states:['USA','MEX'], kind:'perp', text:'Guarantees Mexico 1.5 MAF/yr of Colorado River water. The treaty is permanent; the shortage-sharing terms under it are renewed by \u201cMinutes.\u201d Minute 323 {{2026-12-31|expires|expired}} Dec 31, 2026, and Minute 334, signed in September 2026, takes its place through 2028.'},
         {yr:'1948', name:'Arkansas River Compact', states:['CO','KS'], kind:'perp', text:'Divides flows and governs John Martin Reservoir. Kansas v. Colorado over well pumping cost Colorado tens of millions in damages.'},
         {yr:'1948', name:'Upper Colorado River Basin Compact', states:['CO','NM','UT','WY','AZ'], kind:'perp', text:'Divides the Upper Basin\u2019s share by percentage: Colorado 51.75%, Utah 23%, Wyoming 14%, New Mexico 11.25% (Arizona gets a fixed 50,000 AF).'},
         {yr:'1969', name:'Animas\u2013La Plata Project Compact', states:['CO','NM'], kind:'perp', text:'Enables the shared Animas\u2013La Plata Project in the state\u2019s southwest corner, tied to Ute tribal water-rights settlements.'},
-        {yr:'2007', name:'Interim Operating Guidelines', states:['7 states','Reclamation'], kind:'exp', text:'The rulebook for shortages: tiered cuts and coordinated Lake Powell\u2013Lake Mead operations. Explicitly temporary \u2014 expires end of 2026, replacement effective Oct 1, 2026.'},
-        {yr:'2019', name:'Drought Contingency Plans', states:['7 states','Reclamation'], kind:'exp', text:'Emergency overlay on the 2007 Guidelines: deeper cuts at trigger elevations, plus Upper Basin drought-response releases. Also expires in 2026.'}
+        {yr:'2007', name:'Interim Operating Guidelines', states:['7 states','Reclamation'], kind:'exp', ends:'2026-12-31', text:'The rulebook for shortages: tiered cuts and coordinated Lake Powell\u2013Lake Mead operations. Explicitly temporary \u2014 {{2026-12-31|expires end of 2026|expired at the end of 2026}}. The replacement, a 2026 federal decision, {{2026-10-01|takes|took}} effect Oct 1, 2026.'},
+        {yr:'2019', name:'Drought Contingency Plans', states:['7 states','Reclamation'], kind:'exp', ends:'2026-12-31', text:'Emergency overlay on the 2007 Guidelines: deeper cuts at trigger elevations, plus Upper Basin drought-response releases. Also {{2026-12-31|expires in 2026|expired at the end of 2026}}.'}
       ],
       thirdTab:{type:'crisis', label:'Countdown 2026', labelAfter:'The 2026 Reckoning'},
       /* Everything the 'crisis' tab type (see THIRD_TAB below) needs to render and wire up this tab.
@@ -1236,9 +1258,9 @@
         /* headingBefore/headingAfter and sub/subAfter are the tab's two phases. Nothing in this
            object is allowed to assume the deadlines are still in the future \u2014 see the note on
            `targets` below for why that mattered. */
-        headingBefore:'The 2026 reckoning', headingAfter:'The 2026 reckoning, after the fact',
-        sub:'Three layers of Colorado River rules sunset at once \u2014 during one of the worst water years on record \u2014 and the seven states never reached consensus on what replaces them.',
-        subAfter:'Three layers of Colorado River rules sunset together, and the seven states never reached consensus on what replaced them. The federal government set the terms instead \u2014 which is what the compacts always said would happen if the states couldn\u2019t agree.',
+        headingBefore:'The 2026 reckoning', headingAfter:'Where the rules stand',
+        sub:'Three layers of Colorado River rules sunset at once \u2014 during one of the worst water years on record \u2014 and the seven states never reached consensus on what replaces them. Interior and Mexico have written replacements, and Nevada and Arizona are challenging Interior\u2019s in court.',
+        subAfter:'Three layers of Colorado River rules ran out together, and the seven states never agreed on what came next. Interior wrote new federal rules and Mexico signed a new agreement. Here is where each one stands.',
         /* Each target renders as a live day counter. {date} in the caption is replaced with the
            formatted dateISO at render time, so the number and its caption can never drift apart.
 
@@ -1258,6 +1280,33 @@
            cap:'days until <b>{date}</b>, when the 2007 Guidelines, 2019 Drought Plans &amp; Minute 323 all lapse',
            capAfter:'days since <b>{date}</b>, when the 2007 Guidelines, 2019 Drought Plans &amp; Minute 323 all lapsed'}
         ],
+        /* STATUS BOARD, shown in place of the count cards once every target above has passed.
+           `through` is the last day a rule applies (omit it for permanent rules). Whether a row reads
+           In force or Lapsed is worked out from that date on every load, so no row can keep claiming
+           to be in force after it has ended. `span` is the wording shown while it still applies.
+           `inCourt` and `courtNote` are the exception: no date can tell whether a lawsuit is still
+           open, so the note is written in the past tense and carries the day it was checked. */
+        board:{
+          rows:[
+            {name:'Federal framework for Lakes Powell and Mead', through:'2036-12-31', span:'Through 2036', inCourt:true,
+             what:'Interior\u2019s August 2026 Record of Decision. It sets the limits every new operating rulebook has to stay inside.'},
+            {name:'2027\u20132028 Operating Guidelines', through:'2028-12-31', span:'Through 2028', inCourt:true,
+             what:'How much water the two reservoirs release and who takes cuts. Applies to Lake Powell from Oct 1, 2026 and to Lake Mead from Jan 1, 2027.'},
+            {name:'Minute 334 (with Mexico)', through:'2028-12-31', span:'Through Dec 31, 2028',
+             what:'How the U.S. and Mexico share shortages. It replaces Minute 323.'},
+            {name:'1922 Colorado River Compact',
+             what:'Splits the river between the Upper and Lower Basins.'},
+            {name:'1944 U.S.\u2013Mexico Water Treaty',
+             what:'Guarantees Mexico 1.5 MAF a year. Minutes adjust how shortages are handled.'},
+            {name:'2007 Interim Guidelines', through:'2026-12-31',
+             what:'The old shortage rulebook for Lakes Powell and Mead.'},
+            {name:'2019 Drought Contingency Plans', through:'2026-12-31',
+             what:'Extra cuts layered on top of the 2007 rulebook.'},
+            {name:'Minute 323 (with Mexico)', through:'2026-12-31',
+             what:'The previous shortage-sharing agreement with Mexico.'}
+          ],
+          courtNote:'As of Dec 28, 2026, Nevada, joined by Arizona, was asking a federal judge in Nevada to set aside the new federal rules. No ruling had been reported. The dates are in the timeline below.'
+        },
         consensusStat:{big:'0/7', cap:'basin states in consensus \u2014 the Upper and Lower Basins submitted <b>competing</b> proposals instead'},
         /* `d` is authored display text, because not every entry has a precise day ("Mar 2024" is
            deliberately imprecise). `iso` is the machine date used ONLY to decide whether an entry
@@ -1267,16 +1316,22 @@
            use the first of the month \u2014 the dot only needs to land on the right side of today. */
         timeline:[
           {d:'1922', iso:'1922-11-24', t:'Colorado River Compact splits the river 50/50 between Upper and Lower Basins \u2014 using flow estimates from unusually wet years.'},
-          {d:'2007', iso:'2007-12-13', t:'Interim Guidelines adopted: shortage tiers and coordinated Powell\u2013Mead operations. Explicitly temporary \u2014 set to expire in 2026.'},
-          {d:'2019', iso:'2019-05-20', t:'Drought Contingency Plans layer on deeper cuts at trigger elevations. Also expire in 2026.'},
+          {d:'2007', iso:'2007-12-13', t:'Interim Guidelines adopted: shortage tiers and coordinated Powell\u2013Mead operations. Explicitly temporary \u2014 {{2026-12-31|set to expire in 2026|written to expire in 2026}}.'},
+          {d:'2019', iso:'2019-05-20', t:'Drought Contingency Plans layer on deeper cuts at trigger elevations. Also {{2026-12-31|expire|expired}} in 2026.'},
           {d:'Mar 2024', iso:'2024-03-01', t:'Upper and Lower Basins submit separate, conflicting post-2026 proposals to the Bureau of Reclamation.'},
           {d:'Nov 2025', iso:'2025-11-11', t:'Deadline for seven-state consensus passes without a deal.'},
           {d:'Jan 9, 2026', iso:'2026-01-09', t:'Reclamation releases the Draft Environmental Impact Statement \u2014 with no preferred alternative identified.'},
           {d:'Feb 14, 2026', iso:'2026-02-14', t:'Extended consensus deadline missed. Federal government positioned to set terms itself.'},
           {d:'Mar 2, 2026', iso:'2026-03-02', t:'Public comment closes \u2014 18,000+ submissions.'},
           {d:'May 1, 2026', iso:'2026-05-01', t:'Lower Basin states (AZ, CA, NV) submit their own joint proposal for operations through 2028. Litigation risk rises \u2014 compact disputes go straight to the U.S. Supreme Court.'},
-          {d:'Oct 1, 2026', iso:'2026-10-01', t:'New operating guidelines scheduled to take effect \u2014 with or without state agreement.'},
-          {d:'Dec 31, 2026', iso:'2026-12-31', t:'2007 Guidelines, Drought Contingency Plans, and Minute 323 (Mexico) formally expire.'}
+          {d:'Aug 21, 2026', iso:'2026-08-21', t:'Interior signs its Record of Decision: a framework for running Lakes Powell and Mead through 2036, plus operating guidelines for 2027\u20132028. The seven states still have no deal.'},
+          {d:'Aug 24, 2026', iso:'2026-08-24', t:'Nevada sues in federal court to set the decision aside.'},
+          {d:'Sep 2, 2026', iso:'2026-09-02', t:'The U.S. and Mexico sign Minute 334, replacing Minute 323 through 2028. It pairs planned U.S. Lower Basin cuts of 1.25 MAF a year in 2027 and 2028 with a 250,000 acre-foot annual cut to Mexico.'},
+          {d:'Oct 1, 2026', iso:'2026-10-01', t:'{{2026-10-01|New operating guidelines scheduled to take effect \u2014 with or without state agreement.|The new federal rules take effect for Lake Powell, without state agreement.}}'},
+          {d:'Oct 27, 2026', iso:'2026-10-27', t:'The Central Arizona Project asks to join the lawsuit.'},
+          {d:'Nov 3, 2026', iso:'2026-11-03', t:'The court lets Arizona join Nevada\u2019s suit.'},
+          {d:'Dec 9, 2026', iso:'2026-12-09', t:'Federal lawyers ask the judge to dismiss part of the suit, arguing that those river-law claims belong in the U.S. Supreme Court.'},
+          {d:'Dec 31, 2026', iso:'2026-12-31', t:'2007 Guidelines, Drought Contingency Plans, and Minute 323 (Mexico) {{2026-12-31|formally expire|formally expired}}.'}
         ],
         paper:16.5, paperLabel:'1922 Compact + Mexico Treaty',           // MAF/yr promised on paper \u2014 drives both the bar chart AND its "16.5 MAF" label, so they can't drift apart
         sliderMin:8, sliderMax:20, sliderStep:0.1, sliderDefault:12.4,
@@ -1293,16 +1348,16 @@
         {name:'Navajo Reservoir', river:'San Juan River', yearBuilt:1963, capacityAF:1708600, note:'Dam sits just across the New Mexico line; reservoir backs up into Colorado'}
       ],
       quiz:[
-        {q:'Does the 1922 Colorado River Compact expire in 2026?',
-         opts:['Yes \u2014 that\u2019s the whole crisis','No \u2014 the compact is perpetual; the operating rules on top of it expire','It expired in 2007','Only if Congress lets it'], a:1,
-         why:'The compacts have no sunset. What expires is the 2007 Interim Guidelines, the 2019 Drought Contingency Plans, and Minute 323 with Mexico.'},
+        {q:'{{2026-12-31|Does|Did}} the 1922 Colorado River Compact expire in 2026?',
+         opts:['Yes \u2014 that\u2019s the whole crisis','No \u2014 the compact is perpetual; only the operating rules on top of it have end dates','It expired in 2007','Only if Congress lets it'], a:1,
+         why:'The compacts have no sunset. What {{2026-12-31|expires|expired}} at the end of 2026: the 2007 Interim Guidelines, the 2019 Drought Contingency Plans, and Minute 323 with Mexico (replaced by Minute 334).'},
         {q:'Roughly how much water did the 1922 negotiators promise on paper vs. the 21st-century average flow?',
          opts:['10 promised vs. 12 actual','16.5 promised vs. ~12\u201313 actual','Equal \u2014 that\u2019s why it worked','20 promised vs. 18 actual'], a:1,
          why:'15 MAF split between the basins plus 1.5 to Mexico = 16.5 MAF of paper against a river that\u2019s averaged roughly 12\u201313 in the megadrought era.'},
         {q:'How many major rivers flow INTO Colorado?',
          opts:['Three','One','Zero','Two'], a:2,
          why:'Colorado is a pure headwaters state \u2014 the water only leaves. The Green River flows through a sliver of northwest Colorado but rises in Wyoming, so pedants get partial credit.'},
-        {q:'What happens on October 1, 2026?',
+        {q:'{{2026-10-01|What happens|What happened}} on October 1, 2026?',
          opts:['The compact is renegotiated','New federal operating guidelines for Lake Powell & Mead take effect','Mexico\u2019s treaty ends','All water rights reset to zero'], a:1,
          why:'{{2026-10-01|Reclamation is finalizing the post-2026 guidelines to take effect Oct 1, 2026|Reclamation\u2019s post-2026 guidelines took effect Oct 1, 2026}} \u2014 with or without seven-state consensus, which never materialized.'},
         {q:'Where does an interstate compact dispute get litigated?',
@@ -1377,7 +1432,7 @@
           {d:'2001 \u00b7 North Platte modified decree', h:'The Court as river master',
            p:'After a second round of Nebraska v. Wyoming, the modified decree tightened limits on Wyoming\u2019s irrigated acreage and groundwater near the river. When states skip the compact and litigate, they get a judge for a river master \u2014 permanently.'},
           {d:'2026 \u00b7 Colorado River reckoning', h:'The Green River\u2019s exposure',
-           p:'Wyoming holds 14% of the Upper Basin share, so the post-2026 Lake Powell rules \u2014 taking effect Oct 1, 2026 without seven-state consensus \u2014 reach all the way up the Green to Pinedale. Upper Basin states argue their cuts already happen automatically: in a dry year, the water simply never shows up.'},
+           p:'Wyoming holds 14% of the Upper Basin share, so the post-2026 Lake Powell rules \u2014 {{2026-10-01|taking effect|in force since}} Oct 1, 2026 without seven-state consensus \u2014 reach all the way up the Green to Pinedale. Upper Basin states argue their cuts already happen automatically: in a dry year, the water simply never shows up.'},
           {d:'Ongoing \u00b7 Wind River rights', h:'Half a million acre-feet, senior to almost everything',
            p:'The Big Horn adjudication confirmed tribal reserved rights dating to the 1868 treaty \u2014 senior to nearly every ranch in the basin. How those rights are developed and marketed remains one of Wyoming\u2019s biggest open water questions.'}
         ]
@@ -1865,8 +1920,8 @@
      def:'Not one document. The collective name for the compacts, the treaty with Mexico, federal statutes, Supreme Court decrees, and operating guidelines that together govern the Colorado. Its layers were written across a century and were never designed to fit together.'},
     {id:'basins', term:'Upper and Lower Basin', match:['Upper Basin','Lower Basin','Upper and Lower Basins'],
      def:'The 1922 Compact’s two halves, split at Lee Ferry. Upper Basin: Colorado, Wyoming, Utah, New Mexico. Lower Basin: Arizona, California, Nevada. The Upper Basin states are where the water comes from; the Lower Basin states are where most of it is used.'},
-    {id:'minute', term:'Minute (as in Minute 323)', match:['Minute 323','Minute 319'],
-     def:'An amendment to the 1944 U.S.–Mexico Water Treaty, negotiated through the International Boundary and Water Commission rather than by treaty renegotiation. Minute 323 is the one that sets how the two countries share shortages — and the one that expires Dec 31, 2026.'},
+    {id:'minute', term:'Minute (as in Minute 334)', match:['Minute 334','Minute 323','Minute 319'],
+     def:'An amendment to the 1944 U.S.–Mexico Water Treaty, negotiated through the International Boundary and Water Commission rather than by treaty renegotiation. Minutes set how the two countries share shortages: Minute 323 was written to run through 2026, and Minute 334, signed in September 2026, covers 2027–2028.'},
     {id:'divide', term:'Continental Divide', match:['Continental Divide'],
      def:'The ridge line separating water draining to the Pacific from water draining toward the Atlantic and the Gulf of Mexico. North America has a second, less famous divide sending water to Hudson Bay — which is why Montana’s Triple Divide Peak can feed three oceans at once.'},
     {id:'transbasin', term:'Transbasin diversion', match:['transbasin diversion','transbasin diversions','transbasin'],
@@ -2425,6 +2480,9 @@
     for (var i = 0; i < GLOBE_ZOOM_STOPS.length; i++) if (GLOBE_ZOOM_STOPS[i] >= GLOBE_NAMES_AT_ZOOM) return i;
     return GLOBE_ZOOM_STOPS.length - 1;
   })();
+  /* The stop the globe OPENS at, and where "Back to the Rockies" returns to. At 1x the six pins are a
+     knot; here all six regions are named and apart. Zoom out to get the whole sphere. */
+  var GLOBE_OPEN_ZOOM_IX = GLOBE_ZOOM_NAMES_IX;
   var GLOBE_KEY_STEP     = 6;      // degrees per arrow-key press
   var GLOBE_TILT_LIMIT   = 78;     // clamp on view latitude, so the globe can never roll past its own pole
   var GLOBE_FLY_MS       = 620;    // how long "spin to this region" takes; 0 under prefers-reduced-motion
@@ -3038,7 +3096,7 @@
            under the globe, and page pinch still works over them. */
         '<span class="globe-zoomer" role="group" aria-label="Zoom">' +
           '<button class="globe-btn zb" type="button" id="globeOut" aria-label="Zoom out">\u2212</button>' +
-          '<span class="globe-zlevel" id="globeZoom" aria-live="polite">1.0\u00d7</span>' +
+          '<span class="globe-zlevel" id="globeZoom" aria-live="polite">' + GLOBE_ZOOM_STOPS[GLOBE_OPEN_ZOOM_IX].toFixed(1) + '\u00d7</span>' +
           '<button class="globe-btn zb" type="button" id="globeIn" aria-label="Zoom in">+</button>' +
         '</span>' +
         '<button class="globe-btn" type="button" id="globeSpin" aria-pressed="false">Auto-spin</button>' +
@@ -3071,7 +3129,7 @@
     globeBuildArcs();
 
     var ctx = cv.getContext('2d');
-    var st = {lon:GLOBE_HOME_VIEW.lon, lat:GLOBE_HOME_VIEW.lat, zoom:1, w:480, h:480, focus:null, pal:null};
+    var st = {lon:GLOBE_HOME_VIEW.lon, lat:GLOBE_HOME_VIEW.lat, zoom:GLOBE_ZOOM_STOPS[GLOBE_OPEN_ZOOM_IX], w:480, h:480, focus:null, pal:null};
     var host = {ctx:ctx};
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var spinning = false, raf = null, lastT = 0, fly = null, visible = true, inView = true;
@@ -3158,7 +3216,7 @@
     }
     /* zi is the ladder index and the single source of truth for "how far in are we"; st.zoom is the
        continuous value the tween writes on its way there. */
-    var zi = 0;
+    var zi = GLOBE_OPEN_ZOOM_IX;
     function zoomToIx(i, animate, lon, lat){
       i = Math.max(0, Math.min(GLOBE_ZOOM_STOPS.length - 1, i));
       var moving = lon != null;
@@ -3182,7 +3240,7 @@
       st.focus = null;
       card.querySelectorAll('.gk-row').forEach(function(b){ b.classList.remove('hot'); b.setAttribute('aria-pressed','false'); });
       setSpin(false);
-      zoomToIx(0, true, GLOBE_HOME_VIEW.lon, GLOBE_HOME_VIEW.lat);
+      zoomToIx(GLOBE_OPEN_ZOOM_IX, true, GLOBE_HOME_VIEW.lon, GLOBE_HOME_VIEW.lat);
     });
 
     /* Double-click the globe to bring that place to the centre and step in. At full zoom it steps
@@ -3286,11 +3344,10 @@
       });
     });
 
-    /* Auto-spin is OFF under prefers-reduced-motion and the button still works, because motion the
-       reader asks for is not the thing that setting is about. It also stops the moment anyone drags
-       or picks a region: they have taken the wheel, and spinning it back out from under them is the
-       kind of thing that makes a page feel like it is fighting you. */
-    if (!reduce.matches) setSpin(true);
+    /* The globe opens still. Spinning on load carried the six regions off the visible face, often before a
+       reader had scrolled down to it. The Auto-spin button starts it, including under prefers-reduced-motion,
+       because motion the reader asks for is not what that setting is about. It stops as soon as anyone
+       drags or picks a region: they have taken the wheel. */
     if (reduce.addEventListener) reduce.addEventListener('change', function(){ if (reduce.matches) setSpin(false); });
 
     /* The animation stops for two reasons, and it has to be both of them together: a spinning globe
@@ -4086,16 +4143,24 @@
       return (srcRank[a.s] - srcRank[b.s]) || (destRank[a.d] - destRank[b.d]) || (b.value - a.value);
     });
     var totalV = c.sources.reduce(function(a, n){ return a + n.value; }, 0) || 1;
-    function stack(nodes){
+    /* A node has to be at least as tall as the ribbons it carries. Every ribbon has a minimum thickness,
+       so a small region made of thin slivers needs more room than its volume alone gives it. Sized by
+       volume only, those ribbons spilled past their node and off the bottom of the chart (all five of
+       Colorado's). `end` is 's' or 'd': which side of a link this column of nodes is. */
+    var lowest = top;
+    function stack(nodes, end){
       var avail = PLOT - SANKEY_GAP * Math.max(0, nodes.length - 1), y = top, out = {};
       nodes.forEach(function(n){
-        var h = Math.max(SANKEY_MIN_BAND, n.value / totalV * avail);
+        var need = links.reduce(function(a, k){ return a + (k[end] === n.id ? Math.max(SANKEY_MIN_BAND, k.value / totalV * avail) : 0); }, 0);
+        var h = Math.max(SANKEY_MIN_BAND, n.value / totalV * avail, need);
         out[n.id] = {y:y, h:h, cursor:y, node:n};
         y += h + SANKEY_GAP;
+        lowest = Math.max(lowest, y - SANKEY_GAP);
       });
       return out;
     }
-    var S = stack(c.sources), D = stack(dests);
+    var S = stack(c.sources, 's'), D = stack(dests, 'd');
+    H = Math.ceil(lowest) + top;
     var sv = '<svg class="sankey-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' +
       escapeHtml('Ribbons from each of the six headwaters regions to the Pacific, the Arctic, and everywhere else, sized by annual flow') + '">';
     sv += '<defs><pattern id="skHatchP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
@@ -4122,7 +4187,7 @@
             '" rx="3" style="fill:var(--ink)"></rect>';
       items.push({n:n, e:e, h:SANKEY_LINE_H, want:e.y + e.h / 2 - SANKEY_LINE_H / 2});
     });
-    deCollide(items, top, top + PLOT);
+    deCollide(items, top, H - top);
     items.forEach(function(it){
       var nodeMid = it.e.y + it.e.h / 2, labMid = it.y + it.h / 2;
       var abbr = (STATES[it.n.id] && STATES[it.n.id].abbr) || String(it.n.label).slice(0, 2);
@@ -4397,18 +4462,61 @@
   function resolveTense(str){
     return str.replace(TENSE_RE, function(_m, iso, before, after){ return isPast(iso) ? after : before; });
   }
-  (function resolveTenseIn(o){
+  function resolveTenseIn(o){
     Object.keys(o).forEach(function(k){
       var v = o[k];
       if (typeof v === 'string'){ if (v.indexOf('{{') !== -1) o[k] = resolveTense(v); }
       else if (v && typeof v === 'object') resolveTenseIn(v);
     });
-  })(STATES);
+  }
+  resolveTenseIn(STATES);
+  resolveTenseIn(GLOSSARY);
   /* True once EVERY dated target in a crisis block has passed — the pivot between the tab's
      "counting down" and "counting since" phases. Derived, never stored: the tool re-decides
      which phase it is in on every render, so it cannot be left showing the wrong one. */
   function crisisIsPast(c){
     return c.targets.every(function(t){ return isPast(t.dateISO); });
+  }
+
+  /* ---------- status board ----------
+     Groups are derived from each row's `through` date, never typed, so a rule moves to Lapsed by itself. */
+  var BOARD_GROUPS = [
+    {title:'In force, with an end date', has:function(r){ return !!r.through && !isPast(r.through); }},
+    {title:'In force, no end date',      has:function(r){ return !r.through; }},
+    {title:'Lapsed',                     has:function(r){ return !!r.through && isPast(r.through); }}
+  ];
+  /* Status icons: Lucide circle-check, circle-x and scale (ISC license), inlined. */
+  var STATUS_ICONS = {
+    force:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    lapsed:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    court:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'
+  };
+  function flagHtml(kind, word){
+    return '<span class="flag ' + kind + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STATUS_ICONS[kind] + '</svg>' + word + '</span>';
+  }
+  function statusBoardHtml(board){
+    var anyInCourt = false;
+    var html = '<div class="board">';
+    BOARD_GROUPS.forEach(function(g){
+      var rows = board.rows.filter(g.has);
+      if (!rows.length) return;
+      html += '<h3>' + g.title + '</h3><div class="board-grid">';
+      rows.forEach(function(r){
+        var lapsed = !!r.through && isPast(r.through);
+        var inCourt = !!r.inCourt && !lapsed;
+        if (inCourt) anyInCourt = true;
+        html += '<div class="rule' + (lapsed ? ' lapsed' : '') + '">' +
+          '<div class="rule-flags">' + (lapsed ? flagHtml('lapsed', 'Lapsed') : flagHtml('force', 'In force')) +
+            (inCourt ? flagHtml('court', 'In court') : '') + '</div>' +
+          '<h4>' + r.name + '</h4>' +
+          '<div class="until">' + (lapsed ? 'Ended ' + fmtDate(r.through) : (r.span || 'No end date')) + '</div>' +
+          '<p>' + r.what + '</p></div>';
+      });
+      html += '</div>';
+    });
+    if (anyInCourt) html += '<div class="court-note">' + flagHtml('court', 'The court fight') + '<p>' + board.courtNote + '</p></div>';
+    return html + '</div>';
   }
 
   var THIRD_TAB = {
@@ -4428,9 +4536,12 @@
       render: function(st){
         var c = st.crisis;
         var over = crisisIsPast(c);
+        var showBoard = over && !!c.board;
         var html = '<h2>' + (over ? c.headingAfter : c.headingBefore) + '</h2>' +
-          '<p class="sub">' + (over ? c.subAfter : c.sub) + '</p><div class="count-grid">';
-        c.targets.forEach(function(t){
+          '<p class="sub">' + (over ? c.subAfter : c.sub) + '</p>';
+        if (showBoard) html += statusBoardHtml(c.board);
+        else html += '<div class="count-grid">';
+        (showBoard ? [] : c.targets).forEach(function(t){
           /* Each card picks its tense from its OWN date, not from the tab's overall phase \u2014
              between Oct 1 and Dec 31 2026 one card counts up while the other counts down. */
           var past = isPast(t.dateISO);
@@ -4440,8 +4551,8 @@
             '<div class="big mono" id="' + t.id + '">\u2014</div><div class="cap">' +
             (past ? t.capAfter : t.cap).replace('{date}', fmtDate(t.dateISO)) + '</div></div>';
         });
-        html += '<div class="count blue"><div class="big mono">' + c.consensusStat.big + '</div><div class="cap">' + c.consensusStat.cap + '</div></div>' +
-          '</div><h2>How we got here</h2><ul class="timeline">';
+        if (!showBoard) html += '<div class="count blue"><div class="big mono">' + c.consensusStat.big + '</div><div class="cap">' + c.consensusStat.cap + '</div></div></div>';
+        html += '<h2>How we got here</h2><ul class="timeline">';
         /* Hollow (future) vs filled (past) dots are computed from each entry's iso, so the
            timeline re-sorts itself into past and future on every page load. The old version
            carried hand-set future:true flags that had to be remembered and edited by hand. */
@@ -4466,7 +4577,8 @@
            be. See the note on crisis.targets in the data block for the bug this replaced. */
         function fmtDays(d){ return d === 0 ? 'TODAY' : Math.abs(d); }
         c.targets.forEach(function(t){
-          document.getElementById(t.id).textContent = fmtDays(daysUntil(t.dateISO));
+          var el = document.getElementById(t.id);          // absent once the status board has replaced the cards
+          if (el) el.textContent = fmtDays(daysUntil(t.dateISO));
         });
         var slider = document.getElementById('flowSlider');
         var flowVal = document.getElementById('flowVal');
@@ -4551,7 +4663,7 @@
       '<div class="filters" role="group" aria-label="Filter agreements">' +
         '<button class="filter active" data-f="all">All agreements</button>' +
         '<button class="filter" data-f="perp">Perpetual</button>' +
-        '<button class="filter" data-f="exp">Expiring / in limbo</button>' +
+        '<button class="filter" data-f="exp">Temporary / in limbo</button>' +
       '</div><div class="cards" id="cardGrid"></div>';
   }
   function thirdPanel(st){ return THIRD_TAB[st.thirdTab.type].render(st); }
@@ -4704,7 +4816,8 @@
         var card = document.createElement('div');
         card.className = 'card';
         var chips = c.states.map(function(x){ return '<span class="chip">' + x + '</span>'; }).join('');
-        var badge = c.kind === 'perp' ? '<span class="badge perp">Perpetual \u2014 no expiry</span>'
+        var badge = c.ends && isPast(c.ends) ? '<span class="badge ended">Lapsed ' + fmtDate(c.ends) + '</span>'
+                  : c.kind === 'perp' ? '<span class="badge perp">Perpetual \u2014 no expiry</span>'
                   : c.kind === 'exp'  ? '<span class="badge exp">Expiring / in limbo</span>'
                   : '<span class="badge none">No compact \u2014 other law governs</span>';
         card.innerHTML = '<div class="yr">EST. ' + c.yr + '</div><h3>' + c.name + '</h3>' +
@@ -4939,7 +5052,11 @@
         if (id !== 'mixed') bySea[id] = (bySea[id] || 0) + sl.p;
       });
       var topSea = Object.keys(bySea).sort(function(a, b){ return bySea[b] - bySea[a]; })[0];
-      var expiring = st.compacts.filter(function(c){ return c.kind === 'exp'; }).length;
+      var lapsed = st.compacts.filter(function(c){ return c.ends && isPast(c.ends); }).length;
+      var expiring = st.compacts.filter(function(c){ return c.kind === 'exp' && !(c.ends && isPast(c.ends)); }).length;
+      var agreementNotes = [];
+      if (expiring) agreementNotes.push(expiring + ' expiring');
+      if (lapsed) agreementNotes.push(lapsed + ' lapsed');
       /* pie.total is authored as display text ("~14", "~200") because the tilde is doing
          honest work — these are rough annual averages. parseFloat gives the sortable number
          without losing the caveat in the label. */
@@ -4957,7 +5074,7 @@
         rivers: st.rivers.length,
         agreements: st.compacts.length,
         expiring: expiring,
-        agreementsLabel: st.compacts.length + (expiring ? ' (' + expiring + ' expiring)' : ''),
+        agreementsLabel: st.compacts.length + (agreementNotes.length ? ' (' + agreementNotes.join(', ') + ')' : ''),
         resCount: sum ? sum.count : 0,
         resLabel: sum ? sum.count + ' · avg ' + sum.avgAge + ' yrs' : 'not yet added'
       };
