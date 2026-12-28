@@ -1410,11 +1410,11 @@
         sub:'About 15 million acre-feet\u2020 leaves the roof of the continent through seven exits in an average year. Wyoming keeps roughly a seventh \u2014 most of the rest is spoken for before it reaches the state line.',
         note:'Rough proportions from long-term gauge averages near each exit point, rounded to whole percents. The Yellowstone system includes the Bighorn, Tongue, Powder, and Clarks Fork.',
         slices:[
-          {p:36, l:'Yellowstone system', s:'\u2192 MT \u2192 Missouri R.', sea:'gulfmex'},
-          {p:29, l:'Snake River', s:'\u2192 ID \u2192 Columbia \u2192 Pacific', sea:'pacific'},
+          {p:36, id:'yellowstone', l:'Yellowstone system', s:'\u2192 MT \u2192 Missouri R.', sea:'gulfmex'},
+          {p:29, id:'snake', l:'Snake River', s:'\u2192 ID \u2192 Columbia \u2192 Pacific', sea:'pacific'},
           {p:15, l:'Stays in Wyoming', s:'ranches, towns & evaporation', home:true, sea:'home'},
           {p:11, l:'Green River', s:'\u2192 UT \u2192 Colorado R. system', sea:'gulfcal'},
-          {p:6, l:'North Platte', s:'\u2192 NE \u2192 Missouri R.', sea:'gulfmex'},
+          {p:6, id:'nplatte', l:'North Platte', s:'\u2192 NE \u2192 Missouri R.', sea:'gulfmex'},
           {p:3, l:'Bear, Belle Fourche & Niobrara', s:'\u2192 ID \u00b7 UT \u00b7 SD \u00b7 NE', sea:'mixed'}
         ]
       },
@@ -1500,11 +1500,11 @@
         sub:'Around 45 million acre-feet\u2020 in an average year \u2014 triple Colorado\u2019s yield \u2014 and more than half of it heads west for the Pacific, not east down the Missouri like most people picture.',
         note:'Rough proportions from long-term gauge averages near each border crossing, rounded to whole percents. The Clark Fork alone carries more water out of Montana than the Missouri and Yellowstone combined.',
         slices:[
-          {p:56, l:'Clark Fork & Kootenai', s:'\u2192 ID \u00b7 B.C. \u2192 Columbia \u2192 Pacific', sea:'pacific'},
-          {p:19, l:'Yellowstone River', s:'\u2192 ND \u2192 Missouri R. \u2192 Gulf', sea:'gulfmex'},
-          {p:16, l:'Missouri River', s:'\u2192 ND \u2192 Gulf of Mexico', sea:'gulfmex'},
+          {p:56, id:'clarkfork', l:'Clark Fork & Kootenai', s:'\u2192 ID \u00b7 B.C. \u2192 Columbia \u2192 Pacific', sea:'pacific'},
+          {p:19, id:'yellowstone', l:'Yellowstone River', s:'\u2192 ND \u2192 Missouri R. \u2192 Gulf', sea:'gulfmex'},
+          {p:16, id:'missouri', l:'Missouri River', s:'\u2192 ND \u2192 Gulf of Mexico', sea:'gulfmex'},
           {p:8, l:'Stays in Montana', s:'farms, ranches & evaporation', home:true, sea:'home'},
-          {p:1, l:'St. Mary River', s:'\u2192 Alberta \u2192 Hudson Bay', sea:'hudson'}
+          {p:1, id:'stmary', l:'St. Mary River', s:'\u2192 Alberta \u2192 Hudson Bay', sea:'hudson'}
         ]
       },
       compactsSub:'Montana\u2019s ledger is short on interstate compacts and long on <b>everything else</b>: an international treaty from 1909, another from 1964 currently in limbo, a federal manual standing in for a Missouri compact, and the biggest tribal settlement ever signed.',
@@ -1589,9 +1589,9 @@
         sub:'Idaho\u2019s ledger runs on volume: roughly 70 million acre-feet\u2020 in an average year, with the Snake \u2014 fattened by the Salmon and Clearwater \u2014 carrying almost half of it out at Lewiston.',
         note:'Rough proportions from long-term gauge averages, rounded to whole percents. The Snake figure includes the Salmon and Clearwater, which join it right at the exit. Nearly everything here ends in the Pacific.',
         slices:[
-          {p:43, l:'Snake (+ Salmon & Clearwater)', s:'\u2192 WA/OR \u2192 Columbia \u2192 Pacific', sea:'pacific'},
-          {p:27, l:'Pend Oreille (Clark Fork)', s:'\u2192 WA \u2192 Columbia \u2192 Pacific', sea:'pacific'},
-          {p:14, l:'Kootenai River', s:'\u2192 back to B.C. \u2192 Columbia', sea:'pacific'},
+          {p:43, id:'snake', l:'Snake (+ Salmon & Clearwater)', s:'\u2192 WA/OR \u2192 Columbia \u2192 Pacific', sea:'pacific'},
+          {p:27, id:'pendoreille', l:'Pend Oreille (Clark Fork)', s:'\u2192 WA \u2192 Columbia \u2192 Pacific', sea:'pacific'},
+          {p:14, id:'kootenai', l:'Kootenai River', s:'\u2192 back to B.C. \u2192 Columbia', sea:'pacific'},
           {p:8, l:'Stays in Idaho', s:'irrigation, cities & evaporation', home:true, sea:'home'},
           {p:7, l:'Spokane River', s:'\u2192 WA \u2192 Columbia', sea:'pacific'},
           {p:1, l:'Bear River', s:'\u2192 UT \u2192 Great Salt Lake', sea:'greatsalt'}
@@ -1675,12 +1675,12 @@
         p:'Building the treaty dams in the 1960s meant flooding valley towns and farmland \u2014 roughly 2,300 residents and First Nations communities were displaced, and 110,000 hectares went under water\u2020. The 2024 modernization deal promised better ecosystem and Indigenous provisions to make up for it. With talks paused since 2025, Arrow Lakes communities are waiting on the outcome like everyone else on the river.'},
       pie:{
         total:'~200',
-        sub:'The ledger\u2019s BC rivers alone move roughly 200 million acre-feet\u2020 a year \u2014 more than the other five regions combined. Consumption barely registers; nearly every drop reaches an ocean.',
+        sub:'The ledger\u2019s BC rivers alone move roughly 200 million acre-feet\u2020 a year \u2014 more than twice any other region here. Consumption barely registers; nearly every drop reaches an ocean.',
         note:'Rough proportions from long-term gauge averages for the rivers in this ledger only \u2014 BC\u2019s many other coastal rivers (Skeena, Stikine, and more) would add far more. Consumptive use in BC is under 1% and too small to slice.',
         slices:[
           {p:44, l:'Fraser River', s:'never leaves BC \u2192 Pacific at Vancouver', sea:'pacific'},
-          {p:35, l:'Columbia & Kootenay', s:'\u2192 USA \u2192 Pacific', sea:'pacific'},
-          {p:20, l:'Peace River', s:'\u2192 AB \u2192 Mackenzie \u2192 Arctic Ocean', sea:'arctic'},
+          {p:35, id:'columbia', l:'Columbia & Kootenay', s:'\u2192 USA \u2192 Pacific', sea:'pacific'},
+          {p:20, id:'peace', l:'Peace River', s:'\u2192 AB \u2192 Mackenzie \u2192 Arctic Ocean', sea:'arctic'},
           {p:1, l:'Skagit, Flathead & Okanagan', s:'\u2192 WA \u00b7 MT', sea:'pacific'}
         ]
       },
@@ -1759,10 +1759,10 @@
         sub:'Roughly 85 million acre-feet\u2020 crosses Alberta in an average year \u2014 and more than four-fifths of it is headed for the Arctic, not the prairie farms most people picture when they think of Alberta water.',
         note:'Rough proportions from long-term gauge averages, rounded to whole percents. The Peace arrives from BC already carrying most of the Arctic-bound volume; the fights, ironically, are all over the small Saskatchewan-bound slice.',
         slices:[
-          {p:83, l:'Peace, Athabasca & northern rivers', s:'\u2192 Mackenzie \u2192 Arctic Ocean', sea:'arctic'},
-          {p:13, l:'Saskatchewan rivers', s:'\u2192 SK \u2192 Hudson Bay', sea:'hudson'},
+          {p:83, id:'north', l:'Peace, Athabasca & northern rivers', s:'\u2192 Mackenzie \u2192 Arctic Ocean', sea:'arctic'},
+          {p:13, id:'sask', l:'Saskatchewan rivers', s:'\u2192 SK \u2192 Hudson Bay', sea:'hudson'},
           {p:3, l:'Stays in Alberta', s:'irrigation, cities & evaporation', home:true, sea:'home'},
-          {p:1, l:'Milk River', s:'\u2192 back to MT \u2192 Missouri R.', sea:'gulfmex'}
+          {p:1, id:'milk', l:'Milk River', s:'\u2192 back to MT \u2192 Missouri R.', sea:'gulfmex'}
         ]
       },
       compactsSub:'Alberta is the one Canadian region here with something that actually functions like a U.S. compact: a quantified, audited flow-sharing rule with its downstream neighbor. Everything else runs on cooperative frameworks and a very old international treaty.',
@@ -1884,6 +1884,32 @@
   /* Display order for destination nodes — roughly west to east, ending with the two
      non-ocean outcomes, so a reader's eye travels the continent rather than a ranking. */
   var SEA_ORDER = ['pacific','arctic','hudson','gulfmex','gulfcal','greatsalt','mixed','home'];
+
+  /* ==== WATER THAT CROSSES FROM ONE REGION INTO ANOTHER ====
+     A region's slices measure what LEAVES it, including whatever arrived from next door, so adding the
+     six together counts the same water two or three times. The home-page chart and the globe subtract
+     each arrival below from the region that receives it. Region pages and the compare table stay gross.
+       to, into    receiving region, and the id(s) of the slice(s) the water leaves in (split by size)
+       from, out   sending region and slice id(s): the volume is read from them, never retyped
+       maf         used instead of from/out where the sender's slice lumps this river with others
+                   (USGS long-term mean at the border gauge; station number in the comment)
+       less        the receiver's OWN water coming home, which must not be subtracted
+     A new region, or a slice that crosses a border, needs a line here. Small loops under half a
+     million acre-feet (the Bear, for one) are left in. */
+  var INFLOWS = [
+    {to:'wy', into:['nplatte'], maf:0.31},                                   // North Platte from CO: 06620000, 1916–2025
+    {to:'mt', into:['yellowstone'], from:'wy', out:['yellowstone']},
+    {to:'mt', into:['clarkfork'], maf:7.6},                                  // Kootenay from BC: 12300000, 1931–1971
+    {to:'mt', into:['clarkfork'], maf:0.6},                                  // Flathead from BC: 12355000, 1952–2024
+    {to:'mt', into:['missouri'], from:'ab', out:['milk']},
+    {to:'id', into:['snake'], from:'wy', out:['snake']},
+    {to:'id', into:['pendoreille','kootenai'], from:'mt', out:['clarkfork']},
+    /* BC's Columbia is measured at the Washington line, below the Pend Oreille: 12399500 averages
+       71.6 MAF against the 70 here. less = the Kootenay that left BC for Montana and is now home. */
+    {to:'bc', into:['columbia'], from:'id', out:['pendoreille','kootenai'], less:7.6},
+    {to:'ab', into:['north'], from:'bc', out:['peace']},
+    {to:'ab', into:['sask'], from:'mt', out:['stmary']}
+  ];
 
   /* ==== GLOSSARY REGISTRY — the single source of truth for every defined term. =========
      TO ADD A TERM: add ONE entry here. It appears in the glossary page, and every place the
@@ -2323,13 +2349,13 @@
       '<h3>Where Evaporation Hides in These Numbers</h3>' +
       '<p>Every “stays home” share on this page — Colorado’s 38%, Idaho’s 8% — already has ' +
         'evaporation folded into it, counted as consumptive use alongside irrigation and city taps, the ' +
-        'same way each region’s own water plan counts it. The volumes shown leaving for an ocean are ' +
+        'same way each region’s own water plan counts it. The flows behind the ocean figures are ' +
         'gauge readings taken at the state line or river mouth, so whatever evaporated upstream of that ' +
         'gauge is already missing from the number — it just isn’t broken out as its own line.</p>' +
       '<p>What this Ledger can’t show: evaporation off reservoirs downstream of a region’s own border, ' +
         'on someone else’s stretch of river. Lake Powell and Lake Mead together lose on the order of ' +
-        '1.5–1.8 million acre-feet a year to the desert air&dagger; — more than Wyoming’s entire annual ' +
-        'outflow — and none of it shows up in Colorado’s own ledger, because by the time that water ' +
+        '1.5–1.8 million acre-feet a year to the desert air&dagger; — about what the Green River carries ' +
+        'out of Wyoming in a year — and none of it shows up in Colorado’s own ledger, because by the time that water ' +
         'reaches those reservoirs it has already left the region this map tracks. Read every “stays ' +
         'home” number as a floor on local consumption, not a ceiling on what’s actually lost between ' +
         'the mountains and the sea.</p>' +
@@ -2368,7 +2394,7 @@
     return '<div class="lead-stats">' +
       '<div class="ls"><span class="deco ls-tag ls-tag-bm" aria-hidden="true">BM</span>' +
         '<div class="ls-n ls-big">' + h.top2Share + '%</div>' +
-        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 1</span>of the six regions’ combined outflow goes to just two places: the ' + h.top2[0].label + ' and the ' + h.top2[1].label + '</div></div>' +
+        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 1</span>of the water these six regions add goes to just two places: the ' + h.top2[0].label + ' and the ' + h.top2[1].label + '</div></div>' +
       '<div class="ls"><span class="deco ls-tag ls-tag-bm" aria-hidden="true">BM</span>' +
         '<div class="ls-n ls-small">' + h.gulfcalShare.toFixed(1) + '%</div>' +
         '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 2</span>of that total is the Colorado\u2019s \u2014 the river the 2026 fight is about</div></div>' +
@@ -2400,14 +2426,14 @@
 
     return '<div class="pie-card cont-card" id="contCard" style="margin-top:14px">' +
       '<h3 class="cont-h">Where It All Ends Up</h3>' +
-      '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Add up what flows out of each one and <b>' +
-        top2Share + '% of that total is headed to just two places</b> — ' +
+      '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Count the water each one adds, once, and <b>' +
+        top2Share + '% of it is headed to just two places</b> — ' +
         top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river the entire 2026 fight is about, accounts for about <b>' +
         gulfcalShare.toFixed(1) + '%</b>.</p>' +
       '<div class="sankey-wrap">' +
         sankeySvg(c.sources, c.dests, links, {
           height: 430,
-          aria: 'Ribbons from each of the six headwaters regions to each final destination, sized by annual flow in millions of acre-feet'
+          aria: 'Ribbons from each of the six headwaters regions to each final destination, sized by the water each region adds, in millions of acre-feet a year'
         }) +
       '</div>' +
       '<div class="sankey-phone">' + sankeyPhoneSvg(c) +
@@ -2416,15 +2442,15 @@
       stackedBarHtml(segs) +
       '<div class="stack-note bar-note">All six regions combined, by final destination.</div>' +
       basinKeyHtml(basinsUsed(c.dests)) +
-      /* The first CONT_LEGEND_SHOWN rows carry the story (the top two destinations are 85% of the
-         water); the long tail of small ones is one tap away rather than 340px of scrolling. */
+      /* The first CONT_LEGEND_SHOWN rows carry the story (the top two destinations are over 80% of
+         the water); the long tail of small ones is one tap away rather than 340px of scrolling. */
       '<div class="pie-legend">' + flowLegend(rows.slice(0, CONT_LEGEND_SHOWN)) + '</div>' +
       (rows.length > CONT_LEGEND_SHOWN
         ? foldHtml('Show the other ' + (rows.length - CONT_LEGEND_SHOWN) + ' destinations',
                    '<div class="pie-legend">' + flowLegend(rows.slice(CONT_LEGEND_SHOWN)) + '</div>')
         : '') +
-      '<p class="pie-note">† Each region is measured on what leaves it, so water that passes from one of these regions into the next (the Peace, Clark Fork, Kootenai and Snake) is counted in both. ' +
-        'That makes the total and the two-destination share run high, and the Colorado’s share run low. Flows are also rough annual averages, not all measured the same way — see the note on the ' +
+      '<p class="pie-note">† Water that flows from one of these regions into another (the Peace, Clark Fork, Kootenai, Snake, Yellowstone and a few smaller rivers) is subtracted from the region that receives it, ' +
+        'so these totals run smaller than on the region pages. Where a region page lumps a crossing river in with others (North Platte, Kootenay into Montana, Flathead), a USGS gauge average is used. Flows are rough annual averages, not all measured the same way — see the note on the ' +
         '<a href="#compare" style="color:var(--river)">comparison page</a>. Read the ranking with confidence and the decimals with care.</p>' +
     '</div>';
   }
@@ -3066,12 +3092,10 @@
      an absent arc that Colorado keeps 38% of its water at home. */
   function globeRegionRows(){
     return Object.keys(STATES).map(function(k){
-      var st = STATES[k], total = parseFloat(String(st.pie.total).replace(/[^0-9.]/g,'')) || 0;
-      var vol = {}, order = [];
-      st.pie.slices.forEach(function(sl){
-        var id = sl.sea || 'home';
-        if (!(id in vol)){ vol[id] = 0; order.push(id); }
-        vol[id] += total * sl.p / 100;
+      var st = STATES[k], vol = {}, order = [];
+      addedFlows(k).forEach(function(f){
+        if (!(f.sea in vol)){ vol[f.sea] = 0; order.push(f.sea); }
+        vol[f.sea] += f.maf;
       });
       order.sort(function(a, b){ return vol[b] - vol[a]; });
       return {key:k, name:st.name, pin:GLOBE_REGION_PIN[k],
@@ -4276,37 +4300,55 @@
     return {sources:sources, dests:dests, links:links};
   }
 
+  /* pie.total is authored as display text ("~14"), so it is parsed here rather than stored twice. */
+  function regionTotalMaf(key){ return parseFloat(String(STATES[key].pie.total).replace(/[^0-9.]/g,'')) || 0; }
+  function sliceMaf(key, id){
+    var sl = STATES[key].pie.slices.filter(function(x){ return x.id === id; })[0];
+    if (!sl){ console.error('INFLOWS names a slice that does not exist: ' + key + '.' + id); return 0; }
+    return regionTotalMaf(key) * sl.p / 100;
+  }
+  /* What a region ADDS, slice by slice: each slice's volume less the arrivals listed in INFLOWS.
+     The continental chart and the globe both read this, so the two cannot disagree. */
+  function addedFlows(key){
+    var flows = STATES[key].pie.slices.map(function(sl){
+      var gross = regionTotalMaf(key) * sl.p / 100;
+      return {id:sl.id, l:sl.l, sea:sl.sea || 'home', gross:gross, maf:gross};
+    });
+    INFLOWS.forEach(function(f){
+      if (f.to !== key) return;
+      var arriving = (f.maf !== undefined ? f.maf :
+        f.out.reduce(function(a, id){ return a + sliceMaf(f.from, id); }, 0)) - (f.less || 0);
+      var into = flows.filter(function(x){ return f.into.indexOf(x.id) !== -1; });
+      var size = into.reduce(function(a, x){ return a + x.gross; }, 0);
+      if (into.length !== f.into.length){ console.error('INFLOWS names a slice that does not exist in ' + key); }
+      into.forEach(function(x){ x.maf -= arriving * x.gross / size; });
+    });
+    return flows;
+  }
+
   /* ---- continental view: six regions, weighted by ACTUAL VOLUME, not by share ----
      This is the chart the tool did not have. Every other view normalises each region to 100%,
      which quietly implies the six are comparable in size. Weighting by real annual flow says
      the thing the percentages hide: the Colorado — the river the whole 2026 fight is about —
      is a small fraction of what the roof of the continent actually sheds. */
   function continentalChart(){
-    var vol = {}, order = [];
+    var vol = {}, order = [], links = [];
     var sources = Object.keys(STATES).map(function(k){
-      var st = STATES[k];
-      var total = parseFloat(String(st.pie.total).replace(/[^0-9.]/g,'')) || 0;
-      st.pie.slices.forEach(function(sl){
-        var id = sl.sea || 'home';
+      var st = STATES[k], total = 0;
+      addedFlows(k).forEach(function(f, i){
+        var id = f.sea;
         if (!(id in vol)){ vol[id] = 0; order.push(id); }
-        vol[id] += total * sl.p / 100;
+        vol[id] += f.maf;
+        total += f.maf;
+        links.push({s:k, d:id, value:f.maf, key:k + i, basin:SEAS[id].basin,
+                    title:st.name + ' — ' + f.l + ' — ' + f.maf.toFixed(1) + ' MAF to ' + SEAS[id].label});
       });
-      return {id:k, label:st.name, sub:st.pie.total + ' MAF†', value:total, key:k};
+      return {id:k, label:st.name, sub:'~' + Math.round(total) + ' MAF†', value:total, key:k};
     }).sort(function(a,b){ return b.value - a.value; });
     order.sort(function(a,b){ return SEA_ORDER.indexOf(a) - SEA_ORDER.indexOf(b); });
     var dests = order.map(function(id){
       return {id:id, label:SEAS[id].short, sub:vol[id].toFixed(1) + ' MAF†',
               value:vol[id], basin:SEAS[id].basin};
-    });
-    var links = [];
-    Object.keys(STATES).forEach(function(k){
-      var st = STATES[k];
-      var total = parseFloat(String(st.pie.total).replace(/[^0-9.]/g,'')) || 0;
-      st.pie.slices.forEach(function(sl, i){
-        var id = sl.sea || 'home';
-        links.push({s:k, d:id, value:total * sl.p / 100, key:k + i, basin:SEAS[id].basin,
-                    title:st.name + ' — ' + sl.l + ' — ' + (total * sl.p / 100).toFixed(1) + ' MAF to ' + SEAS[id].label});
-      });
     });
     /* Ribbons drawn thickest-first so a hairline never disappears under a fat one. */
     links.sort(function(a,b){ return b.value - a.value; });
