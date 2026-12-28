@@ -209,7 +209,7 @@
     --font-body:"Zilla Slab",Rockwell,Georgia,serif;
     --font-label:"Zilla Slab",Rockwell,Georgia,serif;
   }
-  /* ==== BASIN COLORS — meaning-carrying, and therefore FIXED across all four themes. ====
+  /* ==== BASIN COLORS — meaning-carrying, and therefore FIXED across every theme. ====
      Mirrors the BASINS registry in the script (see its comment for why these four hexes and
      no others). Unlike every other color in this file these do NOT follow the theme: they
      encode which ocean a drop of water reaches, and a reader who switches to Canyon must not
@@ -247,8 +247,8 @@
   .theme-picker{display:flex;gap:0}
   /* The dots are BUILT FROM THE `THEMES` REGISTRY in the script below, and each one's
      swatch color is set inline from that registry's `swatch` field. The picker has to
-     show all four themes at once, so it can't read the active theme's --river the way
-     the rest of the page does \u2014 but keeping those four colors in the registry (rather
+     show every theme at once, so it can't read the active theme's --river the way
+     the rest of the page does \u2014 but keeping those swatch colors in the registry (rather
      than in a second :root block down here) means a theme is still a ONE-LINE edit.
      40px square, not the old 32px: below 40 these are a genuinely hard tap target. */
   .theme-dot{
@@ -302,8 +302,8 @@
   /* Terrain reads as two washes of the theme's own ink rather than a hypsometric green-brown
      ramp. That is deliberate: elevation here is CONTEXT, and the saturated colour in this tool is
      spoken for — the four basin hues carry meaning and nothing else may compete with them. A
-     lightness ramp also survives all four themes, where a fixed green-brown ramp would look wrong
-     on Nightflow and Survey both.
+     lightness ramp also survives every theme, where a fixed green-brown ramp would look wrong
+     on the dark ones and the cream ones alike.
      Two bands, not three: a 1000-3000m/1e9 split measured a >3000m band covering 0.4% of the
      frame (Elk Mountains and a few Rockies summits) for 1657 bytes and 143 vertices, with a
      six-region-vs-surroundings separation gap of 0.8 points — cost for no legibility. Dropped it
@@ -523,7 +523,7 @@
     letter-spacing:var(--track-md);text-transform:uppercase;font-weight:700;border-radius:var(--r-xs);padding:4px 8px;
   }
   .badge.perp{background:var(--badge-perp-bg);color:var(--river-deep)}
-  .badge.exp{background:var(--badge-exp-bg);color:var(--canyon)}
+  .badge.exp,.badge.fixed{background:var(--badge-exp-bg);color:var(--canyon)}
   .badge.none,.badge.ended{background:var(--paper);border:1px dashed var(--ink-soft);color:var(--ink-soft)}
   [data-theme$="-night"] .badge.perp{color:var(--river)}
 
@@ -652,7 +652,7 @@
   .sb-seg{display:block;min-width:3px;transition:opacity .16s ease,filter .16s ease}
   .sb-seg:first-child{border-radius:6px 0 0 6px}
   .sb-seg:last-child{border-radius:0 6px 6px 0}
-  .sb-seg.hatched,.leg-sw.hatched{
+  .sb-seg.hatched,.leg-sw.hatched,.bk i.hatched{
     background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px);
   }
   .pie-card.dimmed .sb-seg:not(.hot){opacity:.22}
@@ -774,6 +774,11 @@
   .gk-d{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-label);font-size:var(--fs-min);color:var(--ink-soft)}
   .gk-d i{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid var(--line);display:block}
   .gk-d i.hatched{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+  /* Crosshatch, after the stripe rules so it wins. */
+  .sb-seg.hatched.cross,.leg-sw.hatched.cross,.bk i.hatched.cross,.gk-d i.hatched.cross{
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.75) 0 1.5px,transparent 1.5px 4px),
+                     repeating-linear-gradient(-45deg,rgba(255,255,255,.75) 0 1.5px,transparent 1.5px 4px);
+  }
   @media(min-width:760px){ .globe-key{grid-template-columns:1fr 1fr} }
 
   @media(min-width:700px){
@@ -1041,7 +1046,7 @@
     <p>First, the honest concession: America absolutely pipes water. Colorado pushes roughly half a million acre-feet a year through tunnels bored under the Continental Divide to keep the Front Range drinking&dagger;. California&rsquo;s State Water Project moves water 700 miles from the wet north to the dry south. The Central Arizona Project lifts Colorado River water nearly 2,900 vertical feet across the desert to Phoenix and Tucson&dagger;. The engineering is proven. The question is why it stops at the regional scale &mdash; why nobody runs the pipe from the Mississippi to Lake Mead.</p>
 
     <h2>The volume problem</h2>
-    <p>Start with the number that breaks the whole analogy. The United States burns through about 20 million barrels of petroleum a day &mdash; roughly 840 million gallons. It withdraws around 322 <em>billion</em> gallons of water a day&dagger;. Not consumption, to be fair &mdash; power plants return most of what they borrow &mdash; but even trimmed to true consumptive use, water demand runs hundreds of times larger than oil demand. Same pumps, same steel, nearly 400 times the cargo.</p>
+    <p>Start with the number that breaks the whole analogy. The United States burns through about 20 million barrels of petroleum a day &mdash; roughly 840 million gallons. It withdraws around 322 <em>billion</em> gallons of water a day&dagger;. Not consumption, to be fair &mdash; power plants return most of what they borrow &mdash; but even trimmed to true consumptive use, water demand runs hundreds of times larger than oil demand. Same pumps, same steel, hundreds of times the cargo.</p>
 
     <p>Here&rsquo;s what that means in hardware. The Keystone XL pipeline &mdash; the one that dominated national politics for a decade &mdash; was designed to carry about 830,000 barrels a day. Run it full-tilt for a year and it moves roughly 39,000 acre-feet&dagger;. The Central Arizona Project canal delivers about 1.5 <em>million</em> acre-feet a year. So one modest regional canal does the work of roughly <b>38 Keystone XLs</b>. And the CAP is a straw in the drink: to move the Colorado River&rsquo;s entire modern annual flow &mdash; the 12&ndash;13 MAF that seven states and Mexico fight over &mdash; you&rsquo;d need on the order of <b>300-plus Keystone XLs</b> running around the clock&dagger;.</p>
 
@@ -1112,7 +1117,7 @@
   /* =============== APP-WIDE CONSTANTS =============== */
   /* Change these once here instead of hunting through every render function. */
   var TOOL_NUMBER = '14';        // PMR Civic Tools catalog number for this tool (used to be hard-typed in 14 places)
-  var NEVADA_CO_RIVER_AF = 0.3;  // Nevada's annual Colorado River apportionment, in MAF (Boulder Canyon Project Act, 1928 \u2014 300,000 AF/yr). Used as a relatable comparison unit in the Colorado deficit math.
+  var NEVADA_CO_RIVER_MAF = 0.3;  // Nevada's annual Colorado River apportionment, in MAF (Boulder Canyon Project Act, 1928 \u2014 300,000 AF/yr). Used as a relatable comparison unit in the Colorado deficit math.
   /* BUMP THIS ON EVERY CONTENT EDIT. It is the only place the freshness date is written,
      and it prints in the footer. This tool's whole subject is expiring paperwork, so a
      page with no visible review date reads as abandoned regardless of how current it is. */
@@ -1177,8 +1182,9 @@
                                  A region with no own-use slice (BC, whose consumptive
                                  use is under 1%) simply has no flagged slice and is
                                  rendered as "<1%".
-       compactsSub, compacts[]   {yr, name, states[], kind:'perp'|'exp'|'none', ends?, text} for the Agreements tab.
-                                 ends is an ISO date; once it has passed, the card reads "Lapsed".
+       compactsSub, compacts[]   {yr, name, states[], kind:'perp'|'exp'|'term'|'none', ends?, text} for the Agreements tab.
+                                 ends is an ISO date; once it has passed, the card reads "Lapsed". 'term' is an
+                                 agreement with a fixed, distant end date (it needs ends).
        thirdTab{type,label,labelAfter?}   type is a key into THIRD_TAB below ('crisis' or 'stakes').
                                  label is the tab button text; a 'crisis' region can also
                                  give labelAfter, used once every dated target has passed
@@ -1212,7 +1218,7 @@
         {id:'riogrande', sea:'gulfmex', name:'RIO GRANDE', w:7, dest:'NM \u00b7 TX \u00b7 Mexico', meta:'1938 Rio Grande Compact \u00b7 CO \u2013 NM \u2013 TX', h:'Rio Grande',
          text:'Rises in the San Juan Mountains, exits through the San Luis Valley. Colorado owes New Mexico an indexed delivery schedule measured at state-line gauges \u2014 the wetter the year, the more Colorado must send. Perpetual, and famously litigated at the Supreme Court.'},
         {id:'colorado', sea:'gulfcal', name:'COLORADO RIVER', w:18, dest:'UT \u00b7 AZ \u00b7 NV \u00b7 CA \u00b7 Mexico', meta:'1922 Colorado River Compact \u00b7 1948 Upper Basin Compact \u00b7 1944 Mexico Treaty', h:'Colorado River',
-         text:'The big one \u2014 roughly 70% of the water leaving the state. The 1922 Compact splits the river 7.5 MAF per year to each basin at Lee Ferry; the 1948 Compact gives Colorado 51.75% of the Upper Basin\u2019s share. Serves ~40 million people and 30 Tribal Nations. The compacts are perpetual \u2014 but the operating rules on top {{2026-12-31|expire in 2026|lapsed at the end of 2026 and were replaced by new federal rules}}.'},
+         text:'The big one \u2014 its system, San Juan included, carries more than half of all the water that rises in Colorado. The 1922 Compact splits the river 7.5 MAF per year to each basin at Lee Ferry; the 1948 Compact gives Colorado 51.75% of the Upper Basin\u2019s share. Serves ~40 million people and 30 Tribal Nations. The compacts are perpetual \u2014 but the operating rules on top {{2026-12-31|expire in 2026|lapsed at the end of 2026 and were replaced by new federal rules}}.'},
         {id:'sanjuan', sea:'gulfcal', name:'SAN JUAN & LA PLATA', w:7, dest:'NM \u00b7 UT (joins Colorado R.)', meta:'1922 La Plata Compact \u00b7 1969 Animas\u2013La Plata Compact', h:'San Juan & La Plata',
          text:'Southwest Colorado\u2019s rivers cross into New Mexico, then rejoin the Colorado system at Lake Powell. The La Plata Compact (also 1922) alternates flows with New Mexico in dry years \u2014 one of the oldest compacts in the country, and still in force.'}
       ],
@@ -1369,7 +1375,7 @@
     wy: {
       name:'Wyoming', abbr:'WY', num:'B',
       title:'The Wyoming <span class="flow">Water Ledger</span>',
-      thesis:'Snow on one Wyoming mountain can end up in <b>three different seas</b> \u2014 the Pacific, the Gulf of Mexico, and the Gulf of California. Wyoming signs more water compacts per resident than any state in the country, and one of its rivers is governed by the Supreme Court itself.',
+      thesis:'Snow on one Wyoming mountain can end up in <b>three different seas</b> \u2014 the Pacific, the Gulf of Mexico, and the Gulf of California. The least populous state is party to seven interstate water compacts, and one of its rivers is governed by the Supreme Court itself.',
       flowH2:'The three-seas state',
       flowSub:'From Three Waters Mountain in the Wind River Range, meltwater parts ways for the Columbia, the Missouri, and the Colorado. Tap a river to follow it out.',
       srcNote:'WATER TO THREE SEAS',
@@ -1438,7 +1444,7 @@
         ]
       },
       reservoirs:[
-        {name:'Pathfinder Reservoir', river:'North Platte River', yearBuilt:1909, capacityAF:1016500, note:'One of the oldest Reclamation dams in the state, still operating 117 years later'},
+        {name:'Pathfinder Reservoir', river:'North Platte River', yearBuilt:1909, capacityAF:1016500, note:'One of the oldest Reclamation dams in the state, and still operating'},
         {name:'Seminoe Reservoir', river:'North Platte River', yearBuilt:1939, capacityAF:1017280},
         {name:'Boysen Reservoir', river:'Wind River', yearBuilt:1952, capacityAF:952400, note:'Supplies the Bighorn Basin'},
         {name:'Glendo Reservoir', river:'North Platte River', yearBuilt:1958, capacityAF:1170505},
@@ -1467,7 +1473,7 @@
       flowH2:'Crown of the continent',
       flowSub:'Montana is the only state on this map that trades water with another country in both directions. Tap a river to follow it out \u2014 or out and back in.',
       srcNote:'PACIFIC \u00b7 GULF \u00b7 HUDSON BAY',
-      riverIntro:{meta:'Select a river above', h:'Three oceans from one peak',
+      riverIntro:{meta:'Select a river above', h:'Three seas from one peak',
         p:'Triple Divide Peak splits the continent three ways \u2014 the only such spot in the lower 48. West of it, Montana\u2019s water joins the Columbia and answers to a treaty with Canada. East of it, the Missouri begins its 2,300-mile run with, remarkably, no interstate compact at all.'},
       rivers:[
         {id:'kootenai', sea:'pacific', name:'KOOTENAI', w:8, dest:'ID \u2192 back to B.C. \u2192 Columbia', meta:'1964 Columbia River Treaty \u00b7 Libby Dam \u00b7 status: in limbo', h:'Kootenai River',
@@ -1564,7 +1570,7 @@
         {id:'spokane', sea:'pacific', name:'SPOKANE', w:4, dest:'WA \u2192 Columbia', meta:'Bi-state aquifer management \u00b7 ID \u2013 WA', h:'Spokane River',
          text:'Drains Lake Coeur d\u2019Alene westward into Washington, riding atop the Spokane Valley\u2013Rathdrum Prairie Aquifer that both states share and jointly manage \u2014 interstate water cooperation without a formal compact.'},
         {id:'salmon', sea:'pacific', name:'SALMON & CLEARWATER', w:9, dest:'join the Snake at Lewiston', meta:'2004 Nez Perce Agreement (Snake River Basin Adjudication)', h:'Salmon & Clearwater rivers',
-         text:'The \u201cRiver of No Return\u201d and the Clearwater are Idaho-internal \u2014 they never leave the state on their own, joining the Snake at its exit. Their flows anchor the 2004 Nez Perce settlement, one of the largest tribal water agreements in the country, resolving 175,000+ claims.'},
+         text:'The \u201cRiver of No Return\u201d and the Clearwater are Idaho-internal \u2014 they never leave the state on their own, joining the Snake at its exit. Their flows anchor the 2004 Nez Perce settlement, one of the largest tribal water agreements in the country, reached inside an adjudication that covered about 150,000 water rights.'},
         {id:'snake', sea:'pacific', name:'SNAKE', w:16, dest:'OR/WA line \u2192 Columbia \u2192 Pacific', meta:'1949 Snake River Compact (ID: 96%) \u00b7 Swan Falls Agreement 1984', h:'Snake River',
          text:'Enters from Wyoming, waters the entire southern Idaho economy, carves Hells Canyon \u2014 deeper than the Grand Canyon\u2020 \u2014 and exits at Lewiston. The 1949 compact hands Idaho 96% of it; the real fights are internal, between surface users and the aquifer pumpers beneath the plain.'},
         {id:'bear', sea:'greatsalt', name:'BEAR', w:5, dest:'UT \u2192 Great Salt Lake (never reaches the sea)', meta:'1958 Bear River Compact (amended 1980) \u00b7 ID \u2013 UT \u2013 WY', h:'Bear River',
@@ -1597,7 +1603,7 @@
         {yr:'1958', name:'Bear River Compact', states:['ID','UT','WY'], kind:'perp', text:'Amended 1980. Splits a line-hopping river by reach and storage right. The Great Salt Lake\u2019s decline is turning this quiet compact into a loud one.'},
         {yr:'1964', name:'Columbia River Treaty', states:['USA','CAN'], kind:'exp', text:'Governs the system Idaho\u2019s panhandle rivers feed. Flood provisions expired Sept 2024; the 2024 agreement-in-principle awaits paused negotiations. The regime runs on interim arrangements.'},
         {yr:'1984', name:'Swan Falls Agreement', states:['ID','Idaho Power'], kind:'perp', text:'The internal grand bargain: settled whether hydropower rights at Swan Falls Dam could strangle upstream growth. Created minimum stream flows and the trust-water framework modern Idaho runs on.'},
-        {yr:'2004', name:'Nez Perce Agreement', states:['ID','Nez Perce','USA'], kind:'perp', text:'Capstone of the Snake River Basin Adjudication \u2014 175,000+ claims resolved, tribal flows secured for salmon, and decades of litigation retired in one settlement.'}
+        {yr:'2004', name:'Nez Perce Agreement', states:['ID','Nez Perce','USA'], kind:'perp', text:'Settled the largest outstanding issue in the Snake River Basin Adjudication, securing tribal flows for salmon and retiring decades of litigation. The wider adjudication, covering about 150,000 water rights, closed in 2014.'}
       ],
       thirdTab:{label:'The Stakes', type:'stakes'},
       stakes:{
@@ -1632,7 +1638,7 @@
          why:'The standard comparison\u2020 \u2014 a Great Lake\u2019s worth of water under the potato fields, which is why the 2024 curtailment fight mattered so much.'},
         {q:'Which of these is NOT true of Idaho on this map?',
          opts:['Major rivers flow into it from other states','It shares a water treaty issue with Canada','It is a pure headwaters state like Colorado','Nearly all its water exits via one river'], a:2,
-         why:'Idaho is the exception \u2014 the Snake arrives from Wyoming and the Kootenai and Clark Fork from Montana/B.C. Colorado, Wyoming (mostly), and Montana are the pure headwaters states.'}
+         why:'Idaho is the exception \u2014 the Snake arrives from Wyoming, and the Kootenai and Clark Fork arrive from Montana. Colorado is the classic headwaters state.'}
       ]
     },
 
@@ -1649,15 +1655,15 @@
         {id:'columbia', sea:'pacific', name:'COLUMBIA', w:16, dest:'south to WA \u2192 Pacific', meta:'1964 Columbia River Treaty \u00b7 status: modernization talks paused', h:'Columbia River',
          text:'Born at Columbia Lake near Canal Flats, the river runs about 320 km north before doubling back south at the Big Bend near Mica Dam \u2014 roughly 760 km inside Canada in total before it ever reaches Washington State. Three Canadian dams (Duncan, Keenleyside, Mica) hold back that water under the treaty, in exchange for the "Canadian Entitlement": BC\u2019s negotiated share of the extra U.S. hydropower its storage makes possible.'},
         {id:'kootenay', sea:'pacific', name:'KOOTENAY', w:8, dest:'south to MT \u2192 ID \u2192 back to BC \u2192 Columbia', meta:'Same 1964 treaty \u00b7 coordinated with Libby Dam, Montana', h:'Kootenay River',
-         text:'BC\u2019s version of the boomerang Montana and Idaho already know: the Kootenay (spelled Kootenai south of the border) leaves Canada near Kootenay National Park, loops through Montana and Idaho, and returns to BC to join the Columbia at Castlegar. Libby Dam, just across the line in Montana, backs Lake Koocanusa some 68 km into BC \u2014 one reservoir, two countries.'},
+         text:'BC\u2019s version of the boomerang Montana and Idaho already know: the Kootenay (spelled Kootenai south of the border) rises in the Rockies around Kootenay National Park, runs south into Montana, loops through Idaho, and returns to BC to join the Columbia at Castlegar. Libby Dam, just across the line in Montana, backs Lake Koocanusa some 68 km into BC \u2014 one reservoir, two countries.'},
         {id:'peace', sea:'arctic', name:'PEACE', w:10, dest:'east to AB \u2192 Arctic Ocean', meta:'1997 Mackenzie River Basin Transboundary Waters Master Agreement', h:'Peace River',
-         text:'The only river on this entire map bound for the Arctic. The W.A.C. Bennett Dam backs it into Williston Lake \u2014 the seventh-largest reservoir in the world by volume\u2020 \u2014 before it crosses into Alberta, joins the Athabasca and the Mackenzie, and empties into the Beaufort Sea roughly 4,000 km later.'},
+         text:'Bound for the Arctic, not the Pacific. The W.A.C. Bennett Dam backs it into Williston Lake \u2014 the seventh-largest reservoir in the world by volume\u2020 \u2014 before it crosses into Alberta, joins the Athabasca and the Mackenzie, and empties into the Beaufort Sea roughly 4,000 km later.'},
         {id:'fraser', sea:'pacific', name:'FRASER', w:9, dest:'stays in BC \u2192 Pacific at Vancouver', meta:'No transboundary agreement \u2014 entirely a BC river', h:'Fraser River',
          text:'The river that never leaves. BC\u2019s longest river runs 1,375 km from the Rockies to Vancouver without crossing a border, is never dammed on its main stem, and remains the most productive salmon river on the Pacific coast \u2014 the rare major river on this whole map with no compact, no treaty, and nobody else to negotiate with.'},
         {id:'skagit', sea:'pacific', name:'SKAGIT & OKANAGAN', w:5, dest:'south to WA \u2192 Pacific / Columbia', meta:'1984 Skagit River Treaty (High Ross) \u00b7 Okanagan\u2013Osoyoos IJC orders', h:'Skagit & Okanagan rivers',
          text:'Two quieter border stories. In 1984, Seattle agreed to leave the Skagit Valley unflooded for 80 years \u2014 the deal runs to 2065 \u2014 in exchange for BC supplying power at the rate a taller dam would have produced. Further east, Okanagan and Osoyoos lake levels are managed under longstanding orders from the International Joint Commission, shared with Washington State.'},
         {id:'flathead', sea:'pacific', name:'FLATHEAD (NORTH FORK)', w:4, dest:'south to MT \u2192 Columbia system', meta:'2010 BC\u2013Montana MOU \u00b7 2011 BC Flathead Watershed Area Conservation Act', h:'Flathead River (North Fork)',
-         text:'A rare water story with a happy ending. Proposed coal and gas development in BC\u2019s Flathead Valley alarmed Montana and Glacier National Park; in 2011 BC legislated a permanent ban on mining and energy development in its side of the valley. Montana\u2019s matching federal bill never passed \u2014 but most oil and gas leases on its side were voluntarily surrendered anyway.'}
+         text:'A rare water story with a happy ending. Proposed coal and gas development in BC\u2019s Flathead Valley alarmed Montana and Glacier National Park; in 2011 BC legislated a permanent ban on mining and energy development in its side of the valley. Congress followed in December 2014, closing federal land in Montana\u2019s North Fork to new mining claims and oil and gas leasing. Most existing leases there were also voluntarily surrendered.'}
       ],
       stats:[
         {n:'760km\u2020', l:'the Columbia flows inside Canada before it ever reaches the U.S. border'},
@@ -1682,7 +1688,7 @@
       compacts:[
         {yr:'1909', name:'Boundary Waters Treaty', states:['CAN','USA'], kind:'perp', text:'Created the International Joint Commission and the framework behind dozens of smaller BC\u2013Washington orders, including the Skagit, Osoyoos, and Similkameen arrangements.'},
         {yr:'1964', name:'Columbia River Treaty', states:['CAN','USA'], kind:'exp', text:'Coordinates BC\u2019s three treaty dams with Libby Dam in Montana. Assured flood-control terms expired in September 2024; a 2024 agreement-in-principle sits unratified while modernization talks remain paused.'},
-        {yr:'1984', name:'Skagit River Treaty (High Ross)', states:['BC','USA'], kind:'perp', text:'A permanent trade: BC keeps the Skagit Valley unflooded through 2065, and Seattle pays for power at the rate a taller dam would have produced instead.'},
+        {yr:'1984', name:'Skagit River Treaty (High Ross)', states:['BC','USA'], kind:'term', ends:'2065-12-31', text:'A long-term trade: BC keeps the Skagit Valley unflooded through 2065, and Seattle pays for power at the rate a taller dam would have produced instead.'},
         {yr:'1997', name:'Mackenzie River Basin Transboundary Waters Master Agreement', states:['BC','AB','SK','YT','NWT'], kind:'perp', text:'A cooperative framework \u2014 not a fixed-percentage split \u2014 for the Peace, Athabasca, and Liard systems heading to the Arctic. Looser and younger than anything on the U.S. side of this map.'},
         {yr:'2010/2011', name:'BC\u2013Montana Flathead Agreement', states:['BC','MT'], kind:'perp', text:'A memorandum of understanding, then a BC law, banning mining and energy development in the province\u2019s side of the Flathead Valley \u2014 ending a cross-border fight with conservation instead of a compact.'}
       ],
@@ -1725,7 +1731,7 @@
       flowSub:'Alberta\u2019s water splits into two systems with two very different governance styles: a hard 50% rule heading toward Hudson Bay, and a looser cooperative framework heading to the Arctic. Tap a river to see which applies.',
       srcNote:'FROM ONE ICEFIELD, TWO DIRECTIONS',
       riverIntro:{meta:'Select a river above', h:'The 50% province',
-        p:'Alberta is upstream of everyone here \u2014 there\u2019s no one else to blame for a dry year. Its rivers split into the Saskatchewan system (a hard quota owed to Saskatchewan) and the Arctic-bound system (a cooperative framework, no fixed percentage). Pick a river to see which rulebook applies.'},
+        p:'On the water it owes east, Alberta is the upstream party: those rivers rise mostly in its own Rockies, so a dry year is hard to pin on a neighbor. Its rivers split into the Saskatchewan system (a hard quota owed to Saskatchewan) and the Arctic-bound system (a cooperative framework, no fixed percentage). Pick a river to see which rulebook applies.'},
       rivers:[
         {id:'bow', sea:'hudson', name:'BOW', w:6, dest:'joins Oldman \u2192 South Saskatchewan \u2192 SK', meta:'1969 Master Agreement on Apportionment \u00b7 basin closed to new licenses since 2006', h:'Bow River',
          text:'Runs through Calgary from a glacier near Lake Louise. So heavily allocated that Alberta closed the entire South Saskatchewan basin to new water licenses in 2006 \u2014 its own version of Idaho\u2019s aquifer crunch, decided ahead of a crisis instead of during one.'},
@@ -1815,7 +1821,7 @@
 
   var HOME_STATS = [
     {n:'6', l:'headwaters regions — four states, two provinces, the continent’s roof'},
-    {n:'6', l:'seas receive their water: Pacific, Gulf of Mexico, Gulf of California, Hudson Bay, Atlantic, Arctic'},
+    {n:'5', l:'seas receive their water: Pacific, Arctic, Hudson Bay, Gulf of Mexico, Gulf of California'},
     {n:'2', l:'big agreements in flux right now: the post-2026 Colorado River rules &amp; the Columbia River Treaty'},
     {n:'1909', l:'the year the paperwork era began, with the U.S.–Canada Boundary Waters Treaty'}
   ];
@@ -1855,10 +1861,11 @@
     arctic:   {label:'Arctic',              v:'--basin-arctic',   light:'#9e4aa4', dark:'#b066b4'},
     atlantic: {label:'Atlantic drainage',   v:'--basin-atlantic', light:'#269e5f', dark:'#269e5f'},
     gulfcal:  {label:'Gulf of California',  v:'--basin-gulfcal',  light:'#be5a0a', dark:'#c7692c'},
-    /* No hue: neither is an ocean. `home` is solid ink; `none` and `mixed` are hatched. */
+    /* No hue: neither is an ocean. `home` is solid ink; `none` and `mixed` share one grey, so their
+       PATTERN tells them apart: diagonal stripes for `none`, crosshatch for `mixed`. */
     home:     {label:'Used where it falls', v:'--basin-home',     light:'#55707e', dark:'#8fa8b4', noHue:true},
     none:     {label:'Reaches no ocean',    v:'--basin-none',     light:'#7d8a91', dark:'#9fb0b8', noHue:true, hatch:true},
-    mixed:    {label:'Splits several ways', v:'--basin-none',     light:'#7d8a91', dark:'#9fb0b8', noHue:true, hatch:true}
+    mixed:    {label:'Splits several ways', v:'--basin-none',     light:'#7d8a91', dark:'#9fb0b8', noHue:true, hatch:true, cross:true}
   };
   /* The named endpoints. `short` is what fits on a chart node; `label` is the full name.
      Hudson Bay and the Gulf of Mexico share the Atlantic hue because they are both Atlantic
@@ -1923,7 +1930,7 @@
     {id:'minute', term:'Minute (as in Minute 334)', match:['Minute 334','Minute 323','Minute 319'],
      def:'An amendment to the 1944 U.S.–Mexico Water Treaty, negotiated through the International Boundary and Water Commission rather than by treaty renegotiation. Minutes set how the two countries share shortages: Minute 323 was written to run through 2026, and Minute 334, signed in September 2026, covers 2027–2028.'},
     {id:'divide', term:'Continental Divide', match:['Continental Divide'],
-     def:'The ridge line separating water draining to the Pacific from water draining toward the Atlantic and the Gulf of Mexico. North America has a second, less famous divide sending water to Hudson Bay — which is why Montana’s Triple Divide Peak can feed three oceans at once.'},
+     def:'The ridge line separating water draining to the Pacific from water draining toward the Atlantic and the Gulf of Mexico. North America has a second, less famous divide sending water to Hudson Bay — which is why Montana’s Triple Divide Peak can feed three seas at once.'},
     {id:'transbasin', term:'Transbasin diversion', match:['transbasin diversion','transbasin diversions','transbasin'],
      def:'Moving water out of the basin it fell in and into a different one, usually through a tunnel. Colorado pushes roughly half a million acre-feet a year eastward under the Divide this way — which is how 80% of the state’s people live where only 20% of its water lands.'}
   ];
@@ -1961,7 +1968,7 @@
 
      GLOBE_REGION_PIN is deliberately NOT a political centroid. This tool is about where water is
      BORN, so each pin sits on that region's hydrological high ground: Montana's is Triple Divide
-     Peak, the one point on the continent that sheds to three oceans; Alberta's is Snow Dome on the
+     Peak, which sheds to three seas; Alberta's is Snow Dome on the
      Columbia Icefield, which does the same thing on the Canadian side. A centroid of Alberta would
      land in prairie farmland several hundred kilometres from any headwater and quietly contradict
      the map's entire claim.
@@ -1978,7 +1985,7 @@
   var GLOBE_REGION_PIN = {
     co: {lat:39.12,  lon:-106.44, note:'Sawatch Range — the Colorado headwaters'},
     wy: {lat:43.06,  lon:-109.87, note:'Three Waters Mountain — water to three seas'},
-    mt: {lat:48.61,  lon:-113.52, note:'Triple Divide Peak — water to three oceans'},
+    mt: {lat:48.61,  lon:-113.52, note:'Triple Divide Peak — water to three seas'},
     id: {lat:44.14,  lon:-114.93, note:'Sawtooths — the Salmon and Snake headwaters'},
     bc: {lat:53.70,  lon:-122.70, note:'Central B.C. — the Fraser/Peace divide'},
     ab: {lat:52.19,  lon:-117.24, note:'Snow Dome, Columbia Icefield — three-ocean apex'}
@@ -2064,7 +2071,7 @@
      into the map SVG in renderHome() — six strings of content living inside a render function,
      which is exactly what the data block exists to prevent. */
   var MAP_TAGS = {
-    bc:'a treaty, not a compact', ab:'the 50% province', mt:'water to 3 oceans',
+    bc:'a treaty, not a compact', ab:'the 50% province', mt:'water to 3 seas',
     id:'the Snake funnel',        wy:'water to 3 seas',  co:'nothing flows in'
   };
 
@@ -2262,7 +2269,9 @@
       .filter(function(x){ return x.sum; })
       .sort(function(a,b){ return b.sum.avgAge - a.sum.avgAge; });
     if (!items.length) return '';
-    var overallAvg = Math.round(items.reduce(function(s,x){ return s + x.sum.avgAge; }, 0) / items.length);
+    /* Averaged over every reservoir, NOT over the regional averages, which would weight a region with
+       three dams the same as one with six. */
+    var overallAvg = reservoirSummary(items.reduce(function(a,x){ return a.concat(x.st.reservoirs); }, [])).avgAge;
     var count = items.reduce(function(a,x){ return a + x.sum.count; }, 0);
     /* Bars of average age were replaced by a strip plot of build years. The average was the summary
        of the story; the strip plot IS the story \u2014 you can see the window rather than be told about it. */
@@ -2359,10 +2368,10 @@
     return '<div class="lead-stats">' +
       '<div class="ls"><span class="deco ls-tag ls-tag-bm" aria-hidden="true">BM</span>' +
         '<div class="ls-n ls-big">' + h.top2Share + '%</div>' +
-        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 1</span>of the water goes to just two places: the ' + h.top2[0].label + ' and the ' + h.top2[1].label + '</div></div>' +
+        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 1</span>of the six regions’ combined outflow goes to just two places: the ' + h.top2[0].label + ' and the ' + h.top2[1].label + '</div></div>' +
       '<div class="ls"><span class="deco ls-tag ls-tag-bm" aria-hidden="true">BM</span>' +
         '<div class="ls-n ls-small">' + h.gulfcalShare.toFixed(1) + '%</div>' +
-        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 2</span>is carried by the Colorado \u2014 the river the 2026 fight is about</div></div>' +
+        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 2</span>of that total is the Colorado\u2019s \u2014 the river the 2026 fight is about</div></div>' +
       '<button type="button" class="ls-jump" id="leadJump">See where it all ends up \u2193</button>' +
     '</div>';
   }
@@ -2391,9 +2400,9 @@
 
     return '<div class="pie-card cont-card" id="contCard" style="margin-top:14px">' +
       '<h3 class="cont-h">Where It All Ends Up</h3>' +
-      '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Sized by actual annual flow, <b>' +
-        top2Share + '% of the water off the roof of the continent goes to just two places</b> — ' +
-        top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river the entire 2026 fight is about, carries about <b>' +
+      '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Add up what flows out of each one and <b>' +
+        top2Share + '% of that total is headed to just two places</b> — ' +
+        top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river the entire 2026 fight is about, accounts for about <b>' +
         gulfcalShare.toFixed(1) + '%</b>.</p>' +
       '<div class="sankey-wrap">' +
         sankeySvg(c.sources, c.dests, links, {
@@ -2414,7 +2423,8 @@
         ? foldHtml('Show the other ' + (rows.length - CONT_LEGEND_SHOWN) + ' destinations',
                    '<div class="pie-legend">' + flowLegend(rows.slice(CONT_LEGEND_SHOWN)) + '</div>')
         : '') +
-      '<p class="pie-note">† Flow totals are rough annual averages and are not all measured the same way — see the note on the ' +
+      '<p class="pie-note">† Each region is measured on what leaves it, so water that passes from one of these regions into the next (the Peace, Clark Fork, Kootenai and Snake) is counted in both. ' +
+        'That makes the total and the two-destination share run high, and the Colorado’s share run low. Flows are also rough annual averages, not all measured the same way — see the note on the ' +
         '<a href="#compare" style="color:var(--river)">comparison page</a>. Read the ranking with confidence and the decimals with care.</p>' +
     '</div>';
   }
@@ -2423,9 +2433,9 @@
   /* =============== THE GLOBE ===============
      The continental card above this one is a diagram with no geography in it at all: six boxes on
      the left, eight on the right, ribbons between. That is the right shape for reading proportions
-     and the wrong shape for the claim underneath them — that five of these six regions sit within a
-     few hundred miles of each other on one mountain spine, and their water leaves for six different
-     edges of the continent. This card draws the same numbers on the earth instead.
+     and the wrong shape for the claim underneath them — that these six regions sit close together
+     on one mountain spine, and their water leaves for five different seas. This card draws the same
+     numbers on the earth instead.
 
      Same data, same volumes, same fixed BASINS palette. Nothing here is a second set of figures
      that could drift out of step with the ribbons: the arcs are built from continentalChart(), the
@@ -2971,7 +2981,7 @@
       ctx.globalAlpha = dim ? GLOBE_DIM_ALPHA : GLOBE_ARC_ALPHA;
       ctx.strokeStyle = basin[pal.dark ? 'dark' : 'light'];
       ctx.lineWidth = a.w;
-      ctx.setLineDash(basin.hatch ? [4, 3] : []);
+      ctx.setLineDash(basin.cross ? [1.5, 3] : basin.hatch ? [4, 3] : []);
       globeStrokeChain(ctx, a.chain, T, cx, cy, R);
     });
     ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
@@ -3000,7 +3010,7 @@
     });
     /* REGIONS ARE LABELLED WITH THEIR TWO-LETTER CODE, not their name, and that is a decision the
        card's own headline forces rather than a space-saving compromise. Five of these six pins sit
-       inside about 700 miles of each other — that proximity IS the claim — so on a 480px globe the
+       close together on one spine — that proximity IS the claim — so on a 480px globe the
        whole cluster is roughly 100px across. "British Columbia" is 218px of monospace. Six names
        cannot be attached to six pins in that space by any placement rule; they can only be fanned
        out on long leaders until the reader can no longer tell which name belongs to which dot.
@@ -3076,8 +3086,8 @@
     var used = [];
     rows.forEach(function(r){ r.dests.forEach(function(d){ if (used.indexOf(d.basin) === -1) used.push(d.basin); }); });
     return '<div class="pie-card cont-card" id="globeCard" style="margin-top:14px">' +
-      '<h3 class="cont-h">Six Regions, One Spine, Six Coastlines</h3>' +
-      '<p class="cont-p">The chart above has no geography in it — boxes on the left, boxes on the right. Spin this and the same numbers become a shape: <b>five of the six regions sit within about 700 miles of each other</b> on one mountain spine, and the water leaving them arrives at six different edges of the continent. The thickest arc runs from British Columbia to the Pacific. The Colorado’s is the short one, aimed at a gulf it no longer reaches in most years.</p>' +
+      '<h3 class="cont-h">Six Regions, One Spine, Five Seas</h3>' +
+      '<p class="cont-p">The chart above has no geography in it — boxes on the left, boxes on the right. Spin this and the same numbers become a shape: <b>all six regions sit within about 1,300 miles of each other</b> on one mountain spine, and the water leaving them arrives at five different seas, plus one lake with no outlet. The thickest arc runs from British Columbia to the Pacific. The Colorado’s is the short one, aimed at a gulf it no longer reaches in most years.</p>' +
       '<div class="globe-stage">' +
         /* role="img" AND tabindex: a canvas is one opaque node to a screen reader, so the label has
            to carry what the picture says, and the element has to be focusable for the arrow keys to
@@ -3111,7 +3121,7 @@
             '<span class="gk-co">' + fmtLatLon(r.pin.lat, r.pin.lon) + ' · ' + r.pin.note + '</span></span>' +
             '<span class="gk-dests">' + r.dests.map(function(d){
               var b = BASINS[d.basin] || BASINS.home;
-              return '<span class="gk-d"><i class="' + (b.hatch ? 'hatched' : '') + '" style="background:var(' + b.v + ')"></i>' +
+              return '<span class="gk-d"><i class="' + hatchClass(b) + '" style="background-color:var(' + b.v + ')"></i>' +
                 d.label + ' · ' + d.maf + ' MAF†' + (d.drawn ? '' : ' · no arc') + '</span>';
             }).join('') + '</span></button>';
         }).join('') +
@@ -3729,7 +3739,7 @@
       '</div></div>' +
       '<div class="map-hint" id="mapHint" aria-live="polite">' +
         '<div class="meta">The headwaters club</div>' +
-        '<p>Between them these six regions are party to 20+ compacts and agreements, three treaties spanning Canada and Mexico, several Supreme Court decrees, and the two largest tribal water settlements in U.S. history. Hover a region for its one-line r\u00e9sum\u00e9, or pick one from the list.</p>' +
+        '<p>Between them these six regions are party to 20+ compacts and agreements, four treaties with Canada and Mexico, several Supreme Court decrees, and some of the largest tribal water settlements in U.S. history. Hover a region for its one-line r\u00e9sum\u00e9, or pick one from the list.</p>' +
       '</div>' +
       /* Intro and headline stats sit BELOW the map: search and map are the page's main
          interaction, and on a phone the paragraph used to push both off the first screen.
@@ -3773,6 +3783,7 @@
       /* Last thing on the home page, deliberately: it sits right above the page-wide "Data
          notes & confidence" footer, which is exactly the register this belongs in. */
       evaporationCardHtml();
+    window.scrollTo(0, 0);   // like every other view; without it "Back to the map" lands mid-page
 
     var leadJump = document.getElementById('leadJump');
     if (leadJump) leadJump.addEventListener('click', function(){
@@ -4058,6 +4069,10 @@
     s += '<defs><pattern id="skHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
          '<rect width="7" height="7" fill="var(--basin-none)" opacity="0.30"></rect>' +
          '<line x1="0" y1="0" x2="0" y2="7" stroke="var(--basin-none)" stroke-width="3.4"></line>' +
+         '</pattern>' +
+         '<pattern id="skCross" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+         '<rect width="7" height="7" fill="var(--basin-none)" opacity="0.30"></rect>' +
+         '<path d="M0,0V7M0,0H7" stroke="var(--basin-none)" stroke-width="2.6"></path>' +
          '</pattern></defs>';
 
     links.forEach(function(k){
@@ -4066,7 +4081,7 @@
       var ha = Math.max(SANKEY_MIN_BAND, (k.value / totalV) * (plotH - SANKEY_GAP * Math.max(0, sources.length - 1)));
       var hb = Math.max(SANKEY_MIN_BAND, (k.value / totalV) * (plotH - SANKEY_GAP * Math.max(0, dests.length - 1)));
       var basin = BASINS[k.basin] || BASINS.home;
-      var fill = basin.hatch ? 'url(#skHatch)' : 'var(' + basin.v + ')';
+      var fill = basinFill(basin, '');
       s += '<path class="sk-band" data-k="' + k.key + '" tabindex="0" role="button"' +
            ' aria-label="' + escapeHtml(k.title) + '"' +
            ' d="' + sankeyBand(xS + SANKEY_NODE_W, a.cursor, xD, b.cursor, ha, hb) + '"' +
@@ -4079,7 +4094,7 @@
       map.__order.forEach(function(id){
         var e = map[id], n = e.node;
         var basin = n.basin ? (BASINS[n.basin] || BASINS.home) : null;
-        var fill = basin ? (basin.hatch ? 'url(#skHatch)' : 'var(' + basin.v + ')') : 'var(--ink)';
+        var fill = basin ? basinFill(basin, '') : 'var(--ink)';
         out += '<rect class="sk-node" data-n="' + id + '" x="' + x + '" y="' + e.y.toFixed(1) + '" width="' + SANKEY_NODE_W +
                '" height="' + e.h.toFixed(1) + '" rx="3" style="fill:' + fill + '"></rect>';
         var twoLine = e.h >= SANKEY_TWO_LINE_MIN_H && n.sub;
@@ -4165,7 +4180,10 @@
       escapeHtml('Ribbons from each of the six headwaters regions to the Pacific, the Arctic, and everywhere else, sized by annual flow') + '">';
     sv += '<defs><pattern id="skHatchP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
           '<rect width="7" height="7" fill="var(--basin-none)" opacity="0.30"></rect>' +
-          '<line x1="0" y1="0" x2="0" y2="7" stroke="var(--basin-none)" stroke-width="3.4"></line></pattern></defs>';
+          '<line x1="0" y1="0" x2="0" y2="7" stroke="var(--basin-none)" stroke-width="3.4"></line></pattern>' +
+          '<pattern id="skCrossP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+          '<rect width="7" height="7" fill="var(--basin-none)" opacity="0.30"></rect>' +
+          '<path d="M0,0V7M0,0H7" stroke="var(--basin-none)" stroke-width="2.6"></path></pattern></defs>';
     var srcAvail = PLOT - SANKEY_GAP * Math.max(0, c.sources.length - 1);
     var dstAvail = PLOT - SANKEY_GAP * Math.max(0, dests.length - 1);
     links.forEach(function(k){
@@ -4176,7 +4194,7 @@
       var basin = BASINS[k.basin] || BASINS.home;
       sv += '<path class="sk-band" data-k="' + k.key + '" tabindex="0" role="button" aria-label="' + escapeHtml(k.title) + '"' +
             ' d="' + sankeyBand(xS + NODE, a.cursor, xD, b.cursor, ha, hb) + '"' +
-            ' style="fill:' + (basin.hatch ? 'url(#skHatchP)' : 'var(' + basin.v + ')') + '"><title>' + escapeHtml(k.title) + '</title></path>';
+            ' style="fill:' + basinFill(basin, 'P') + '"><title>' + escapeHtml(k.title) + '</title></path>';
       a.cursor += ha; b.cursor += hb;
     });
     /* Left: node bars plus a two-letter code, spread apart where the small regions crowd together. */
@@ -4200,7 +4218,7 @@
     /* Right: three nodes, each tall enough for a name and a share, so no collision handling is needed. */
     dests.forEach(function(d){
       var e = D[d.id], basin = d.basin ? (BASINS[d.basin] || BASINS.home) : null;
-      var fill = basin ? (basin.hatch ? 'url(#skHatchP)' : 'var(' + basin.v + ')') : 'var(--ink-soft)';
+      var fill = basin ? basinFill(basin, 'P') : 'var(--ink-soft)';
       sv += '<rect class="sk-node" data-n="' + d.id + '" x="' + xD + '" y="' + e.y.toFixed(1) + '" width="' + NODE + '" height="' +
             e.h.toFixed(1) + '" rx="3" style="fill:' + fill + '"></rect>';
       var mid = e.y + e.h / 2;
@@ -4218,9 +4236,9 @@
     return '<div class="stackbar" role="img" aria-label="Proportional bar of the same shares">' +
       segs.map(function(g){
         var basin = BASINS[g.basin] || BASINS.home;
-        var cls = basin.hatch ? ' hatched' : '';
+        var cls = hatchClass(basin);
         return '<span class="sb-seg' + cls + '" data-k="' + g.key + '" style="flex:' + g.value.toFixed(4) +
-               ';background:var(' + basin.v + ')" title="' + escapeHtml(g.title) + '"></span>';
+               ';background-color:var(' + basin.v + ')" title="' + escapeHtml(g.title) + '"></span>';
       }).join('') + '</div>';
   }
 
@@ -4230,7 +4248,7 @@
     return rows.map(function(r){
       var basin = BASINS[r.basin] || BASINS.home;
       return '<button class="leg-row" type="button" data-k="' + r.key + '" aria-pressed="false">' +
-        '<span class="leg-sw' + (basin.hatch ? ' hatched' : '') + '" style="background:var(' + basin.v + ')"></span>' +
+        '<span class="leg-sw' + hatchClass(basin) + '" style="background-color:var(' + basin.v + ')"></span>' +
         '<span class="leg-pct">' + r.pct + '</span>' +
         '<span class="leg-lab">' + r.label + '<span class="leg-sub">' + r.sub + '</span></span></button>';
     }).join('');
@@ -4297,10 +4315,18 @@
 
   /* The basin key, spelled out in words. Required, not decorative: the four-hue palette groups
      destinations by ocean basin, and a reader has no way to know that unless it is stated. */
+  /* The one place that turns a BASINS entry into a pattern: a CSS class for HTML marks, a fill for SVG
+     ribbons (`suffix` is 'P' for the phone diagram, which carries its own <defs>). */
+  /* HTML swatches must set background-COLOR inline: the `background` shorthand wipes the pattern's
+     background-image, which is how the hatching silently went missing. */
+  function hatchClass(b){ return b.hatch ? (b.cross ? ' hatched cross' : ' hatched') : ''; }
+  function basinFill(b, suffix){
+    return b.hatch ? 'url(#' + (b.cross ? 'skCross' : 'skHatch') + suffix + ')' : 'var(' + b.v + ')';
+  }
   function basinKeyHtml(ids){
     return '<div class="basin-key">' + ids.map(function(id){
       var b = BASINS[id];
-      return '<span class="bk"><i class="' + (b.hatch ? 'hatched ' : '') + '" style="background:var(' + b.v + ')"></i>' +
+      return '<span class="bk"><i class="' + hatchClass(b) + '" style="background-color:var(' + b.v + ')"></i>' +
         b.label + '</span>';
     }).join('') + '</div>';
   }
@@ -4594,7 +4620,7 @@
                which understated the multiple substantially. Fixed to: gap \u00f7 Nevada's real
                ~0.3 MAF/yr allocation, rounded to one decimal. */
             deficitTxt.innerHTML = 'The paperwork promises <b>' + gap.toFixed(1) + ' MAF</b> more water than the river is carrying \u2014 about ' +
-              Math.round((gap / NEVADA_CO_RIVER_AF) * 10) / 10 + 'x the amount Nevada is allocated each year.';
+              Math.round((gap / NEVADA_CO_RIVER_MAF) * 10) / 10 + 'x the amount Nevada is allocated each year.';
           } else {
             deficitTxt.innerHTML = 'At this flow the paper balances. The river hasn\u2019t averaged this since before the megadrought.';
           }
@@ -4790,6 +4816,7 @@
         b.setAttribute('aria-pressed', b.getAttribute('data-r') === id ? 'true' : 'false');
       });
       detail.innerHTML = '<div class="meta">' + r.meta + '</div><h3>' + r.h + '</h3><p>' + r.text + '</p>';
+      linkTerms(detail.closest('.panel'));
     }
     holder.querySelectorAll('[data-r]').forEach(function(el){
       var id = el.getAttribute('data-r');
@@ -4812,11 +4839,12 @@
       grid.innerHTML = '';
       st.compacts.forEach(function(c){
         if (filter === 'perp' && c.kind !== 'perp') return;
-        if (filter === 'exp' && c.kind !== 'exp') return;
+        if (filter === 'exp' && c.kind !== 'exp' && c.kind !== 'term') return;
         var card = document.createElement('div');
         card.className = 'card';
         var chips = c.states.map(function(x){ return '<span class="chip">' + x + '</span>'; }).join('');
         var badge = c.ends && isPast(c.ends) ? '<span class="badge ended">Lapsed ' + fmtDate(c.ends) + '</span>'
+                  : c.kind === 'term' ? '<span class="badge fixed">Fixed term \u2014 runs through ' + c.ends.slice(0, 4) + '</span>'
                   : c.kind === 'perp' ? '<span class="badge perp">Perpetual \u2014 no expiry</span>'
                   : c.kind === 'exp'  ? '<span class="badge exp">Expiring / in limbo</span>'
                   : '<span class="badge none">No compact \u2014 other law governs</span>';
@@ -4827,9 +4855,10 @@
       if (!grid.children.length){
         var empty = document.createElement('div');
         empty.className = 'card';
-        empty.innerHTML = '<h3>Nothing expiring here</h3><p>' + st.name + '\u2019s compacts are all perpetual \u2014 its exposure to expiring agreements runs through the shared Colorado River or Columbia systems. See the ' + thirdTabLabel(st) + ' tab.</p><span class="badge perp">All perpetual</span>';
+        empty.innerHTML = '<h3>Nothing temporary here</h3><p>None of the agreements listed for ' + st.name + ' has an end date or is in limbo. For what is still being argued over, see the \u201c' + thirdTabLabel(st) + '\u201d tab.</p><span class="badge perp">No end dates</span>';
         grid.appendChild(empty);
       }
+      linkTerms(grid.closest('.panel'));
     }
     renderCards('all');
     app.querySelectorAll('.filter').forEach(function(f){
@@ -4862,17 +4891,26 @@
         var expl = document.createElement('div');
         expl.className = 'expl';
         expl.textContent = item.why;
-        item.opts.forEach(function(o, oi){
+        /* Options are shuffled on every mount. As authored, B was right 17 times in 25 and D never, so
+           a reader could pass without reading. `a` still indexes the AUTHORED order. */
+        var order = item.opts.map(function(_o, i){ return i; });
+        for (var n = order.length - 1; n > 0; n--){
+          var j = Math.floor(Math.random() * (n + 1)), swap = order[n];
+          order[n] = order[j]; order[j] = swap;
+        }
+        order.forEach(function(oi){
+          var o = item.opts[oi];
           var b = document.createElement('button');
           b.className = 'opt';
           b.type = 'button';
           b.textContent = o;
+          if (oi === item.a) b.setAttribute('data-answer', '');
           b.addEventListener('click', function(){
             if (qd.dataset.done) return;
             qd.dataset.done = '1';
             answered++;
             if (oi === item.a){ b.classList.add('right'); correct++; }
-            else { b.classList.add('wrong'); opts.children[item.a].classList.add('right'); }
+            else { b.classList.add('wrong'); opts.querySelector('[data-answer]').classList.add('right'); }
             Array.prototype.forEach.call(opts.children, function(x){ x.disabled = true; });
             expl.classList.add('show');
             if (answered === st.quiz.length){
@@ -4892,6 +4930,7 @@
         qd.appendChild(expl);
         quizBox.appendChild(qd);
       });
+      linkTerms(quizBox.closest('.panel'));
     }
     mountQuiz();
     document.getElementById('retryBtn').addEventListener('click', function(){
@@ -4924,17 +4963,20 @@
      structurally incapable of inserting markup inside a tag, splitting an element, or
      corrupting the hand-authored HTML in the STATES prose fields, because it never sees or
      produces tag text — it only ever replaces one text node with a small fragment.
-     Each term is linked at most ONCE per render, on its first occurrence: a paragraph where
-     every instance of "acre-foot" is dotted reads like a ransom note. */
+     Each term is linked at most ONCE within `root`, on its first occurrence: a paragraph where
+     every instance of "acre-foot" is dotted reads like a ransom note. Terms already linked there
+     count, so it is safe to call again after part of the view has been re-rendered. */
   function linkTerms(root){
     var used = {};
+    Array.prototype.forEach.call(root.querySelectorAll('.term'), function(b){ used[b.getAttribute('data-term')] = true; });
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function(node){
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         for (var p = node.parentNode; p && p !== root; p = p.parentNode){
           if (p.nodeType !== 1) continue;
           if (TERM_SKIP.test(p.nodeName.toUpperCase())) return NodeFilter.FILTER_REJECT;
-          if (p.classList && p.classList.contains('term')) return NodeFilter.FILTER_REJECT;
+          /* .map-legend ignores pointer events, so a term there would look tappable and not be. */
+          if (p.classList && (p.classList.contains('term') || p.classList.contains('map-legend'))) return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -5139,6 +5181,7 @@
   function redrawCompare(){
     document.getElementById('cmpHolder').innerHTML = compareBody();
     wireCompare();
+    linkTerms(app);
   }
   function wireCompare(){
     app.querySelectorAll('th button[data-sort]').forEach(function(b){
@@ -5253,8 +5296,9 @@
         (gapAF / 1e6).toFixed(1) + ' million acre-feet a year</b> — enough to supply roughly <b>' +
         Math.round(gapAF / af / 1e6 * 10) / 10 + ' million households</b> like yours. The shortage is not a rounding error, and it is not something efficiency in the bathroom closes on its own: across the West, most water goes to agriculture, not to houses.';
     }
-    [people, gpcd].forEach(function(el){ el.addEventListener('input', update); });
-    region.addEventListener('change', update);
+    function updateAndLink(){ update(); linkTerms(app); }
+    [people, gpcd].forEach(function(el){ el.addEventListener('input', updateAndLink); });
+    region.addEventListener('change', updateAndLink);
     update();
     window.scrollTo(0, 0);
   }
@@ -5362,6 +5406,15 @@
 
      ROUTE_VIEWS is a registry so adding a standalone view is one line here plus its render
      function — the home-page card and any search entry pointing at it need no router edit. */
+  /* A region page links each tab on its own: a reader sees one tab at a time, and linking once per
+     page left the later tabs with nothing to tap. */
+  function linkView(){
+    var panels = app.querySelectorAll('.panel');
+    if (!panels.length){ linkTerms(app); return; }
+    var thesis = app.querySelector('.thesis');
+    if (thesis) linkTerms(thesis);
+    Array.prototype.forEach.call(panels, linkTerms);
+  }
   var ROUTE_VIEWS = {
     essay: renderEssay,
     glossary: renderGlossary,
@@ -5374,14 +5427,15 @@
     closeSheet(false);
     var parts = String(key).split('/');
     var head = parts[0];
-    if (ROUTE_VIEWS[head]) ROUTE_VIEWS[head]();
-    else if (STATES[head]) renderState(head, parts[1]);
+    /* hasOwnProperty, not truthiness: "#constructor" is truthy on a plain object and blanked the page. */
+    if (Object.prototype.hasOwnProperty.call(ROUTE_VIEWS, head)) ROUTE_VIEWS[head]();
+    else if (Object.prototype.hasOwnProperty.call(STATES, head)) renderState(head, parts[1]);
     else renderHome();
     /* Runs after every render, on whatever markup that view just produced — which is why a
        term added to the GLOSSARY registry becomes tappable everywhere at once with no per-view
        wiring. Deliberately NOT applied to the glossary page itself, where every heading is
        already a term and linking them to their own definitions would be circular. */
-    if (head !== 'glossary') linkTerms(app);
+    if (head !== 'glossary') linkView();
   }
   window.addEventListener('hashchange', function(){ route(currentKey()); });
 
