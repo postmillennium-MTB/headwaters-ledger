@@ -35,8 +35,8 @@ Everything — every state, every river, every reservoir, every quiz question �
 | Tab | What it shows |
 |---|---|
 | Where It Goes | An interactive diagram of that region's rivers and which state/province/country each one flows to, plus a ribbon chart tracing every share of the region's flow to the ocean it finally reaches — and which agreement governs each river |
-| The Agreements | Every compact, treaty, or court decree that touches that region's water, filterable by "still in force forever" vs. "expiring or in limbo" |
-| Countdown 2026 / The Stakes | Colorado gets a live countdown to the Colorado River rule changes — which flips to counting the days *since* each deadline once it passes, so the tab never goes stale; the other five get a "here's what's actually at risk" section |
+| The Agreements | Every compact, treaty, or court decree that touches that region's water, filterable by "still in force forever" vs. "temporary or in limbo" |
+| Countdown 2026 / The Stakes | Colorado gets a live countdown to the Colorado River rule changes — which flips to counting the days *since* each deadline once it passes, so the tab never goes stale. Once the last deadline passes, the countdown cards give way to a status board showing each rule as in force, lapsed or in court, and until when. The other five get a "here's what's actually at risk" section |
 | Reservoirs | The region's major reservoirs — name, river, year built, capacity — with an average-age callout and combined-capacity stat. Populated for Colorado, Wyoming, Montana, and Idaho so far; British Columbia and Alberta show a "coming soon" card until that data's added |
 | Quiz | 4–5 questions per region, multiple choice, with an explanation after each answer |
 
@@ -44,7 +44,7 @@ Everything — every state, every river, every reservoir, every quiz question �
 
 **A real map of the six regions** at the top of the page — accurate outlines, terrain, and the actual Continental Divide. Each region is a button that opens its ledger. It replaced six polygons tiling a fixed frame under a caption that read "Continental Divide (stylized, not geographic)". That caption was honest, and the map was diagrammatic rather than wrong, but it did two things worth fixing: it drew British Columbia at roughly Montana's size, when BC is 2.5× bigger by area and sheds about 4.4× the water (~200 MAF/yr against Montana's ~45); and it never showed the one fact the whole tool rests on, which is that these six regions are the high ground. Ground above 1,000 m and 2,000 m is now shaded, so "the roof of the continent" is something you can see rather than a phrase the thesis asserts.
 
-**A rotatable, zoomable globe**, directly under the continental chart. Same six regions, same destinations, same annual volumes — drawn on the earth instead of in a diagram. Drag it, spin it with the arrow keys, zoom in four stops with the buttons or `+`/`−`, double-click a place to bring it to the centre, or pick a region from the list underneath and it flies there and opens up far enough to read the names. Real coastlines (Natural Earth, embedded in the file, no CDN), a great-circle arc from each region to every ocean it drains to, thickness on the same volumes the ribbons use, colour on the same fixed basin palette.
+**A rotatable, zoomable globe**, directly under the continental chart. Same six regions, same destinations, same annual volumes — drawn on the earth instead of in a diagram. Drag it, spin it with the arrow keys, zoom in four stops with the buttons or `+`/`−`, double-click a place to bring it to the centre, or pick a region from the list underneath and it flies there and opens up far enough to read the names. It opens still, at 2.4×, with all six regions named; **Auto-spin** is a button and zooming out shows the whole sphere. Real coastlines (Natural Earth, embedded in the file, no CDN), a great-circle arc from each region to every ocean it drains to, thickness on the same volumes the ribbons use, colour on the same fixed basin palette.
 
 It exists because the ribbon chart above it has no geography in it at all, and the claim underneath the numbers is geographic: five of the six regions sit within about 700 miles of each other on one mountain spine, and their water leaves for six different edges of the continent. That is a shape, and a Sankey cannot draw it. The region pins are not political centroids — each sits on that region's hydrological high ground, so Montana's is Triple Divide Peak and Alberta's is Snow Dome on the Columbia Icefield.
 
@@ -91,13 +91,14 @@ Because this is one big file, "editing" really means: open the file, use Ctrl+F 
 
 ### Keeping it from looking out of date
 
-The tool is about deadlines, so it has to age gracefully on its own. Three things now do that without anyone editing anything:
+The tool is about deadlines, so it has to age gracefully on its own. Four things now do that without anyone editing anything:
 
 - **The Colorado countdown flips tense.** Before a deadline a card reads "26 days until Oct 1, 2026…"; after it, the same card reads "45 days since Oct 1, 2026…" and is marked **Now in force**. It never prints a dead word where a number should be. Each of the two cards decides independently, so between October and December one counts up while the other counts down.
+- **The status board takes over.** From Jan 1, 2027 the countdown cards are replaced by `crisis.board`. Each row's `through` date decides whether it reads **In force** or **Lapsed**, so a rule moves to Lapsed on its own. Each status is a word plus an icon (Lucide `circle-check`, `circle-x` and `scale`, ISC license), never color alone. A compact with an `ends` date works the same way on the Agreements tab.
 - **The tab renames itself.** It reads "Countdown 2026" while anything is still ahead, and "The 2026 Reckoning" once both dates have passed. The heading and intro paragraph swap the same way.
 - **The timeline dots sort themselves.** Each entry carries a machine-readable `iso` date; whether its dot is filled (past) or hollow (future) is worked out on every page load rather than typed in by hand.
 
-The one thing that **does** need a human: **`LAST_REVIEWED`**, near the top of the script. It prints in the footer as "last reviewed September 2026". Bump it whenever you edit content — it's the only signal a reader has that someone is still minding the page.
+The one thing that **does** need a human: **`LAST_REVIEWED`**, near the top of the script. It prints in the footer as "last reviewed December 2026". Bump it whenever you edit content — it's the only signal a reader has that someone is still minding the page.
 
 ### For a future Claude session (architecture notes)
 
@@ -133,7 +134,7 @@ The file went through a maintainability pass and a couple of feature rounds afte
 
 - **The globe's zoom is a four-stop ladder, not a free multiplier, and where it stops is the design decision.** `GLOBE_ZOOM_STOPS = [1, 1.6, 2.4, 3.6]`. A ladder can't strand a reader on a half-useful magnification, every stop can be checked by eye, and the ceiling becomes an explicit statement rather than an emergent one. It stops at 3.6× for two independent reasons, both checked at each stop rather than derived: **the data** — Natural Earth 1:110m carries a vertex every ~33–355 km, sub-pixel at 1× and about 2px at 3.6×, but 3–6px by 5×, where Vancouver Island is visibly a polygon; and **the composition** — past ~3.6× the frame holds the six pins and almost nothing else, no coastline, no landmark, arcs floating on blank fill, which reads as a bug rather than a close-up. Going deeper means adding stops *and* swapping `LAND_110M` for land-50m. One without the other is a regression whichever you do first.
 
-  **2.4× is where the card is at its best**, which is why picking a region flies to exactly that stop: all six regions named and separated, all six destinations named, every arc traceable with its thickness legible, and the continent still recognisable underneath. At 1× the six pins are a knot, so "take me to Alberta" that left the view at 1× wouldn't have taken anyone anywhere.
+  **2.4× is where the card is at its best**, which is why the globe opens there and why picking a region flies to exactly that stop: all six regions named and separated, all six destinations named, every arc traceable with its thickness legible, and the continent still recognisable underneath. At 1× the six pins are a knot, so "take me to Alberta" that left the view at 1× wouldn't have taken anyone anywhere.
 
 - **Zoom is on buttons, keys and double-click — not on the wheel or on pinch, and that's the same refusal as `pan-y`.** A bare `wheel` handler on a card inside an article iframe swallows the page scroll; a two-finger pinch is how a phone reader magnifies the *page*, which is an assistive behaviour and not ours to take. So: `+`/`−` buttons (40px targets right under the globe), `+`/`−` keys when the canvas has focus, and double-click to bring a place to the centre and step in — which wraps back to 1× at the top stop, because a zoom control with no exit strands people over oceans. Ctrl/⌘+wheel is the one wheel path, and it gives desktop trackpad pinch for free since that arrives as a `ctrlKey` wheel event.
 
@@ -182,6 +183,8 @@ The file went through a maintainability pass and a couple of feature rounds afte
   ```
 
   `resolveTense()` resolves them once at load, in place, before anything renders — the authored content stays in the data block where content belongs, and the logic is one function. A malformed marker fails to match and renders literally, which is loud and findable: the deliberate opposite of a tense that quietly goes wrong four months after anyone last looked.
+
+- **The court status on the board is on a human too.** No date can tell whether a lawsuit is still open, so `crisis.board.courtNote` is written in the past tense with the day it was checked. Update it, and the `inCourt` flags, when a court rules.
 
 - **Three status claims are still on a human, not a date.** "another from 1964 currently in limbo", "remain paused", "currently on pause" — all Columbia River Treaty status, in Montana's, Idaho's and BC's entries. No date will fix these; they go stale whenever negotiations move and nothing in the tool will notice. `LAST_REVIEWED` is the current answer, but a footer stamp doesn't attach to a specific sentence, so a reader has no way to know *that claim* is the one riding on it. Worth a per-claim `checked:` date someday; the underlying facts need sourcing either way.
 
