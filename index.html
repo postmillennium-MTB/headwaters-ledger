@@ -801,7 +801,7 @@
   .essay-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
   .essay-card:focus-visible{outline:3px solid var(--river);outline-offset:2px}
   .essay-card .etag{font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-sm);color:var(--canyon);font-weight:700}
-  .essay-card h3{font-size:var(--fs-lg);line-height:1.3;margin:5px 0 6px}
+  .essay-card h2{font-size:var(--fs-lg);line-height:1.3;margin:5px 0 6px}
   .essay-card p{font-size:var(--fs-md);color:var(--ink-soft);margin:0}
   .essay-card .read{display:inline-block;margin-top:9px;font-size:var(--fs-md);font-weight:700;color:var(--canyon);text-decoration:underline;text-underline-offset:3px}
   /* .static = same visual language as the essay link card, but for informational (non-link) cards \u2014
@@ -875,10 +875,10 @@
   table.cmp .rname a:focus-visible{outline:3px solid var(--river);outline-offset:2px}
   .cmp-cards{display:flex;flex-direction:column;gap:10px}
   .cmp-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--river);border-radius:0 var(--r-md) var(--r-md) 0;padding:13px 15px;box-shadow:var(--shadow)}
-  .cmp-card h3{font-size:var(--fs-base);margin-bottom:7px}
+  .cmp-card h2{font-size:var(--fs-base);margin:0 0 7px}
   /* The heading link is the whole reason a compare card is interactive, and on mobile this card
      IS the comparison view — so it gets a real target rather than a 20px line of text. */
-  .cmp-card h3 a{color:var(--river);text-decoration:none;border-bottom:1px dashed var(--river);display:inline-block;padding:9px 0;min-height:44px}
+  .cmp-card h2 a{color:var(--river);text-decoration:none;border-bottom:1px dashed var(--river);display:inline-block;padding:9px 0;min-height:44px}
   .cmp-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px dashed var(--line);font-size:var(--fs-sm)}
   .cmp-row .k{color:var(--ink-soft)}
   .cmp-row .v{font-family:var(--font-label);font-weight:700;text-align:right}
@@ -927,7 +927,7 @@
   @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
   .sheet-inner{max-width:660px;margin:0 auto;position:relative;padding-right:44px}
   .sheet .st{font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink-soft)}
-  .sheet h3{font-size:var(--fs-lg);margin:3px 0 6px}
+  .sheet h2{font-size:var(--fs-lg);margin:3px 0 6px}
   .sheet p{font-size:var(--fs-md)}
   .sheet .more{display:inline-block;margin-top:10px;font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-md);text-transform:uppercase;font-weight:700;color:var(--river);text-decoration:none;border-bottom:1px dashed var(--river)}
   .sheet-x{
@@ -937,7 +937,7 @@
   .sheet-x:focus-visible{outline:3px solid var(--river);outline-offset:2px}
   .gloss-list{display:flex;flex-direction:column;gap:10px;max-width:720px}
   .gloss-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--river);border-radius:0 var(--r-md) var(--r-md) 0;padding:13px 16px;box-shadow:var(--shadow)}
-  .gloss-item h3{font-size:var(--fs-base);margin-bottom:4px}
+  .gloss-item h2{font-size:var(--fs-base);margin:0 0 4px}
   .gloss-item p{font-size:var(--fs-md)}
 
   /* HOUSEHOLD CALCULATOR */
@@ -955,7 +955,7 @@
   .calc .headline b{font-family:var(--font-label);color:var(--river);font-size:var(--fs-xl)}
 
   footer{margin-top:34px;border-top:2px solid var(--ink);padding-top:12px;font-size:var(--fs-sm);color:var(--ink-soft)}
-  footer h4{font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+  footer h2{margin:0 0 6px;font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink);margin-bottom:6px}
   footer p{margin-bottom:6px}
   @media(max-width:560px){
     .count .big{font-size:2rem}
@@ -1098,13 +1098,13 @@
     <div class="sheet-inner">
       <button class="sheet-x" id="sheetClose" type="button" aria-label="Close definition">&times;</button>
       <span class="st">Water Series · Glossary</span>
-      <h3 id="sheetTerm"></h3>
+      <h2 id="sheetTerm"></h2>
       <p id="sheetDef"></p>
       <a class="more" href="#glossary">All terms &rarr;</a>
     </div>
   </div>
   <footer>
-    <h4>Data notes &amp; confidence</h4>
+    <h2>Data notes &amp; confidence</h2>
     <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket and its August 2026 Record of Decision; Minute 334 from the International Boundary and Water Commission's announcement; lawsuit dates from the State of Nevada, the Central Arizona Project and news coverage. Columbia River Treaty status from the U.S. State Department and Province of B.C.</p>
     <p><b>Estimates (†):</b> flow averages, aquifer-volume comparisons, and "longest undammed river" style superlatives are widely cited figures that vary by source and measurement method. Percentage splits within tributary compacts are summarized, not quoted. The flow charts are rough proportions assembled from state and provincial water plans plus long-term gauge averages, rounded to whole percents — reliable as shares, not as gauge readings, and annual totals swing enormously between wet and dry years.</p>
     <p><b>Not legal advice:</b> built by a trail advocate, not a water attorney. The Law of the River keeps actual water attorneys extremely busy.</p>
@@ -2309,7 +2309,7 @@
     var regions = items.map(function(x){ return {name:x.st.name, list:x.st.reservoirs}; });
     return '<div class="essay-card static">' +
       '<span class="etag">Data note</span>' +
-      '<h3>The West\u2019s Water Infrastructure Is Getting Old</h3>' +
+      '<h2>The West\u2019s Water Infrastructure Is Getting Old</h2>' +
       '<p>Every dot is one of the ' + count + ' major reservoirs tracked so far, placed on the year it was built. They average <b>' + overallAvg + ' years old</b>, and they bunch: the West did not build its storage steadily, it built almost all of it inside one federal window and has been living off it since. Open a region\u2019s Reservoirs tab for the full list.</p>' +
       reservoirStripSvg(regions, STRIP_DESK) + reservoirStripSvg(regions, STRIP_MOB) +
     '</div>';
@@ -2339,7 +2339,7 @@
       };
     }).sort(function(a,b){ return b.value - a.value; });
     return '<div class="essay-card static">' +
-      '<h3>How Much Stays Home</h3>' +
+      '<h2>How Much Stays Home</h2>' +
       '<p>Share of each region\u2019s average annual flow used there \u2014 cities, farms, evaporation \u2014 rather than leaving for somewhere else. See a region\u2019s own Where It Goes tab for the full breakdown.</p>' +
       barListHtml(items, {max:100, barClass:'flow-b'}) +
     '</div>';
@@ -2351,7 +2351,7 @@
   function evaporationCardHtml(){
     return '<div class="essay-card static">' +
       '<span class="etag">Data note</span>' +
-      '<h3>Where Evaporation Hides in These Numbers</h3>' +
+      '<h2>Where Evaporation Hides in These Numbers</h2>' +
       '<p>Every “stays home” share on this page — Colorado’s 38%, Idaho’s 8% — already has ' +
         'evaporation folded into it, counted as consumptive use alongside irrigation and city taps, the ' +
         'same way each region’s own water plan counts it. The flows behind the ocean figures are ' +
@@ -2430,7 +2430,7 @@
     });
 
     return '<div class="pie-card cont-card" id="contCard" style="margin-top:14px">' +
-      '<h3 class="cont-h">Where It All Ends Up</h3>' +
+      '<h2 class="cont-h">Where It All Ends Up</h2>' +
       '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Count the water each one adds, once, and <b>' +
         top2Share + '% of it is headed to just two places</b> — ' +
         top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river the entire 2026 fight is about, accounts for about <b>' +
@@ -3115,7 +3115,7 @@
     var used = [];
     rows.forEach(function(r){ r.dests.forEach(function(d){ if (used.indexOf(d.basin) === -1) used.push(d.basin); }); });
     return '<div class="pie-card cont-card" id="globeCard" style="margin-top:14px">' +
-      '<h3 class="cont-h">Six Regions, One Spine, Five Seas</h3>' +
+      '<h2 class="cont-h">Six Regions, One Spine, Five Seas</h2>' +
       '<p class="cont-p">The chart above has no geography in it — boxes on the left, boxes on the right. Spin this and the same numbers become a shape: <b>all six regions sit within about 1,300 miles of each other</b> on one mountain spine, and the water leaving them arrives at five different seas, plus one lake with no outlet. The thickest arc runs from British Columbia to the Pacific. The Colorado’s is the short one, aimed at a gulf it no longer reaches in most years.</p>' +
       '<div class="globe-stage">' +
         /* role="img" AND tabindex: a canvas is one opaque node to a screen reader, so the label has
@@ -3782,12 +3782,12 @@
       infraCardHtml() +
       '<div class="split-row">' +
         '<a class="essay-card" href="#compare">' +
-          '<h3>All Six Regions, Side by Side</h3>' +
+          '<h2>All Six Regions, Side by Side</h2>' +
           '<p>Who keeps the most of their own water, who signed the most paperwork, and whose storage is oldest \u2014 the whole Ledger in one sortable table.</p>' +
           '<span class="read">Open the comparison</span>' +
         '</a>' +
         '<a class="essay-card" href="#household">' +
-          '<h3>Your Household on the Ledger</h3>' +
+          '<h2>Your Household on the Ledger</h2>' +
           '<p>Everything here is measured in millions of acre-feet, a unit nobody has an intuition for. Put your own house on the same scale and see how the shortage actually compares.</p>' +
           '<span class="read">Run the numbers</span>' +
         '</a>' +
@@ -3795,14 +3795,14 @@
       '<div class="split-row">' +
         '<a class="essay-card" href="#essay">' +
           '<span class="etag">Essay</span>' +
-          '<h3>Too Heavy, Too Cheap: Why America Pipes Oil and Not Water</h3>' +
+          '<h2>Too Heavy, Too Cheap: Why America Pipes Oil and Not Water</h2>' +
           '<p>We built pipelines that move crude from Alberta to the Gulf \u2014 so why not pipe Mississippi floodwater to Phoenix? The answer comes down to volume, value, physics, and politics \u2026 plus the continental water pipeline that already exists. (It ships as hay.)</p>' +
           '<span class="read">Read the essay</span>' +
         '</a>' +
         retentionCardHtml() +
       '</div>' +
       '<a class="essay-card" href="#glossary">' +
-        '<h3>The Vocabulary, Defined</h3>' +
+        '<h2>The Vocabulary, Defined</h2>' +
         '<p>Acre-foot, Lee Ferry, virgin water supply, prior appropriation. Thirteen terms that are each doing more work than they look like \u2014 and they are tappable wherever they appear anywhere else in the Ledger.</p>' +
         '<span class="read">Open the glossary</span>' +
       '</a>' +
@@ -5112,7 +5112,7 @@
       '<p class="thesis">Western water has its own vocabulary, and most of it is doing more work than it looks like. These terms are tappable wherever they appear elsewhere in the Ledger.</p>' +
       '<div class="gloss-list">' +
         GLOSSARY.map(function(g){
-          return '<div class="gloss-item" id="term-' + g.id + '"><h3>' + g.term + '</h3><p>' + g.def + '</p></div>';
+          return '<div class="gloss-item" id="term-' + g.id + '"><h2>' + g.term + '</h2><p>' + g.def + '</p></div>';
         }).join('') +
       '</div>';
     document.getElementById('backBtn').addEventListener('click', function(){ go('home'); });
@@ -5204,8 +5204,8 @@
       }).join('') + '</tr>';
     }).join('');
     var cards = rows.map(function(r){
-      return '<div class="cmp-card"><h3><a href="#' + r.key + '">' + r.name + '</a> ' +
-        '<span class="yr" style="font-weight:400;color:var(--ink-soft)">· ' + TOOL_NUMBER + '-' + r.num + '</span></h3>' +
+      return '<div class="cmp-card"><h2><a href="#' + r.key + '">' + r.name + '</a> ' +
+        '<span class="yr" style="font-weight:400;color:var(--ink-soft)">· ' + TOOL_NUMBER + '-' + r.num + '</span></h2>' +
         CMP_COLS.filter(function(c){ return !c.isName; }).map(function(c){
           return '<div class="cmp-row"><span class="k">' + c.label + '</span><span class="v">' + c.fmt(r) + '</span></div>';
         }).join('') + '</div>';
@@ -5490,7 +5490,17 @@
        already a term and linking them to their own definitions would be circular. */
     if (head !== 'glossary') linkView();
   }
-  window.addEventListener('hashchange', function(){ route(currentKey()); });
+  /* The sending half of the hash bridge (the receiving half is below): tell the embedding page which
+     view is showing, so its address bar, and any link copied from it, reopens that view. Same message
+     the ROI calculator sends. It carries only the view name, so the target origin is open; a parent
+     that does not listen (a Pinkbike article) ignores it. Not sent on first load: the wrapper already
+     has that hash, and sending an empty one then could erase it. */
+  function tellParent(){
+    if (!window.parent || window.parent === window) return;
+    var hash = location.hash === '#home' ? '' : location.hash;
+    try { window.parent.postMessage({type:'pmr-hash-set', hash:hash}, '*'); } catch (e) {}
+  }
+  window.addEventListener('hashchange', function(){ route(currentKey()); tellParent(); });
 
   /* ---------- iframe hash bridge ----------
      This tool is served in a cross-origin iframe on postmillenniumrenaissance.com, and a hash
