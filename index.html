@@ -37,6 +37,7 @@
     · LAND_110M .................. Natural Earth coastlines, quantized TopoJSON.
                                    VERBATIM \u2014 delta-encoded, not hand-editable
     · GLOSSARY / HOUSEHOLD ....... defined terms; household-calculator model
+    · SOURCES .................... the footer's source links
     ==== everything past "END OF DATA" is logic ====
     · tuning constants ........... breakpoints, timings (named, not buried)
     · applyTheme() ............... theme switch + persistence + browser chrome
@@ -957,6 +958,11 @@
   footer{margin-top:34px;border-top:2px solid var(--ink);padding-top:12px;font-size:var(--fs-sm);color:var(--ink-soft)}
   footer h2{margin:0 0 6px;font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink);margin-bottom:6px}
   footer p{margin-bottom:6px}
+  footer summary{cursor:pointer;padding:13px 0;font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--river)}
+  footer h3{margin:14px 0 2px;font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink)}
+  footer ul{list-style:none}
+  footer li a{display:block;padding:7px 0;color:var(--river);text-underline-offset:2px;overflow-wrap:anywhere}
+  @media(min-width:720px){.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}}
   @media(max-width:560px){
     .count .big{font-size:2rem}
     body{padding:14px 10px 50px}
@@ -1108,6 +1114,11 @@
     <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket and its August 2026 Record of Decision; Minute 334 from the International Boundary and Water Commission's announcement; lawsuit dates from the State of Nevada, the Central Arizona Project and news coverage. Columbia River Treaty status from the U.S. State Department and Province of B.C.</p>
     <p><b>Estimates (†):</b> flow averages, aquifer-volume comparisons, and "longest undammed river" style superlatives are widely cited figures that vary by source and measurement method. Percentage splits within tributary compacts are summarized, not quoted. The flow charts are rough proportions assembled from state and provincial water plans plus long-term gauge averages, rounded to whole percents — reliable as shares, not as gauge readings, and annual totals swing enormously between wet and dry years.</p>
     <p><b>Not legal advice:</b> built by a trail advocate, not a water attorney. The Law of the River keeps actual water attorneys extremely busy.</p>
+    <!-- Filled from the SOURCES registry. -->
+    <details class="sources" id="footSources">
+      <summary>Source links</summary>
+      <p>Pages behind the notes above, opened December 2026. Flow charts are assembled from several, so no one page shows a chart as drawn. The gauge pages identify the stations; the averages come from their daily records.</p>
+    </details>
     <!-- Filled from LAST_REVIEWED in the constants block. A tool whose subject is a set
          of live deadlines has to say when it was last checked, or a reader can't tell a
          current page from an abandoned one. Bump that one constant on every content edit. -->
@@ -2106,6 +2117,73 @@
     id:'the Snake funnel',        wy:'water to 3 seas',  co:'nothing flows in'
   };
 
+  /* ==== SOURCES: the pages behind the footer's data notes ================================
+     Rendered as the "Source links" list in the footer. One line per link.
+     RULE: add a link only after opening it and reading that it says what its label says.
+     All were read on 28 December 2026. Three could not be opened then, so are not linked:
+     the U.S. State Department's Columbia River Treaty page, the Colorado Water Plan, and
+     USGS's waterdata.usgs.gov station pages. */
+  var SOURCES = [
+    {group:'Colorado River, 2026 on', links:[
+      {label:'Reclamation: Post-2026 operations',
+       url:'https://www.usbr.gov/ColoradoRiverBasin/post2026/'},
+      {label:'Record of Decision, August 2026 (PDF)',
+       url:'https://www.usbr.gov/ColoradoRiverBasin/post2026/decision-doc/P26_RecordofDecision_Final.pdf'},
+      {label:'International Boundary and Water Commission: Minute 334 (PDF, 10 MB)',
+       url:'https://www.ibwc.gov/wp-content/uploads/2026/09/US-and-Mexico-announce-Colorado-River-cooperative-agreement.pdf'}
+    ]},
+    {group:'The lawsuits', links:[
+      {label:'State of Nevada: lawsuit announcement',
+       url:'https://www.gov.nv.gov/press-releases/nevada-files-lawsuit-against-department-of-the-interior-over-colorado-river-operations-record-of-decision/'},
+      {label:'Central Arizona Project: announcement, October 27, 2026 (PDF)',
+       url:'https://library.cap-az.com/documents/public-information/press-release/CAP-PressRelease-Post2026Litigation-102726.pdf'},
+      {label:'Western Water (news): U.S. moves to dismiss claims, December 10, 2026',
+       url:'https://www.western-water.com/2026/12/10/u-s-moves-to-dismiss-colorado-river-lawsuit-claims/'}
+    ]},
+    {group:'Compacts, treaties and settlements', links:[
+      {label:'Reclamation: the Law of the River',
+       url:'https://www.usbr.gov/lc/region/pao/lawofrvr.html'},
+      {label:'Colorado Legislative Council: agreements on Colorado\u2019s rivers, 2025 (PDF)',
+       url:'https://content.leg.colorado.gov/sites/default/files/r25-750-interstate-compacts-decrees-memoranda-and-treaties-for-river-accessible.pdf'},
+      {label:'Wyoming State Engineer: compacts and decrees',
+       url:'https://seo.wyo.gov/surface-water/interstate-compacts-and-decrees'},
+      {label:'Montana DNRC: water rights compacts',
+       url:'https://dnrc.mt.gov/Water-Resources/Compacts/'},
+      {label:'Interior: Salish and Kootenai water settlement',
+       url:'https://www.doi.gov/pressreleases/interior-department-executes-water-rights-settlement-agreement-confederated-salish'},
+      {label:'Idaho: Snake River Basin Adjudication',
+       url:'https://idwr.idaho.gov/water-rights/adjudication/srba/'},
+      {label:'Bureau of Indian Affairs: Nez Perce water agreement',
+       url:'https://www.bia.gov/as-ia/opa/online-press-release/idaho-nez-perce-tribe-and-federal-government-finalize-snake-river'},
+      {label:'International Joint Commission: Boundary Waters Treaty',
+       url:'https://www.ijc.org/en/boundary-waters-treaty-1909'},
+      {label:'Province of B.C.: Columbia River Treaty',
+       url:'https://engage.gov.bc.ca/columbiarivertreaty/'},
+      {label:'Province of B.C.: water management agreements',
+       url:'https://www2.gov.bc.ca/gov/content/environment/air-land-water/water/water-planning-strategies/water-management-agreements'},
+      {label:'Prairie Provinces Water Board: Master Agreement on Apportionment',
+       url:'https://ppwb.ca/master-agreement-apportionment'}
+    ]},
+    {group:'Water plans and river gauges', links:[
+      {label:'Wyoming State Water Plan',
+       url:'https://waterplan.state.wy.us/'},
+      {label:'Montana State Water Plan, 2015 (PDF, 20 MB)',
+       url:'https://dnrc.mt.gov/_docs/water/Planning_implementation_coor/2015_mt_water_plan.pdf'},
+      {label:'Idaho State Water Plan',
+       url:'https://idwr.idaho.gov/iwrb-overview/state-water-plan/'},
+      {label:'Alberta: water management',
+       url:'https://www.alberta.ca/about-water-management'},
+      {label:'Alberta: South Saskatchewan basin plan',
+       url:'https://www.alberta.ca/south-saskatchewan-river-basin-water-management-plan'},
+      {label:'USGS gauge 06620000, North Platte near Northgate, Colorado',
+       url:'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-06620000?f=html'},
+      {label:'USGS gauge 12300000, Kootenay at Newgate, B.C.',
+       url:'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12300000?f=html'},
+      {label:'USGS gauge 12355000, Flathead at Flathead, B.C.',
+       url:'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12355000?f=html'}
+    ]}
+  ];
+
   /* ================== END OF DATA — everything below is logic ================== */
 
   /* ---------- tuning constants (named so they're findable, not buried in functions) ---------- */
@@ -2146,6 +2224,14 @@
 
   document.getElementById('footStamp').textContent =
     'Post Millennium Renaissance · postmillenniumrenaissance.com · last reviewed ' + LAST_REVIEWED;
+
+  /* New tab on purpose: inside an iframe, many government sites refuse to load in the frame. */
+  document.getElementById('footSources').insertAdjacentHTML('beforeend',
+    '<div class="src-grid">' + SOURCES.map(function(g){
+      return '<div><h3>' + g.group + '</h3><ul>' + g.links.map(function(l){
+        return '<li><a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>');
 
   /* ---------- theme engine ----------
      Everything here is driven by the THEMES registry above. Three things move together on
