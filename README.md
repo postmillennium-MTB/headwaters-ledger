@@ -272,3 +272,9 @@ None of these need to happen — the tool stands on its own as-is. Just flagging
 ---
 
 *Built by Post Millennium Renaissance. Not legal advice — built by a trail advocate, not a water attorney.*
+
+## License
+
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
+
+Code, data, studies and images by others stay with their owners, under their own licenses. See [LICENSE](LICENSE).
