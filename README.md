@@ -52,6 +52,8 @@ It exists because the ribbon chart above it has no geography in it at all, and t
 
 **A timeline** (`index.html#timeline`): one year slider over a map of the six regions (with a switch, off by default, that adds reservoir counts), a list of what changed that year, and a chart of every agreement and reservoir. It reads `compacts[]`, `reservoirs[]` and the status-board rows that carry `since`, so there is no separate list to maintain.
 
+**Numbered sources in the essay.** A dagger with a number opens the page behind the figure. The links live in `ESSAY_SOURCES`; one is added only after opening it and reading that it backs the figure.
+
 **A search box** above the map. Type a river ("Snake"), the state you live in ("Kansas" finds the Arkansas River, because the index knows KS is Kansas), a compact year ("1922"), a reservoir ("Blue Mesa"), or a term ("acre-foot"), and the result takes you straight to the right region *and the right tab*. Enter picks the top hit.
 
 **Rivers colored by where they end up.** Every river in the "Where It Goes" diagram is drawn in its destination basin's color, so a blue line means the Pacific whether you're looking at Idaho's rivers, Colorado's ledger, or the whole continent — one visual language across the tool. Montana's diagram makes its three-oceans claim visible at a glance: two blue lines, three green. A faint dashed current drifts downstream along each river (purely decorative, and switched off entirely for anyone who has reduced motion turned on).
