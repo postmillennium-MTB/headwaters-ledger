@@ -271,6 +271,9 @@
 
   h1{font-size:clamp(1.6rem,5.5vw,2.5rem);line-height:1.08;letter-spacing:-.01em;font-weight:700}
   h1 .flow{color:var(--river)}
+  /* The router moves focus to the new view's heading. The ring shows for keyboard users only. */
+  h1[tabindex="-1"]:focus{outline:none}
+  h1[tabindex="-1"]:focus-visible{outline:2px solid var(--river);outline-offset:1px}
   .thesis{margin-top:0;font-size:clamp(.98rem,2.8vw,1.13rem);color:var(--ink-soft);font-style:italic;max-width:660px}
   .thesis b{color:var(--ink);font-style:normal}
   .lead-block{margin:20px 0 6px}
@@ -586,7 +589,8 @@
   .math label{display:block;font-size:var(--fs-md);margin-bottom:8px}
   input[type=range]{width:100%;accent-color:var(--river);height:44px}  /* 44, not 28: the thumb is the target */
   .bars{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-  .barrow .bl{display:flex;justify-content:space-between;font-family:var(--font-label);font-size:var(--fs-min);color:var(--ink-soft);margin-bottom:3px}
+  .barrow .bl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-family:var(--font-label);font-size:var(--fs-min);color:var(--ink-soft);margin-bottom:3px}
+  .barrow .bl>span:last-child{white-space:nowrap}
   .bartrack{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xs);height:26px;overflow:hidden}
   .barfill{height:100%;border-radius:5px 0 0 5px;transition:width .25s ease}
   .barfill.paper-b{background:var(--ink);opacity:.85}
@@ -1386,7 +1390,7 @@
             {name:'Minute 323 (with Mexico)', since:'2017', through:'2026-12-31',
              what:'The previous shortage-sharing agreement with Mexico.'}
           ],
-          courtNote:'As of Jan 2, 2027, Nevada\u2019s suit to set aside the new federal rules was open in federal court there. Arizona and the district that runs the Central Arizona Project had joined it, and Southern California\u2019s Metropolitan Water District had asked to. A separate suit argues the rules fail to protect two Grand Canyon fish. No ruling on the rules themselves had been reported. The dates are in the timeline below.'
+          courtNote:'As of Jan 2, 2027, Nevada\u2019s suit to set aside the new federal rules was open in federal court in Nevada. Arizona and the district that runs the Central Arizona Project had joined it, and Southern California\u2019s Metropolitan Water District had asked to. A separate suit argues the rules fail to protect two Grand Canyon fish. No ruling on the rules themselves had been reported. The dates are in the timeline below.'
         },
         consensusStat:{big:'0/7', cap:'basin states in consensus \u2014 the Upper and Lower Basins submitted <b>competing</b> proposals instead'},
         /* `d` is authored display text, because not every entry has a precise day ("Mar 2024" is
@@ -2052,7 +2056,7 @@
     {id:'compact', term:'Interstate compact', match:['interstate compact','interstate compacts'],
      def:'A binding contract between states, consented to by Congress, dividing something they share. Two consequences matter here: it cannot be changed unless every party agrees, and a dispute over one goes straight to the U.S. Supreme Court rather than working up through lower courts.'},
     {id:'equitable', term:'Equitable apportionment', match:['equitable apportionment','equitable-apportionment'],
-     def:'What the Supreme Court does when states share a river and have failed to agree on a compact: it divides the water itself, by decree. Colorado’s North Platte and Wyoming’s share of the Laramie are governed this way — the states did not write those rules, the Court did.'},
+     def:'What the Supreme Court does when states share a river and have failed to agree on a compact: it divides the water itself, by decree. The North Platte, which flows from Colorado through Wyoming into Nebraska, and the Laramie, which Colorado and Wyoming share, are governed this way — the states did not write those rules, the Court did.'},
     {id:'virgin', term:'Virgin water supply', match:['virgin water supply'],
      def:'The flow a river would have carried with no human use upstream. It is a <b>modeled</b> figure, not a gauge reading — which is exactly why compacts that allocate shares of it, like the Republican River Compact, end up litigating the model itself.'},
     {id:'consumptive', term:'Consumptive use', match:['consumptive use'],
@@ -5944,6 +5948,7 @@
     household: renderHousehold,
     timeline: renderTimeline
   };
+  var firstRender = true;
   function route(key){
     /* A term definition left open belongs to the view that was on screen when it was opened;
        carrying it across a navigation would leave it floating over unrelated content. */
@@ -5959,6 +5964,15 @@
        wiring. Deliberately NOT applied to the glossary page itself, where every heading is
        already a term and linking them to their own definitions would be circular. */
     if (head !== 'glossary') linkView();
+    /* Replacing the view throws away whatever had focus, which strands keyboard and screen-reader
+       users at the top of the document, so put them on the new heading. Not on first load, where
+       taking focus would be a surprise. preventScroll: each view sets its own scroll position. */
+    var heading = app.querySelector('h1');
+    if (!firstRender && heading){
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({preventScroll:true});
+    }
+    firstRender = false;
   }
   /* The sending half of the hash bridge (the receiving half is below): tell the embedding page which
      view is showing, so its address bar, and any link copied from it, reopens that view. Same message
