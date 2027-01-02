@@ -1054,7 +1054,7 @@
          in its own tool frame, with no way back out. -->
     <a class="home-link" href="https://www.postmillenniumrenaissance.com" target="_top">postmillenniumrenaissance.com &#8599;</a>
   </div>
-  <div id="app"></div>
+  <main id="app"></main>
 
   <template id="essayContent">
     <h1>Too Heavy, <span class="flow">Too Cheap</span></h1>
@@ -1370,7 +1370,8 @@
           {d:'Dec 10, 2026', iso:'2026-12-10', t:'The court lets the Central Arizona Water Conservation District, which runs the Central Arizona Project, join Nevada\u2019s suit.'},
           {d:'Dec 16, 2026', iso:'2026-12-16', t:'That district files its own complaint, warning the new rules could one day leave its canal dry.'},
           {d:'Dec 28, 2026', iso:'2026-12-28', t:'Southern California\u2019s Metropolitan Water District asks to join Nevada\u2019s suit.'},
-          {d:'Dec 31, 2026', iso:'2026-12-31', t:'2007 Guidelines, Drought Contingency Plans, and Minute 323 (Mexico) {{2026-12-31|formally expire|formally expired}}.'}
+          {d:'Dec 31, 2026', iso:'2026-12-31', t:'2007 Guidelines, Drought Contingency Plans, and Minute 323 (Mexico) {{2026-12-31|formally expire|formally expired}}.'},
+          {d:'Jan 1, 2027', iso:'2027-01-01', t:'The 2027\u20132028 Operating Guidelines {{2027-01-01|take|took}} effect for Lake Mead. They have applied to Lake Powell since Oct 1, 2026.'}
         ],
         paper:16.5, paperLabel:'1922 Compact + Mexico Treaty',           // MAF/yr promised on paper \u2014 drives both the bar chart AND its "16.5 MAF" label, so they can't drift apart
         sliderMin:8, sliderMax:20, sliderStep:0.1, sliderDefault:12.4,
@@ -1885,7 +1886,7 @@
   var HOME_STATS = [
     {n:'6', l:'headwaters regions — four states, two provinces, the continent’s roof'},
     {n:'5', l:'seas receive their water: Pacific, Arctic, Hudson Bay, Gulf of Mexico, Gulf of California'},
-    {n:'2', l:'big agreements in flux right now: the post-2026 Colorado River rules &amp; the Columbia River Treaty'},
+    {n:'2', l:'big agreements still unsettled: the new Colorado River rules, challenged in court, &amp; the Columbia River Treaty’s paused update'},
     {n:'1909', l:'the year the paperwork era began, with the U.S.–Canada Boundary Waters Treaty'}
   ];
 
@@ -2556,7 +2557,7 @@
         '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 1</span>of the water these six regions add goes to just two places: the ' + h.top2[0].label + ' and the ' + h.top2[1].label + '</div></div>' +
       '<div class="ls"><span class="deco ls-tag ls-tag-bm" aria-hidden="true">BM</span>' +
         '<div class="ls-n ls-small">' + h.gulfcalShare.toFixed(1) + '%</div>' +
-        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 2</span>of that total is the Colorado\u2019s \u2014 the river the 2026 fight is about</div></div>' +
+        '<div class="ls-l"><span class="deco ls-tag ls-tag-finding" aria-hidden="true">Finding 2</span>of that total is the Colorado\u2019s \u2014 the river at the center of the 2026 fight</div></div>' +
       '<button type="button" class="ls-jump" id="leadJump">See where it all ends up \u2193</button>' +
     '</div>';
   }
@@ -2587,7 +2588,7 @@
       '<h2 class="cont-h">Where It All Ends Up</h2>' +
       '<p class="cont-p">Every other chart here normalises a region to 100%, which quietly implies the six are the same size. They are not. Count the water each one adds, once, and <b>' +
         top2Share + '% of it is headed to just two places</b> — ' +
-        top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river the entire 2026 fight is about, accounts for about <b>' +
+        top2[0].label + ' and ' + top2[1].label + ' — while the Colorado, the river at the center of the 2026 fight, accounts for about <b>' +
         gulfcalShare.toFixed(1) + '%</b>.</p>' +
       '<div class="sankey-wrap">' +
         sankeySvg(c.sources, c.dests, links, {
@@ -5432,14 +5433,14 @@
       '<h1>All Six, <span class="flow">Side by Side</span></h1>' +
       '<p class="thesis">The map tells you where the water goes one region at a time. This is the same six regions in one table — sort any column to see who keeps the most, who signed the most paperwork, and whose storage is oldest.</p>' +
       '<div id="cmpHolder">' + compareBody() + '</div>' +
-      '<p class="pie-note" style="margin-top:12px">† Annual flow figures are rough averages, not gauge readings, and are not all measured the same way — British Columbia’s ~200 MAF counts the full discharge of rivers that mostly never leave the province, while Colorado’s ~14 MAF is water that is almost entirely spoken for by somebody downstream. Compare the shares with confidence; compare the totals with care.</p>' +
+      '<p class="pie-note" style="margin-top:12px">† Annual flow figures are rough averages, not gauge readings, and are not all measured the same way — British Columbia’s ~200 MAF counts whole rivers, nearly half of it the Fraser, which never leaves the province, while Colorado’s ~14 MAF is water that is almost entirely spoken for by somebody downstream. Compare the shares with confidence; compare the totals with care.</p>' +
       /* The home chart and this table answer different questions, so say which this one is. The
          example figure is computed, so it cannot drift from the chart. */
-      '<p class="pie-note">“Annual flow” here is everything that leaves a region, including water that arrived from a neighbor. ' +
+      '<p class="pie-note">“Annual flow” here is each region’s whole river flow, whether it is used there or moves on, including water that arrived from a neighbor. ' +
         'The <a href="#home" style="color:var(--river)">home-page chart</a> subtracts those arrivals, so its figures are smaller ' +
         '(about ' + Math.round(addedFlows('bc').reduce(function(a, f){ return a + f.maf; }, 0)) + ' MAF for British Columbia, against ~' +
         regionTotalMaf('bc') + ' here).</p>' +
-      '<p class="pie-note">“Stays home” is the share of each region’s own flow used there rather than leaving. “Heads for ocean, bay or lake” is everything else — the two columns add to 100% — and counts the Gulf of Mexico, Hudson Bay, the Gulf of California and the Great Salt Lake alongside the open oceans. It is where the water is headed, not proof it arrives: most of Colorado’s Gulf of California share is used up before it reaches the sea. “Reservoirs” counts only the major storage entered in the Ledger so far — British Columbia and Alberta are not yet populated, so their row reads <i>not yet added</i> rather than zero.</p>';
+      '<p class="pie-note">“Stays home” is the share of each region’s own flow used there rather than leaving. “Heads for ocean, bay or lake” is everything else — the two columns add to 100% — and counts the Gulf of Mexico, Hudson Bay, the Gulf of California and the Great Salt Lake alongside the open oceans. It is where the water is headed, not proof it arrives: most of Colorado’s Gulf of California share is used up before it reaches the sea. “Reservoirs” counts only the major ones entered in the Ledger, not every dam in a region.</p>';
     document.getElementById('backBtn').addEventListener('click', function(){ go('home'); });
     wireCompare();
     window.scrollTo(0, 0);
