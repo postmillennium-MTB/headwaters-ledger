@@ -50,6 +50,7 @@
     · THIRD_TAB registry ......... 'crisis' (Colorado countdown, then status board) vs 'stakes'
     · TABS registry .............. the five per-region tabs
     · renderState() .............. builds and wires a region page
+    · renderTimeline() ........... the year slider over agreements and reservoirs
     · route() / go() ............. hash router (real back-button support)
 
   TO ADD A REGION:    add one entry to STATES + one lat/lon in GLOBE_REGION_PIN + one
@@ -704,6 +705,50 @@
   .strip-desk{display:none}
   @media(min-width:700px){ .strip-desk{display:block} .strip-mob{display:none} }
   .strip-dot{fill:var(--river);stroke:var(--card);stroke-width:1.5;opacity:.9}
+
+  /* TIMELINE VIEW. The controls stick to the top so the year can be dragged while reading below. */
+  .tl-bar{position:sticky;top:0;margin-top:14px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:10px 12px}
+  .tl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tl-year{font-size:2.3rem;line-height:1;font-weight:700}
+  .tl-ahead{display:block;font-size:var(--fs-min);color:var(--canyon);font-weight:700;min-height:1.3em}
+  .tl-btns{display:flex;gap:6px}
+  .tl-btn{min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);font-family:var(--font-label);font-size:var(--fs-sm);cursor:pointer}
+  .tl-btn:focus-visible,.tl-bar input:focus-visible,.tl-chip:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+  .tl-bar input[type=range]{display:block;width:100%;height:32px;margin:2px 0 4px;accent-color:var(--river)}
+  .tl-counts{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:var(--fs-sm);color:var(--ink-soft)}
+  .tl-counts b{color:var(--ink)}
+  .tl-sym-agr{color:var(--canyon)} .tl-sym-res{color:var(--river)}
+  .tl-grid{display:grid;gap:14px;margin-top:14px}
+  @media(min-width:700px){.tl-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+  .tl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+  .tl-card h2{font-size:var(--fs-lg);margin:0 0 8px}
+  .tl-map{position:relative;max-width:420px;margin:0 auto}
+  .tl-map svg{display:block;width:100%;height:auto;border-radius:var(--r-sm)}
+  .tl-region{fill:var(--river);stroke:var(--ink-soft);stroke-width:1}
+  .tl-chip{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 9px;font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--ink);text-decoration:none;white-space:nowrap}
+  .tl-chip.hot{background:var(--canyon);border-color:var(--canyon);color:var(--card)}
+  .tl-chip>span{display:block;text-align:center}
+  .tl-chip.hot .tl-sym-res{color:inherit}
+  .tl-map.with-res .tl-chip{border-radius:var(--r-md);padding:2px 7px;line-height:1.25}
+  /* the taller labels touch on a small phone unless Idaho and Montana move apart */
+  .tl-map.with-res .tl-chip[data-k="id"]{margin-left:-8px}
+  .tl-map.with-res .tl-chip[data-k="mt"]{margin-left:6px}
+  .tl-switch{display:flex;align-items:center;gap:9px;min-height:44px;font-size:var(--fs-md);cursor:pointer}
+  .tl-switch input{-webkit-appearance:none;appearance:none;flex:none;width:40px;height:22px;margin:0;border:1.5px solid var(--ink-soft);border-radius:var(--r-pill);background:transparent;position:relative;cursor:pointer}
+  .tl-switch input::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--ink-soft);transition:transform .15s ease}
+  .tl-switch input:checked{background:var(--river);border-color:var(--river)}
+  .tl-switch input:checked::after{transform:translateX(18px);background:var(--card)}
+  .tl-switch input:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+  .tl-events{list-style:none;margin:0;padding:0;min-height:150px}
+  .tl-events li{display:flex;gap:9px;padding:6px 0;border-top:1px solid var(--line);font-size:var(--fs-md)}
+  .tl-events li:first-child{border-top:0}
+  .tl-events .tl-meta{display:block;font-size:var(--fs-sm);color:var(--ink-soft)}
+  .tl-events .tl-meta a{color:var(--river);margin-left:6px;display:inline-block;min-width:24px}
+  .tl-agr{fill:var(--canyon);stroke:var(--card);stroke-width:1} .tl-res{fill:var(--river)}
+  .tl-mark.future{opacity:.17}
+  .tl-mark.lapsed{fill:var(--card);stroke:var(--canyon);stroke-width:1.5}
+  .tl-cursor{stroke:var(--ink);stroke-width:1.5}
+  .tl-chart svg{cursor:pointer}
   .strip-dot:hover{opacity:1;stroke:var(--ink)}
 
   /* Basin key — the four ocean hues plus the two non-ocean treatments, spelled out in words. */
@@ -1316,6 +1361,7 @@
            capAfter:'days since <b>{date}</b>, when the 2007 Guidelines, 2019 Drought Plans &amp; Minute 323 all lapsed'}
         ],
         /* STATUS BOARD, shown in place of the count cards once every target above has passed.
+           `since` (a year) puts a row on the timeline view; leave it off rows that compacts[] already holds.
            `through` is the last day a rule applies (omit it for permanent rules). Whether a row reads
            In force or Lapsed is worked out from that date on every load, so no row can keep claiming
            to be in force after it has ended. `span` is the wording shown while it still applies.
@@ -1323,11 +1369,11 @@
            open, so the note is written in the past tense and carries the day it was checked. */
         board:{
           rows:[
-            {name:'Federal framework for Lakes Powell and Mead', through:'2036-12-31', span:'Through 2036', inCourt:true,
+            {name:'Federal framework for Lakes Powell and Mead', since:'2026', through:'2036-12-31', span:'Through 2036', inCourt:true,
              what:'Interior\u2019s August 2026 Record of Decision. It sets the limits every new operating rulebook has to stay inside.'},
-            {name:'2027\u20132028 Operating Guidelines', through:'2028-12-31', span:'Through 2028', inCourt:true,
+            {name:'2027\u20132028 Operating Guidelines', since:'2026', through:'2028-12-31', span:'Through 2028', inCourt:true,
              what:'How much water the two reservoirs release and who takes cuts. Applies to Lake Powell from Oct 1, 2026 and to Lake Mead from Jan 1, 2027.'},
-            {name:'Minute 334 (with Mexico)', through:'2028-12-31', span:'Through Dec 31, 2028',
+            {name:'Minute 334 (with Mexico)', since:'2026', through:'2028-12-31', span:'Through Dec 31, 2028',
              what:'How the U.S. and Mexico share shortages. It replaces Minute 323.'},
             {name:'1922 Colorado River Compact',
              what:'Splits the river between the Upper and Lower Basins.'},
@@ -1337,7 +1383,7 @@
              what:'The old shortage rulebook for Lakes Powell and Mead.'},
             {name:'2019 Drought Contingency Plans', through:'2026-12-31',
              what:'Extra cuts layered on top of the 2007 rulebook.'},
-            {name:'Minute 323 (with Mexico)', through:'2026-12-31',
+            {name:'Minute 323 (with Mexico)', since:'2017', through:'2026-12-31',
              what:'The previous shortage-sharing agreement with Mexico.'}
           ],
           courtNote:'As of Jan 2, 2027, Nevada\u2019s suit to set aside the new federal rules was open in federal court there. Arizona and the district that runs the Central Arizona Project had joined it, and Southern California\u2019s Metropolitan Water District had asked to. A separate suit argues the rules fail to protect two Grand Canyon fish. No ruling on the rules themselves had been reported. The dates are in the timeline below.'
@@ -1544,7 +1590,7 @@
       compactsSub:'Montana\u2019s ledger is short on interstate compacts and long on <b>everything else</b>: an international treaty from 1909, another from 1964 currently in limbo, a federal manual standing in for a Missouri compact, and the biggest tribal settlement ever signed.',
       compacts:[
         {yr:'1909', name:'Boundary Waters Treaty (St. Mary & Milk)', states:['USA','CAN'], kind:'perp', text:'With the 1921 IJC order, splits the St. Mary and Milk rivers with Canada. The oldest working water-sharing arrangement on this map \u2014 and the Hi-Line\u2019s lifeline.'},
-        {yr:'1944', name:'Missouri: no compact (Pick\u2013Sloan / Corps Manual)', states:['MT','+9 states'], kind:'none', text:'The exception that proves the rule. Basin states never agreed on a compact, so the 1944 Flood Control Act and the Army Corps Master Manual govern instead \u2014 renegotiated politically, not contractually.'},
+        {yr:'1944', absence:true, name:'Missouri: no compact (Pick\u2013Sloan / Corps Manual)', states:['MT','+9 states'], kind:'none', text:'The exception that proves the rule. Basin states never agreed on a compact, so the 1944 Flood Control Act and the Army Corps Master Manual govern instead \u2014 renegotiated politically, not contractually.'},
         {yr:'1950', name:'Yellowstone River Compact', states:['MT','WY','ND'], kind:'perp', text:'Percentage splits of unappropriated tributary flows. Montana sued Wyoming under it in 2007 and spent a decade at the Supreme Court \u2014 winning the principle, modest damages, and a clarified rulebook.'},
         {yr:'1964', name:'Columbia River Treaty', states:['USA','CAN'], kind:'exp', text:'Coordinates four treaty dams \u2014 including Libby, in Montana. Its assured flood-control terms expired in Sept 2024; a 2024 agreement-in-principle would modernize it, but negotiations are paused and the regime runs on interim arrangements.'},
         {yr:'1985', name:'Fort Peck\u2013Montana Compact', states:['MT','Fort Peck Tribes'], kind:'perp', text:'One of the first negotiated tribal water compacts in the nation \u2014 Montana chose settlement over litigation decades before it was standard practice.'},
@@ -3935,6 +3981,11 @@
       continentalCardHtml() +
       globeCardHtml() +
       infraCardHtml() +
+      '<a class="essay-card" href="#timeline">' +
+        '<h2>A Century on One Timeline</h2>' +
+        '<p>Drag through the years and watch the agreements and reservoirs arrive, then see which rules run out.</p>' +
+        '<span class="read">Open the timeline</span>' +
+      '</a>' +
       '<div class="split-row">' +
         '<a class="essay-card" href="#compare">' +
           '<h2>All Six Regions, Side by Side</h2>' +
@@ -5604,6 +5655,255 @@
     window.scrollTo(0, 0);
   }
 
+  /* =============== TIMELINE VIEW (#timeline) =============== */
+  /* Nothing here is typed twice. Agreements come from each region's compacts[] (skipping entries
+     marked absence:true, which record that there is no compact), the newer Colorado River rules from
+     status-board rows that carry `since`, and reservoirs from reservoirs[]. */
+  var TL_LAST_YEAR = 2029;   // one past the 2028 expiries, so the slider can show them lapse
+  var TL_STEP_MS = 900;      // pause on each year that has something in it while playing
+  /* up = from the top of a row to its line; lift = how far a crowded mark steps away from the line. */
+  var TL_DESK = {W:640, rowH:54, up:31, fRow:11, fTick:10, r:5, lift:8, step:20, full:true,  cls:'strip-desk'};
+  var TL_MOB  = {W:360, rowH:54, up:31, fRow:12, fTick:11, r:5, lift:8, step:40, full:false, cls:'strip-mob'};
+
+  function timelineData(){
+    var agreements = [], byKey = {}, reservoirs = [];
+    function add(region, yr, name, through){
+      /* The same treaty is listed on several region pages, sometimes with a bracketed gloss. */
+      var key = parseInt(yr, 10) + ' ' + name.replace(/\s*\(.*\)$/, '');
+      var a = byKey[key];
+      if (!a){
+        a = byKey[key] = {start:parseInt(yr, 10), name:name, end:through ? parseInt(through, 10) : null, regions:[]};
+        agreements.push(a);
+      }
+      if (name.length < a.name.length) a.name = name;
+      if (a.regions.indexOf(region) === -1) a.regions.push(region);
+    }
+    Object.keys(STATES).forEach(function(k){
+      var st = STATES[k];
+      st.compacts.forEach(function(c){ if (!c.absence) add(k, c.yr, c.name, c.ends); });
+      var board = st.crisis && st.crisis.board;
+      if (board) board.rows.forEach(function(r){ if (r.since) add(k, r.since, r.name, r.through); });
+      (st.reservoirs || []).forEach(function(r){ reservoirs.push({start:r.yearBuilt, name:r.name, regions:[k]}); });
+    });
+    return {agreements:agreements, reservoirs:reservoirs};
+  }
+  /* In force during year y: adopted by then, and its last year not yet behind. */
+  function timelineInForce(a, y){ return a.start <= y && (a.end === null || y <= a.end); }
+
+  function timelineChartSvg(d, o, lo, hi){
+    var keys = Object.keys(STATES);
+    var names = keys.map(function(k){ return o.full ? STATES[k].name : STATES[k].abbr; });
+    var longest = names.reduce(function(m, n){ return Math.max(m, n.length); }, 0);
+    var padL = Math.ceil(longest * o.fRow * MONO_ADVANCE) + 16, padR = 14, top = 6;
+    var H = top + keys.length * o.rowH + 28;
+    function x(y){ return padL + (y - lo) / (hi - lo) * (o.W - padL - padR); }
+    var s = '<svg class="strip ' + o.cls + '" viewBox="0 0 ' + o.W + ' ' + H + '" data-w="' + o.W + '" data-l="' + padL +
+      '" data-r="' + padR + '" role="img" aria-label="Agreements and reservoirs in each region by year. Use the year slider above to read them one year at a time.">';
+    keys.forEach(function(k, i){
+      var cy = top + i * o.rowH + o.up;
+      s += '<text class="strip-row-label" x="' + (padL - 9) + '" y="' + (cy + o.fRow * .36).toFixed(1) +
+           '" text-anchor="end" font-size="' + o.fRow + '">' + escapeHtml(names[i]) + '</text>' +
+           '<line class="strip-axis" x1="' + padL + '" y1="' + cy + '" x2="' + (o.W - padR) + '" y2="' + cy + '"></line>';
+      /* Agreements ride above the line and reservoirs below it. Every mark sits exactly on its year;
+         one that would cover its neighbor steps further from the line instead of sideways. */
+      [[d.agreements, -1, 3, 'tl-agr'], [d.reservoirs, 1, 2, 'tl-res']].forEach(function(lane){
+        var mine = lane[0].filter(function(v){ return v.regions.indexOf(k) !== -1; })
+          .sort(function(a, b){ return a.start - b.start; });
+        var lastX = [];
+        mine.forEach(function(v){
+          var px = x(v.start), r = o.r, level = 0;
+          function crowded(j){ return lastX[j] !== undefined && px - lastX[j] < r * 2; }
+          while (level < lane[2] - 1 && crowded(level)) level++;
+          if (crowded(level)){   // every level is taken: use the one whose last mark is furthest back
+            for (var j = 0; j < lane[2]; j++) if (lastX[j] < lastX[level]) level = j;
+          }
+          lastX[level] = px;
+          var py = cy + lane[1] * (r + 3 + level * o.lift);
+          var attrs = ' class="tl-mark ' + lane[3] + '" data-y="' + v.start + '"' + (v.end ? ' data-off="' + (v.end + 1) + '"' : '');
+          var title = '<title>' + escapeHtml(v.name + ', ' + v.start) + '</title>';
+          s += lane[3] === 'tl-agr'
+            ? '<path' + attrs + ' d="M' + px.toFixed(1) + ' ' + (py - r - 1) + 'l' + (r + 1) + ' ' + (r + 1) + 'l' + -(r + 1) + ' ' + (r + 1) + 'l' + -(r + 1) + ' ' + -(r + 1) + 'z">' + title + '</path>'
+            : '<circle' + attrs + ' cx="' + px.toFixed(1) + '" cy="' + py + '" r="' + r + '">' + title + '</circle>';
+        });
+      });
+    });
+    var axisY = top + keys.length * o.rowH + 4;
+    for (var yr = Math.ceil(lo / o.step) * o.step; yr <= hi; yr += o.step){
+      s += '<text class="strip-tick" x="' + x(yr).toFixed(1) + '" y="' + (axisY + o.fTick + 5) + '" text-anchor="middle" font-size="' + o.fTick + '">' + yr + '</text>';
+    }
+    s += '<line class="tl-cursor" x1="0" x2="0" y1="' + top + '" y2="' + axisY + '"></line></svg>';
+    return s;
+  }
+
+  function timelineMapHtml(){
+    var g = MAP_GEO, keys = Object.keys(STATES);
+    var boxes = keys.map(function(k){ return mapPathBBox(g.regions[k]); });
+    var x0 = Math.min.apply(null, boxes.map(function(b){ return b[0]; })) - 12;
+    var y0 = Math.min.apply(null, boxes.map(function(b){ return b[1]; })) - 12;
+    var w = Math.min(g.vb, Math.max.apply(null, boxes.map(function(b){ return b[2]; })) + 12) - x0;
+    var h = Math.min(g.vb, Math.max.apply(null, boxes.map(function(b){ return b[3]; })) + 12) - y0;
+    return '<div class="tl-map"><svg viewBox="' + [x0, y0, w, h].join(' ') + '" aria-hidden="true">' +
+      '<rect class="map-sea" x="0" y="0" width="' + g.vb + '" height="' + g.vb + '"></rect>' +
+      '<path class="map-land" d="' + g.land + '"></path>' +
+      keys.map(function(k){ return '<path class="tl-region" data-k="' + k + '" vector-effect="non-scaling-stroke" d="' + g.regions[k] + '"></path>'; }).join('') +
+      '</svg>' +
+      keys.map(function(k){
+        return '<a class="tl-chip" data-k="' + k + '" href="#' + k + '" style="left:' + ((g.lab[k][0] - x0) / w * 100).toFixed(1) +
+          '%;top:' + ((g.lab[k][1] - y0) / h * 100).toFixed(1) + '%"></a>';
+      }).join('') + '</div>';
+  }
+
+  function renderTimeline(){
+    var d = timelineData(), keys = Object.keys(STATES);
+    var all = d.agreements.concat(d.reservoirs);
+    var first = Math.min.apply(null, all.map(function(v){ return v.start; }));
+    var lo = first - 4, hi = TL_LAST_YEAR + 3;
+    var thisYear = new Date().getFullYear();
+    var eventYears = [];
+    for (var y = first; y <= TL_LAST_YEAR; y++){
+      if (all.some(function(v){ return v.start === y || v.end === y - 1; })) eventYears.push(y);
+    }
+    /* Darkest shade = the most any one region ever has in force, so shades compare across years. */
+    var most = 1;
+    keys.forEach(function(k){
+      eventYears.forEach(function(yr){
+        most = Math.max(most, d.agreements.filter(function(a){ return a.regions.indexOf(k) !== -1 && timelineInForce(a, yr); }).length);
+      });
+    });
+
+    eyebrow.textContent = 'PMR Civic Tools \u00b7 No. ' + TOOL_NUMBER + ' \u00b7 Water Series';
+    app.innerHTML =
+      '<button class="back" id="backBtn" type="button">\u2190 Back to the map</button>' +
+      '<h1>A Century on <span class="flow">One Timeline</span></h1>' +
+      '<p class="thesis">Drag the year. Agreements add up on the map, reservoirs arrive along the chart, and rules drop off when they run out.</p>' +
+      '<div class="tl-bar">' +
+        '<div class="tl-top">' +
+          '<div><output class="tl-year mono" id="tlYear" for="tlRange"></output><span class="tl-ahead" id="tlAhead"></span></div>' +
+          '<div class="tl-btns">' +
+            '<button class="tl-btn" type="button" id="tlPrev" aria-label="Previous year with an event">\u2039</button>' +
+            '<button class="tl-btn" type="button" id="tlPlay">Play</button>' +
+            '<button class="tl-btn" type="button" id="tlNext" aria-label="Next year with an event">\u203a</button>' +
+          '</div>' +
+        '</div>' +
+        '<input type="range" id="tlRange" min="' + first + '" max="' + TL_LAST_YEAR + '" step="1" aria-label="Year">' +
+        '<div class="tl-counts">' +
+          '<span><span class="tl-sym-agr" aria-hidden="true">\u25c6</span> <b id="tlNa"></b> agreements and rules in force</span>' +
+          '<span><span class="tl-sym-res" aria-hidden="true">\u25cf</span> <b id="tlNr"></b> reservoirs built</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tl-grid">' +
+        '<div class="tl-card">' +
+          '<label class="tl-switch"><input type="checkbox" role="switch" id="tlRes"> Show reservoirs on the map</label>' +
+          timelineMapHtml() +
+          '<p class="pie-note">Stronger shading means more agreements in force. A filled-in label marks a change that year. Tap a label to open the region.<span id="tlResNote"></span></p>' +
+        '</div>' +
+        '<div class="tl-card"><h2 id="tlHead"></h2><ul class="tl-events" id="tlEvents" aria-live="polite"></ul></div>' +
+      '</div>' +
+      '<div class="tl-card tl-chart" id="tlChart" style="margin-top:14px">' +
+        timelineChartSvg(d, TL_DESK, lo, hi) + timelineChartSvg(d, TL_MOB, lo, hi) +
+        '<p class="pie-note"><span class="tl-sym-agr">\u25c6</span> agreement or rule \u00b7 <span class="tl-sym-agr">\u25c7</span> lapsed \u00b7 <span class="tl-sym-res">\u25cf</span> reservoir \u00b7 faint is still to come. Tap the chart to jump to a year.</p>' +
+      '</div>' +
+      '<p class="pie-note">These are the agreements and reservoirs the Ledger tracks, not every one in the West, and amendments are not shown separately. A reservoir appears in the year listed on its region page; a few replaced or raised an older one.</p>';
+
+    var range = document.getElementById('tlRange'), play = document.getElementById('tlPlay');
+    var list = document.getElementById('tlEvents'), timer = null;
+    var resBox = document.getElementById('tlRes');   // off on every visit
+    resBox.checked = false;
+
+    function item(sym, cls, what, v){
+      return '<li><span class="' + cls + '" aria-hidden="true">' + sym + '</span><div><b>' + escapeHtml(v.name) + '</b><span class="tl-meta">' + what +
+        v.regions.map(function(k){ return '<a href="#' + k + '" aria-label="' + STATES[k].name + '">' + STATES[k].abbr + '</a>'; }).join('') +
+        '</span></div></li>';
+    }
+    function show(yr){
+      yr = Math.max(first, Math.min(TL_LAST_YEAR, yr));
+      range.value = yr;
+      range.setAttribute('aria-valuetext', String(yr));
+      document.getElementById('tlYear').textContent = yr;
+      document.getElementById('tlAhead').textContent = yr > thisYear ? 'Ahead of today: as scheduled now' : '';
+      document.getElementById('tlNa').textContent = d.agreements.filter(function(a){ return timelineInForce(a, yr); }).length;
+      document.getElementById('tlNr').textContent = d.reservoirs.filter(function(r){ return r.start <= yr; }).length;
+
+      var adopted = d.agreements.filter(function(a){ return a.start === yr; });
+      var ended = d.agreements.filter(function(a){ return a.end === yr - 1; });
+      var built = d.reservoirs.filter(function(r){ return r.start === yr; });
+      var rows = adopted.map(function(a){ return item('\u25c6', 'tl-sym-agr', 'Adopted', a); })
+        .concat(ended.map(function(a){ return item('\u25c7', 'tl-sym-agr', 'No longer in force', a); }))
+        .concat(built.map(function(r){ return item('\u25cf', 'tl-sym-res', 'Reservoir', r); }));
+      document.getElementById('tlHead').textContent = 'In ' + yr;
+      var last = eventYears.filter(function(e){ return e < yr; }).pop();
+      list.innerHTML = rows.join('') || '<li><div>Nothing in the Ledger this year.' + (last ? ' The last change was in ' + last + '.' : '') + '</div></li>';
+
+      var changed = {};
+      adopted.concat(ended, resBox.checked ? built : []).forEach(function(v){ v.regions.forEach(function(k){ changed[k] = true; }); });
+      keys.forEach(function(k){
+        var n = d.agreements.filter(function(a){ return a.regions.indexOf(k) !== -1 && timelineInForce(a, yr); }).length;
+        var shape = app.querySelector('.tl-region[data-k="' + k + '"]'), chip = app.querySelector('.tl-chip[data-k="' + k + '"]');
+        shape.style.fillOpacity = (n ? .16 + .68 * n / most : .04).toFixed(2);
+        chip.classList.toggle('hot', !!changed[k]);
+        var m = d.reservoirs.filter(function(r){ return r.regions[0] === k && r.start <= yr; }).length;
+        chip.innerHTML = '<span>' + STATES[k].abbr + ' <b>' + n + '</b></span>' +
+          (resBox.checked ? '<span><span class="tl-sym-res" aria-hidden="true">\u25cf</span> <b>' + m + '</b></span>' : '');
+        chip.setAttribute('aria-label', STATES[k].name + ': ' + n + ' agreements in force' +
+          (resBox.checked ? ', ' + m + ' reservoirs built' : '') + '. Open the region.');
+      });
+
+      app.querySelectorAll('.tl-mark').forEach(function(m){
+        var off = +m.getAttribute('data-off');
+        m.classList.toggle('future', +m.getAttribute('data-y') > yr);
+        m.classList.toggle('lapsed', !!off && yr >= off);
+      });
+      app.querySelectorAll('#tlChart svg').forEach(function(svg){
+        var W = +svg.getAttribute('data-w'), l = +svg.getAttribute('data-l'), r = +svg.getAttribute('data-r');
+        var px = (l + (yr - lo) / (hi - lo) * (W - l - r)).toFixed(1);
+        var line = svg.querySelector('.tl-cursor');
+        line.setAttribute('x1', px); line.setAttribute('x2', px);
+      });
+    }
+    function stop(){
+      if (timer){ clearInterval(timer); timer = null; }
+      play.textContent = 'Play';
+      list.setAttribute('aria-live', 'polite');
+    }
+    function step(dir){
+      var yr = +range.value;
+      var hits = eventYears.filter(function(e){ return dir > 0 ? e > yr : e < yr; });
+      if (hits.length) show(dir > 0 ? hits[0] : hits[hits.length - 1]);
+      return hits.length > 1;
+    }
+    play.addEventListener('click', function(){
+      if (timer){ stop(); return; }
+      if (+range.value >= eventYears[eventYears.length - 1] || +range.value === thisYear) show(first);
+      play.textContent = 'Pause';
+      list.setAttribute('aria-live', 'off');   // a year a second would talk over itself
+      timer = setInterval(function(){
+        /* The router replaces the view without telling it, so the timer checks it is still on screen. */
+        if (!document.contains(range) || !step(1)) stop();
+      }, TL_STEP_MS);
+    });
+    range.addEventListener('input', function(){ stop(); show(+range.value); });
+    resBox.addEventListener('change', function(){
+      app.querySelector('.tl-map').classList.toggle('with-res', resBox.checked);
+      document.getElementById('tlResNote').textContent = resBox.checked ? ' The number beside the dot is reservoirs built by then.' : '';
+      show(+range.value);
+    });
+    document.getElementById('tlPrev').addEventListener('click', function(){ stop(); step(-1); });
+    document.getElementById('tlNext').addEventListener('click', function(){ stop(); step(1); });
+    app.querySelectorAll('#tlChart svg').forEach(function(svg){
+      svg.addEventListener('click', function(e){
+        /* Marks from one year are fanned sideways, so a tap on a mark uses the mark's own year. */
+        if (e.target.classList.contains('tl-mark')){ stop(); show(+e.target.getAttribute('data-y')); return; }
+        var box = svg.getBoundingClientRect();
+        var W = +svg.getAttribute('data-w'), l = +svg.getAttribute('data-l'), r = +svg.getAttribute('data-r');
+        var px = (e.clientX - box.left) / box.width * W;
+        stop(); show(Math.round(lo + (px - l) / (W - l - r) * (hi - lo)));
+      });
+    });
+    document.getElementById('backBtn').addEventListener('click', function(){ stop(); go('home'); });
+    show(thisYear);
+    window.scrollTo(0, 0);
+  }
+
   /* =============== ROUTER =============== */
   /* go() writes the hash and lets the resulting hashchange do the rendering, rather than
      calling route() itself.
@@ -5623,7 +5923,7 @@
   /* Routes, in the two shapes the hash can take:
        #co              a region, on its first tab
        #co/reservoirs   a region, opened on a named tab   (what search results link to)
-       #compare #glossary #household #essay   standalone views
+       #compare #glossary #household #essay #timeline   standalone views
      Anything unrecognised falls through to the map, so a broken link never shows a blank page.
 
      ROUTE_VIEWS is a registry so adding a standalone view is one line here plus its render
@@ -5641,7 +5941,8 @@
     essay: renderEssay,
     glossary: renderGlossary,
     compare: renderCompare,
-    household: renderHousehold
+    household: renderHousehold,
+    timeline: renderTimeline
   };
   function route(key){
     /* A term definition left open belongs to the view that was on screen when it was opened;
