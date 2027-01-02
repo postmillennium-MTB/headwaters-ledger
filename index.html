@@ -873,6 +873,13 @@
   .essay{max-width:720px}
   .essay .kicker{font-family:var(--font-label);font-size:var(--fs-min);letter-spacing:var(--track-lg);text-transform:uppercase;color:var(--ink-soft);margin:2px 0 18px}
   .essay h2{font-size:var(--fs-xl);margin:28px 0 8px}
+  /* source numbers: small on the page, with a larger invisible area to tap */
+  .essay sup.cite{font-size:.72em;line-height:0;white-space:nowrap}
+  .essay sup.cite a{position:relative;padding:0 2px;font-weight:700;color:var(--canyon);text-decoration:underline;text-underline-offset:2px}
+  .essay sup.cite a::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+  .essay-sources{margin:0;padding-left:1.4em;font-size:var(--fs-sm)}
+  .essay-sources li{margin:0 0 8px}
+  .essay-sources a{color:var(--river);overflow-wrap:anywhere}
   .essay p{margin:0 0 14px;font-size:var(--fs-base)}
   .essay table{border-collapse:collapse;margin:6px 0 18px;width:100%;font-size:var(--fs-md)}
   .essay th,.essay td{border:1px solid var(--line);padding:7px 10px;text-align:left}
@@ -1113,12 +1120,12 @@
 
     <p>It&rsquo;s a completely fair question, and the answer isn&rsquo;t &ldquo;nobody thought of it.&rdquo; Plenty of people thought of it. Some of them had budgets. The answer is that water fails the pipeline test in four separate ways &mdash; volume, value, physics, and politics &mdash; and any one of the four would be fatal on its own.</p>
 
-    <p>First, the honest concession: America absolutely pipes water. Colorado pushes roughly half a million acre-feet a year through tunnels bored under the Continental Divide to keep the Front Range drinking&dagger;. California&rsquo;s State Water Project moves water 700 miles from the wet north to the dry south. The Central Arizona Project lifts Colorado River water nearly 2,900 vertical feet across the desert to Phoenix and Tucson&dagger;. The engineering is proven. The question is why it stops at the regional scale &mdash; why nobody runs the pipe from the Mississippi to Lake Mead.</p>
+    <p>First, the honest concession: America absolutely pipes water. Colorado pushes roughly half a million acre-feet a year through tunnels bored under the Continental Divide to keep the Front Range drinking<sup class="cite" data-src="crdistrict">&dagger;</sup>. California&rsquo;s State Water Project moves water 700 miles from the wet north to the dry south. The Central Arizona Project lifts Colorado River water nearly 2,900 vertical feet across the desert to Phoenix and Tucson&dagger;. The engineering is proven. The question is why it stops at the regional scale &mdash; why nobody runs the pipe from the Mississippi to Lake Mead.</p>
 
     <h2>The volume problem</h2>
-    <p>Start with the number that breaks the whole analogy. The United States burns through about 20 million barrels of petroleum a day &mdash; roughly 840 million gallons. It withdraws around 322 <em>billion</em> gallons of water a day&dagger;. Not consumption, to be fair &mdash; power plants return most of what they borrow &mdash; but even trimmed to true consumptive use, water demand runs hundreds of times larger than oil demand. Same pumps, same steel, hundreds of times the cargo.</p>
+    <p>Start with the number that breaks the whole analogy. The United States burns through about 20 million barrels of petroleum a day &mdash; roughly 840 million gallons. It withdraws around 322 <em>billion</em> gallons of water a day<sup class="cite" data-src="usgs">&dagger;</sup>. Not consumption, to be fair &mdash; power plants return most of what they borrow &mdash; but even trimmed to true consumptive use, water demand runs hundreds of times larger than oil demand. Same pumps, same steel, hundreds of times the cargo.</p>
 
-    <p>Here&rsquo;s what that means in hardware. The Keystone XL pipeline &mdash; the one that dominated national politics for a decade &mdash; was designed to carry about 830,000 barrels a day. Run it full-tilt for a year and it moves roughly 39,000 acre-feet&dagger;. The Central Arizona Project canal delivers about 1.5 <em>million</em> acre-feet a year. So one modest regional canal does the work of roughly <b>38 Keystone XLs</b>. And the CAP is a straw in the drink: to move the Colorado River&rsquo;s entire modern annual flow &mdash; the 12&ndash;13 MAF that seven states and Mexico fight over &mdash; you&rsquo;d need on the order of <b>300-plus Keystone XLs</b> running around the clock&dagger;.</p>
+    <p>Here&rsquo;s what that means in hardware. The Keystone XL pipeline &mdash; the one that dominated national politics for a decade &mdash; was designed to carry about 830,000 barrels a day. Run it full-tilt for a year and it moves roughly 39,000 acre-feet<sup class="cite" data-src="keystone">&dagger;</sup>. The Central Arizona Project canal delivers about 1.5 <em>million</em> acre-feet a year. So one modest regional canal does the work of roughly <b>38 Keystone XLs</b>. And the CAP is a straw in the drink: to move the Colorado River&rsquo;s entire modern annual flow &mdash; the 12&ndash;13 MAF that seven states and Mexico fight over &mdash; you&rsquo;d need on the order of <b>300-plus Keystone XLs</b> running around the clock<sup class="cite" data-src="keystone coflow">&dagger;</sup>.</p>
 
     <p>Nobody builds three hundred of anything.</p>
 
@@ -1127,9 +1134,9 @@
 
     <table>
       <tr><th></th><th>Crude oil</th><th>Raw western water</th></tr>
-      <tr><td>Rough value per gallon</td><td>~$1.70&dagger;</td><td>fractions of a cent&dagger;</td></tr>
+      <tr><td>Rough value per gallon</td><td>~$1.70&dagger;</td><td>fractions of a cent<sup class="cite" data-src="lease">&dagger;</sup></td></tr>
       <tr><td>Weight per gallon</td><td>~7.2 lbs</td><td>8.34 lbs</td></tr>
-      <tr><td>What the U.S. moves daily</td><td>~840M gallons</td><td>~322B gallons withdrawn&dagger;</td></tr>
+      <tr><td>What the U.S. moves daily</td><td>~840M gallons</td><td>~322B gallons withdrawn<sup class="cite" data-src="usgs">&dagger;</sup></td></tr>
     </table>
 
     <p>An acre-foot of agricultural water in much of the West trades for somewhere between $50 and a few hundred dollars&dagger; &mdash; call it hundredths of a penny per gallon. Crude runs a few thousand times that. And water is the <em>heavier</em> cargo. A water pipeline is the worst freight contract imaginable: pay more per pound to haul something worth a thousand times less, in quantities four hundred times larger. Oil pipelines pencil because the cargo pays its own way. Water can&rsquo;t cover its own shipping.</p>
@@ -1137,25 +1144,25 @@
     <h2>The physics problem</h2>
     <p>Water is only cheap while it&rsquo;s standing still. The moment you lift it, it becomes an electricity bill with a river attached.</p>
 
-    <p>The California State Water Project&rsquo;s Edmonston Pumping Plant heaves water 1,926 feet over the Tehachapi Mountains in a single lift &mdash; the highest of its kind in the world&dagger; &mdash; and the project as a whole is routinely cited as the largest single electricity user in California&dagger;. The Central Arizona Project&rsquo;s pumping load was, for decades, the main reason an entire coal-fired power plant existed&dagger;. Those are the <em>regional</em> projects, the success stories. A Mississippi-to-Southwest line would face the Rockies: a mile of vertical against 8.34 pounds per gallon, times billions of gallons, forever. Every serious study of even the modest versions &mdash; a Missouri River aqueduct to western Kansas, for instance &mdash; lands in the tens of billions to build with pumping bills that never, ever stop&dagger;.</p>
+    <p>The California State Water Project&rsquo;s Edmonston Pumping Plant heaves water 1,926 feet over the Tehachapi Mountains in a single lift &mdash; the highest of its kind in the world<sup class="cite" data-src="kqed">&dagger;</sup> &mdash; and the project as a whole is routinely cited as the largest single electricity user in California<sup class="cite" data-src="kqed">&dagger;</sup>. The Central Arizona Project&rsquo;s pumping load was, for decades, the main reason an entire coal-fired power plant existed&dagger;. Those are the <em>regional</em> projects, the success stories. A Mississippi-to-Southwest line would face the Rockies: a mile of vertical against 8.34 pounds per gallon, times billions of gallons, forever. Every serious study of even the modest versions &mdash; a Missouri River aqueduct to western Kansas, for instance &mdash; lands in the tens of billions to build with pumping bills that never, ever stop<sup class="cite" data-src="kansas">&dagger;</sup>.</p>
 
     <h2>The politics problem</h2>
     <p>Suppose you solved all of that. You still have to ask someone for their river, and the answer is already written down.</p>
 
     <p>The Great Lakes hold roughly a fifth of the world&rsquo;s fresh surface water, and in 2008 the eight surrounding states &mdash; with Ontario and Qu&eacute;bec alongside &mdash; signed the Great Lakes Compact, which effectively bans large diversions out of the basin. It is one of the few things Michigan and Ohio agree on. Wet regions have watched the Colorado River&rsquo;s century of litigation and drawn the obvious lesson: once your water is in someone else&rsquo;s pipe, it has a constituency, and that constituency votes.</p>
 
-    <p>The cautionary tale here is a real one. In the 1960s, an engineering firm proposed NAWAPA &mdash; the North American Water and Power Alliance &mdash; a continental replumbing that would have dammed British Columbia&rsquo;s Rocky Mountain Trench into a 500-mile reservoir and sent Alaskan and Canadian rivers south to the American West&dagger;. It was studied seriously, priced in the hundreds of billions of 1960s dollars, and died of every cause listed above at once. British Columbia eventually did flood a stretch of that trench &mdash; with the W.A.C. Bennett Dam, for its own power, keeping every drop. Canada answered the continental-pipeline question fifty years ago, and the answer was no.</p>
+    <p>The cautionary tale here is a real one. In the 1960s, an engineering firm proposed NAWAPA &mdash; the North American Water and Power Alliance &mdash; a continental replumbing that would have dammed British Columbia&rsquo;s Rocky Mountain Trench into a 500-mile reservoir and sent Alaskan and Canadian rivers south to the American West<sup class="cite" data-src="nawapa">&dagger;</sup>. It was studied seriously, priced in the hundreds of billions of 1960s dollars, and died of every cause listed above at once. British Columbia eventually did flood a stretch of that trench &mdash; with the W.A.C. Bennett Dam, for its own power, keeping every drop. Canada answered the continental-pipeline question fifty years ago, and the answer was no.</p>
 
-    <p>And still the idea won&rsquo;t die: as recently as 2021, Arizona&rsquo;s legislature formally asked Congress to study piping Mississippi floodwater west&dagger;. Every drought resurrects it. Every cost estimate reburies it.</p>
+    <p>And still the idea won&rsquo;t die: as recently as 2021, Arizona&rsquo;s legislature formally asked Congress to study piping Mississippi floodwater west<sup class="cite" data-src="azmemorial">&dagger;</sup>. Every drought resurrects it. Every cost estimate reburies it.</p>
 
     <h2>The pipeline that already exists</h2>
     <p>Here&rsquo;s the twist ending. America <em>does</em> move water from wet regions to dry ones, continuously, at continental scale &mdash; it just doesn&rsquo;t move it as water.</p>
 
-    <p>It moves it as alfalfa, almonds, lettuce, and beef. Economists call it virtual water: the thousands of gallons embedded in every crop and carcass&dagger;. A truckload of hay is, hydrologically speaking, a small water shipment that loaded itself, and shipping the crop is radically cheaper than shipping the water that grew it. The transcontinental water pipeline exists. It&rsquo;s the interstate highway system, and it runs on diesel instead of pumps. There&rsquo;s an old saying in the West that water flows uphill toward money &mdash; and it turns out the cheapest way uphill is in a bale.</p>
+    <p>It moves it as alfalfa, almonds, lettuce, and beef. Economists call it virtual water: the thousands of gallons embedded in every crop and carcass<sup class="cite" data-src="virtual">&dagger;</sup>. A truckload of hay is, hydrologically speaking, a small water shipment that loaded itself, and shipping the crop is radically cheaper than shipping the water that grew it. The transcontinental water pipeline exists. It&rsquo;s the interstate highway system, and it runs on diesel instead of pumps. There&rsquo;s an old saying in the West that water flows uphill toward money &mdash; and it turns out the cheapest way uphill is in a bale.</p>
 
     <p>So the question isn&rsquo;t really &ldquo;why don&rsquo;t we pipe water like oil.&rdquo; It&rsquo;s the Ledger&rsquo;s question in a new costume: there are no solutions, only tradeoffs. Moving water costs energy, ecosystems, treaties, and votes &mdash; and against every version of that bill, the alternatives win. Use less. Price it honestly. Grow the thirsty crops nearer the rain. Every compact in the Headwaters Ledger is what a hundred years of that math looks like, written down and signed.</p>
 
-    <div class="foot">&dagger; Estimates and widely cited figures: consumption and withdrawal totals from USGS national water-use reporting; conveyance and lift figures from project operators (DWR, CAP); Keystone comparisons computed from nameplate capacity (830,000 bbl/day &asymp; 39,000 AF/yr); water pricing varies enormously by region, seniority, and year. Treat proportions as solid and decimals as soft.</div>
+    <div class="foot">&dagger; marks an estimate or widely cited figure. A number beside it opens its source; a &dagger; with no number has no source linked yet. Keystone comparisons are computed from nameplate capacity (830,000 bbl/day &asymp; 39,000 AF/yr). Water pricing varies enormously by region, seniority, and year. Treat proportions as solid and decimals as soft.</div>
   </template>
   <!-- Glossary bottom sheet. Lives outside #app so a term tap never survives into a view that
        has been re-rendered underneath it; closeSheet() is called by the router on every route. -->
@@ -2299,6 +2306,34 @@
        url:'https://open.alberta.ca/dataset/670c2430-a001-43fc-a6d7-3bb40f9c42c6/resource/3de60fc4-e278-4eb9-bc03-483376f083ce/download/trans-mcgregor-reservoir-erosion-protection-fact-sheet-2022-07.pdf'}
     ]}
   ];
+
+  /* ==== ESSAY SOURCES: the numbered links behind the essay's daggers =====================
+     A dagger in the essay marked data-src="key" (or "key key") gets a number that opens the link.
+     The list under the essay is built from the keys actually used, in reading order.
+     RULE, as for SOURCES: add a link only after opening it and reading that it backs the figure.
+     All were read on 2 January 2027. */
+  var ESSAY_SOURCES = {
+    crdistrict:{label:'Colorado River District: about 500,000 acre-feet a year crosses the Divide (PDF)',
+      url:'https://www.coloradoriverdistrict.org/wp-content/uploads/2021/02/transmountain-water-diversions-2020.pdf'},
+    usgs:{label:'USGS Circular 1441: U.S. withdrawals of about 322 billion gallons a day in 2015',
+      url:'https://pubs.usgs.gov/publication/cir1441'},
+    keystone:{label:'U.S. State Department, Keystone XL final supplemental EIS, 2019: up to 830,000 barrels a day (PDF, 14 MB)',
+      url:'https://www.energy.gov/sites/prod/files/2019/12/f70/final-seis-eis-0433-s3-keystone-xl-pipeline-2019-12-vol-1_0.pdf'},
+    coflow:{label:'Congressional Research Service R45546: Colorado River natural flow averaged about 12.4 MAF, 2000\u20132024',
+      url:'https://www.everycrsreport.com/reports/R45546.html'},
+    lease:{label:'Agricultural and Resource Economics Review: western water leases from $10 to $688 an acre-foot',
+      url:'https://www.cambridge.org/core/journals/agricultural-and-resource-economics-review/article/an-empirical-analysis-of-demand-for-water-rights-transfers-and-leases-in-western-water-markets-a-simultaneous-approach/500D53EB316154DD70EFF1307A0A6CD3'},
+    kqed:{label:'KQED, 2008: the Edmonston lift of 1,926 feet, and the State Water Project\u2019s electricity use',
+      url:'https://ww2.kqed.org/quest/633/where-water-runs-uphill'},
+    kansas:{label:'Associated Press via Kansas Public Radio, 2015: $18 billion for a Missouri River aqueduct',
+      url:'https://kansaspublicradio.org/local-news/2015-01-14/study-18b-for-missouri-river-aqueduct'},
+    nawapa:{label:'Wikipedia: North American Water and Power Alliance',
+      url:'https://en.wikipedia.org/wiki/North_American_Water_and_Power_Alliance'},
+    azmemorial:{label:'Arizona Legislature, House Concurrent Memorial 2004 (2021)',
+      url:'https://www.azleg.gov/legtext/55leg/1R/bills/HCM2004H.htm'},
+    virtual:{label:'King\u2019s College London: Tony Allan and \u201cvirtual water\u201d',
+      url:'https://www.kcl.ac.uk/people/tony-allan'}
+  };
 
   /* ================== END OF DATA — everything below is logic ================== */
 
@@ -5649,12 +5684,33 @@
   }
 
   /* =============== ESSAY VIEW =============== */
+  /* Numbers sources in the order the reader meets them, so adding one in the middle renumbers
+     the rest by itself. */
+  function numberEssaySources(essay){
+    var used = [];
+    essay.querySelectorAll('[data-src]').forEach(function(mark){
+      var links = mark.getAttribute('data-src').split(' ').map(function(key){
+        if (used.indexOf(key) === -1) used.push(key);
+        var n = used.indexOf(key) + 1, src = ESSAY_SOURCES[key];
+        return '<a href="' + src.url + '" target="_blank" rel="noopener" aria-label="' +
+          escapeHtml('Source ' + n + ': ' + src.label) + '">' + n + '</a>';
+      });
+      mark.innerHTML = '\u2020' + links.join(',');
+    });
+    essay.querySelector('.foot').insertAdjacentHTML('beforebegin',
+      '<h2>Sources</h2><ol class="essay-sources">' + used.map(function(key){
+        var src = ESSAY_SOURCES[key];
+        return '<li><a href="' + src.url + '" target="_blank" rel="noopener">' + escapeHtml(src.label) + '</a></li>';
+      }).join('') + '</ol>');
+  }
+
   function renderEssay(){
     eyebrow.textContent = 'PMR Civic Tools \u00b7 No. ' + TOOL_NUMBER + ' \u00b7 Water Series \u00b7 Essay';
     var tpl = document.getElementById('essayContent');
     app.innerHTML =
       '<button class="back" id="backBtn">\u2190 Back to the map</button>' +
       '<div class="essay">' + tpl.innerHTML + '</div>';
+    numberEssaySources(app.querySelector('.essay'));
     document.getElementById('backBtn').addEventListener('click', function(){ go('home'); });
     window.scrollTo(0, 0);
   }
