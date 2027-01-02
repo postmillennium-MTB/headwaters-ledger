@@ -50,7 +50,7 @@ It exists because the ribbon chart above it has no geography in it at all, and t
 
 **A "Next region" link** at the foot of every region page walks through all six in turn and wraps back to Colorado, so a reader doesn't have to return to the map between them. It opens the next region on its first tab.
 
-**A timeline** (`index.html#timeline`): one year slider over a map of the six regions, a list of what changed that year, and a chart of every agreement and reservoir. It reads `compacts[]`, `reservoirs[]` and the status-board rows that carry `since`, so there is no separate list to maintain.
+**A timeline** (`index.html#timeline`): one year slider over a map of the six regions (with a switch, off by default, that adds reservoir counts), a list of what changed that year, and a chart of every agreement and reservoir. It reads `compacts[]`, `reservoirs[]` and the status-board rows that carry `since`, so there is no separate list to maintain.
 
 **A search box** above the map. Type a river ("Snake"), the state you live in ("Kansas" finds the Arkansas River, because the index knows KS is Kansas), a compact year ("1922"), a reservoir ("Blue Mesa"), or a term ("acre-foot"), and the result takes you straight to the right region *and the right tab*. Enter picks the top hit.
 
