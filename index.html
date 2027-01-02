@@ -1123,7 +1123,7 @@
     <!-- Filled from the SOURCES registry. -->
     <details class="sources" id="footSources">
       <summary>Source links</summary>
-      <p>Pages behind the notes above, opened December 2026. Flow charts are assembled from several, so no one page shows a chart as drawn. The gauge pages identify the stations; the averages come from their daily records.</p>
+      <p>Pages behind the notes above, opened December 2026 and January 2027. Flow charts are assembled from several, so no one page shows a chart as drawn. The gauge pages identify the stations; the averages come from their daily records.</p>
     </details>
     <!-- Filled from LAST_REVIEWED in the constants block. A tool whose subject is a set
          of live deadlines has to say when it was last checked, or a reader can't tell a
@@ -1143,7 +1143,7 @@
   /* BUMP THIS ON EVERY CONTENT EDIT. It is the only place the freshness date is written,
      and it prints in the footer. This tool's whole subject is expiring paperwork, so a
      page with no visible review date reads as abandoned regardless of how current it is. */
-  var LAST_REVIEWED = 'December 2026';
+  var LAST_REVIEWED = 'January 2027';
 
   /* ==== THEMES REGISTRY \u2014 the single source of truth for every color theme. =====
      TO ADD A THEME: add ONE entry here, then add ONE matching CSS block up in the
@@ -1222,7 +1222,7 @@
     co: {
       name:'Colorado', abbr:'CO', num:'A',
       title:'The Colorado <span class="flow">Water Ledger</span>',
-      thesis:'No major river flows <b>into</b> Colorado. Every drop that falls here is already on its way to somebody else — and the paperwork that says who gets it is a century old, partly expiring, and {{2026-12-31|headed for a reckoning in <b>2026</b>|inside the <b>2026</b> reckoning it spent years heading toward}}.',
+      thesis:'No major river flows <b>into</b> Colorado. Every drop that falls here is already on its way to somebody else — and the paperwork that says who gets it is a century old{{2026-12-31|, partly expiring, and headed for a reckoning in <b>2026</b>| at its core. The shortage rules stacked on top lapsed at the end of <b>2026</b>, and their replacements arrived without a seven-state deal}}.',
       flowH2:'The headwaters state',
       flowSub:'Tap a river to see who\u2019s waiting downstream and which agreement governs it. Diagrammatic, not geographic.',
       srcNote:'HEADWATERS OF 7 BASINS',
@@ -1333,7 +1333,7 @@
             {name:'Minute 323 (with Mexico)', through:'2026-12-31',
              what:'The previous shortage-sharing agreement with Mexico.'}
           ],
-          courtNote:'As of Dec 28, 2026, Nevada, joined by Arizona, was asking a federal judge in Nevada to set aside the new federal rules. No ruling had been reported. The dates are in the timeline below.'
+          courtNote:'As of Jan 2, 2027, Nevada\u2019s suit to set aside the new federal rules was open in federal court there. Arizona and the district that runs the Central Arizona Project had joined it, and Southern California\u2019s Metropolitan Water District had asked to. A separate suit argues the rules fail to protect two Grand Canyon fish. No ruling on the rules themselves had been reported. The dates are in the timeline below.'
         },
         consensusStat:{big:'0/7', cap:'basin states in consensus \u2014 the Upper and Lower Basins submitted <b>competing</b> proposals instead'},
         /* `d` is authored display text, because not every entry has a precise day ("Mar 2024" is
@@ -1358,7 +1358,11 @@
           {d:'Oct 1, 2026', iso:'2026-10-01', t:'{{2026-10-01|New operating guidelines scheduled to take effect \u2014 with or without state agreement.|The new federal rules take effect for Lake Powell, without state agreement.}}'},
           {d:'Oct 27, 2026', iso:'2026-10-27', t:'The Central Arizona Project asks to join the lawsuit.'},
           {d:'Nov 3, 2026', iso:'2026-11-03', t:'The court lets Arizona join Nevada\u2019s suit.'},
+          {d:'Dec 2, 2026', iso:'2026-12-02', t:'The Center for Biological Diversity files a separate suit, arguing the new rules fail to protect two threatened Grand Canyon fish, the humpback chub and the razorback sucker.'},
           {d:'Dec 9, 2026', iso:'2026-12-09', t:'Federal lawyers ask the judge to dismiss part of the suit, arguing that those river-law claims belong in the U.S. Supreme Court.'},
+          {d:'Dec 10, 2026', iso:'2026-12-10', t:'The court lets the Central Arizona Water Conservation District, which runs the Central Arizona Project, join Nevada\u2019s suit.'},
+          {d:'Dec 16, 2026', iso:'2026-12-16', t:'That district files its own complaint, warning the new rules could one day leave its canal dry.'},
+          {d:'Dec 28, 2026', iso:'2026-12-28', t:'Southern California\u2019s Metropolitan Water District asks to join Nevada\u2019s suit.'},
           {d:'Dec 31, 2026', iso:'2026-12-31', t:'2007 Guidelines, Drought Contingency Plans, and Minute 323 (Mexico) {{2026-12-31|formally expire|formally expired}}.'}
         ],
         paper:16.5, paperLabel:'1922 Compact + Mexico Treaty',           // MAF/yr promised on paper \u2014 drives both the bar chart AND its "16.5 MAF" label, so they can't drift apart
@@ -1440,7 +1444,7 @@
           {p:3, l:'Bear, Belle Fourche & Niobrara', s:'\u2192 ID \u00b7 UT \u00b7 SD \u00b7 NE', sea:'mixed'}
         ]
       },
-      compactsSub:'Wyoming\u2019s ledger is all perpetual compacts \u2014 plus one river where the states never agreed and the <b>Supreme Court wrote the rules</b> itself. The expiring-agreement drama reaches Wyoming through the Colorado River system.',
+      compactsSub:'Wyoming\u2019s ledger is all perpetual compacts \u2014 plus one river where the states never agreed and the <b>Supreme Court wrote the rules</b> itself. The {{2026-12-31|expiring-agreement drama|2026 reshuffle of the shortage rules}} reaches Wyoming through the Colorado River system.',
       compacts:[
         {yr:'1922', name:'Colorado River Compact', states:['AZ','CA','CO','NM','NV','UT','WY'], kind:'perp', text:'Wyoming signed the cornerstone as an Upper Basin state. Its Green River gives Wyoming a seat at the most contested water table in America.'},
         {yr:'1943', name:'Belle Fourche River Compact', states:['WY','SD'], kind:'perp', text:'Divides unappropriated flows heading around the Black Hills \u2014 Wyoming keeps a small fixed share, South Dakota takes the rest.'},
@@ -2126,7 +2130,7 @@
   /* ==== SOURCES: the pages behind the footer's data notes ================================
      Rendered as the "Source links" list in the footer. One line per link.
      RULE: add a link only after opening it and reading that it says what its label says.
-     All were read on 28 December 2026. Three could not be opened then, so are not linked:
+     All were read on 28 December 2026 or 2 January 2027. Three could not be opened then, so are not linked:
      the U.S. State Department's Columbia River Treaty page, the Colorado Water Plan, and
      USGS's waterdata.usgs.gov station pages. */
   var SOURCES = [
@@ -2144,7 +2148,13 @@
       {label:'Central Arizona Project: announcement, October 27, 2026 (PDF)',
        url:'https://library.cap-az.com/documents/public-information/press-release/CAP-PressRelease-Post2026Litigation-102726.pdf'},
       {label:'Western Water (news): U.S. moves to dismiss claims, December 10, 2026',
-       url:'https://www.western-water.com/2026/12/10/u-s-moves-to-dismiss-colorado-river-lawsuit-claims/'}
+       url:'https://www.western-water.com/2026/12/10/u-s-moves-to-dismiss-colorado-river-lawsuit-claims/'},
+      {label:'Western Water (news): second suit, over Grand Canyon fish, December 4, 2026',
+       url:'https://www.western-water.com/2026/12/04/new-lawsuit-seeks-to-overturn-colorado-river-rules/'},
+      {label:'Western Water (news): Central Arizona district\u2019s complaint, December 22, 2026',
+       url:'https://www.western-water.com/2026/12/22/lawsuit-warns-central-arizona-project-canal-could-run-dry/'},
+      {label:'Las Vegas Review-Journal (news): Metropolitan asks to join, December 29, 2026',
+       url:'https://www.reviewjournal.com/news/environment/californias-largest-water-district-wants-in-on-nevadas-colorado-river-lawsuit-3932741/'}
     ]},
     {group:'Compacts, treaties and settlements', links:[
       {label:'Reclamation: the Law of the River',
@@ -4985,7 +4995,7 @@
         var badge = c.ends && isPast(c.ends) ? '<span class="badge ended">Lapsed ' + fmtDate(c.ends) + '</span>'
                   : c.kind === 'term' ? '<span class="badge fixed">Fixed term \u2014 runs through ' + c.ends.slice(0, 4) + '</span>'
                   : c.kind === 'perp' ? '<span class="badge perp">Perpetual \u2014 no expiry</span>'
-                  : c.kind === 'exp'  ? '<span class="badge exp">Expiring / in limbo</span>'
+                  : c.kind === 'exp'  ? '<span class="badge exp">' + (c.ends ? 'Expires ' + fmtDate(c.ends) : 'In limbo') + '</span>'
                   : '<span class="badge none">No compact \u2014 other law governs</span>';
         card.innerHTML = '<div class="yr">EST. ' + c.yr + '</div><h3>' + c.name + '</h3>' +
           '<div class="chips">' + chips + '</div><p>' + c.text + '</p>' + badge;
@@ -5234,9 +5244,13 @@
       });
       var topSea = Object.keys(bySea).sort(function(a, b){ return bySea[b] - bySea[a]; })[0];
       var lapsed = st.compacts.filter(function(c){ return c.ends && isPast(c.ends); }).length;
-      var expiring = st.compacts.filter(function(c){ return c.kind === 'exp' && !(c.ends && isPast(c.ends)); }).length;
+      /* "Expiring" needs an end date. A treaty with none, like the Columbia, is in limbo instead. */
+      var unsettled = st.compacts.filter(function(c){ return c.kind === 'exp' && !(c.ends && isPast(c.ends)); });
+      var expiring = unsettled.filter(function(c){ return !!c.ends; }).length;
+      var limbo = unsettled.length - expiring;
       var agreementNotes = [];
       if (expiring) agreementNotes.push(expiring + ' expiring');
+      if (limbo) agreementNotes.push(limbo + ' in limbo');
       if (lapsed) agreementNotes.push(lapsed + ' lapsed');
       /* pie.total is authored as display text ("~14", "~200") because the tilde is doing
          honest work — these are rough annual averages. parseFloat gives the sortable number
