@@ -48,6 +48,8 @@ Everything — every state, every river, every reservoir, every quiz question �
 
 It exists because the ribbon chart above it has no geography in it at all, and the claim underneath the numbers is geographic: all six regions sit within about 1,300 miles of each other on one mountain spine, and their water leaves for five different seas, plus one lake with no outlet. That is a shape, and a Sankey cannot draw it. The region pins are not political centroids — each sits on that region's hydrological high ground, so Montana's is Triple Divide Peak and Alberta's is Snow Dome on the Columbia Icefield.
 
+**A "Next region" link** at the foot of every region page walks through all six in turn and wraps back to Colorado, so a reader doesn't have to return to the map between them. It opens the next region on its first tab.
+
 **A search box** above the map. Type a river ("Snake"), the state you live in ("Kansas" finds the Arkansas River, because the index knows KS is Kansas), a compact year ("1922"), a reservoir ("Blue Mesa"), or a term ("acre-foot"), and the result takes you straight to the right region *and the right tab*. Enter picks the top hit.
 
 **Rivers colored by where they end up.** Every river in the "Where It Goes" diagram is drawn in its destination basin's color, so a blue line means the Pacific whether you're looking at Idaho's rivers, Colorado's ledger, or the whole continent — one visual language across the tool. Montana's diagram makes its three-oceans claim visible at a glance: two blue lines, three green. A faint dashed current drifts downstream along each river (purely decorative, and switched off entirely for anyone who has reduced motion turned on).

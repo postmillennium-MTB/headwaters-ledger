@@ -300,6 +300,10 @@
   .back:hover{background:var(--card)}
   .back:focus-visible{outline:3px solid var(--river);outline-offset:2px}
 
+  /* The link at the foot of a region page: the .back pill, as a real link, on the far side. */
+  .next-region{display:flex;justify-content:flex-end;margin-top:22px}
+  .next-region .back{margin-bottom:0;text-decoration:none}
+
   /* MAP */
   .map-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 10px 6px;box-shadow:var(--shadow)}
   svg{width:100%;height:auto;display:block}
@@ -4939,6 +4943,11 @@
     var activeIdx = 0;
     TABS.forEach(function(t, i){ if (t.id === openTab) activeIdx = i; });
 
+    /* Regions in STATES order, the same order as the home list and the compare table, wrapping from
+       the last back to the first. A real link, so the hash router and browser Back handle it. */
+    var keys = Object.keys(STATES);
+    var nextKey = keys[(keys.indexOf(key) + 1) % keys.length];
+
     var html =
       '<button class="back" id="backBtn" type="button">\u2190 Back to the map</button>' +
       '<h1>' + st.title + '</h1>' +
@@ -4959,7 +4968,10 @@
       TABS.map(function(t, i){
         return '<section class="panel' + (i === activeIdx ? ' active' : '') + '" id="panel-' + t.id + '"' +
           ' role="tabpanel" aria-labelledby="tab-' + t.id + '">' + t.render(st) + '</section>';
-      }).join('');
+      }).join('') +
+      '<nav class="next-region" aria-label="Next region">' +
+        '<a class="back" href="#' + nextKey + '">Next region: ' + STATES[nextKey].name + ' \u2192</a>' +
+      '</nav>';
 
     app.innerHTML = html;
 
