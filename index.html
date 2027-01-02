@@ -689,7 +689,7 @@
 
   /* RESERVOIR BUILD-YEAR STRIP PLOT */
   /* One row per region, one dot per reservoir, on a shared year axis. The point of the chart is
-     the vertical alignment: nearly every dot lands inside one 30-year federal dam-building window,
+     the vertical alignment: most dots land inside one 30-year mid-century dam-building window,
      which is a claim the card already made in prose and never showed. */
   .strip{width:100%;height:auto;display:block;margin-top:6px}
   .strip-row-label{fill:var(--ink-soft);font-family:var(--font-mono)}
@@ -1117,7 +1117,7 @@
   </div>
   <footer>
     <h2>Data notes &amp; confidence</h2>
-    <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket and its August 2026 Record of Decision; Minute 334 from the International Boundary and Water Commission's announcement; lawsuit dates from the State of Nevada, the Central Arizona Project and news coverage. Columbia River Treaty status from the U.S. State Department and Province of B.C.</p>
+    <p><b>Solid:</b> compact parties, dates, and allocation terms come from compact texts, state engineer offices, and the Bureau of Reclamation and State Department dockets. Colorado River 2026 process dates from Reclamation's Post-2026 NEPA docket and its August 2026 Record of Decision; Minute 334 from the International Boundary and Water Commission's announcement; lawsuit dates from the State of Nevada, the Central Arizona Project and news coverage. Columbia River Treaty status from the U.S. State Department and Province of B.C. Reservoir figures: U.S. states list total capacity, from Wikipedia and dam operators (checked August 2026); British Columbia and Alberta list usable storage from BC Hydro, a B.C. Supreme Court judgment and Alberta’s reservoir table, converted to acre-feet and rounded, with most completion years from Wikipedia (checked January 2027).</p>
     <p><b>Estimates (†):</b> flow averages, aquifer-volume comparisons, and "longest undammed river" style superlatives are widely cited figures that vary by source and measurement method. Percentage splits within tributary compacts are summarized, not quoted. The flow charts are rough proportions assembled from state and provincial water plans plus long-term gauge averages, rounded to whole percents — reliable as shares, not as gauge readings, and annual totals swing enormously between wet and dry years.</p>
     <p><b>Not legal advice:</b> built by a trail advocate, not a water attorney. The Law of the River keeps actual water attorneys extremely busy.</p>
     <!-- Filled from the SOURCES registry. -->
@@ -1215,6 +1215,9 @@
                                  An optional crisis.board replaces the countdown cards once every target has passed.
        stakes{sub, items[{d,h,p}]}   ONLY for type:'stakes' regions
        reservoirs[]              {name, river, yearBuilt, capacityAF, note?} for the Reservoirs tab (empty array is fine)
+       capacityBasis             omit when capacityAF is total capacity; 'usable' when it is live storage, which
+                                 changes the labels so the two are never read as the same measure
+       reservoirNote             optional line under the tab's headline numbers
        quiz[]                    {q, opts[], a (index of correct option), why}
   */
   var STATES = {
@@ -1369,7 +1372,7 @@
         sliderMin:8, sliderMax:20, sliderStep:0.1, sliderDefault:12.4,
         recentAvgNote:'The 21st-century average has run roughly 12\u201313 MAF\u2020. The 1922 negotiators assumed closer to 16.5+. Nobody\u2019s water right is fake \u2014 there\u2019s just more paper than water.'
       },
-      /* Stubbed for Colorado to prove the pattern; the other five regions start with an empty array.
+      /* Total (design/gross) capacity here and in the other U.S. states.
          Source: Wikipedia "List of largest reservoirs in Colorado" + individual dam pages / operator sites, checked Aug 2026. */
       reservoirs:[
         {name:'Blue Mesa Reservoir', river:'Gunnison River', yearBuilt:1966, capacityAF:940700, note:'Colorado\u2019s largest reservoir entirely within the state'},
@@ -1732,7 +1735,22 @@
            p:'Facing pressure from Montana, Glacier National Park, and conservation groups on both sides, BC chose to legislate a permanent ban rather than litigate \u2014 a rare case on this whole map where a transboundary water fight ended in agreement instead of a Supreme Court docket.'}
         ]
       },
-      reservoirs:[],  // stub \u2014 same shape as STATES.co.reservoirs, not yet populated
+      /* Usable (live) storage, NOT total capacity like the four U.S. states: it is the measure
+         published for every reservoir here. Read 2 January 2027. Storage: BC Hydro's Columbia
+         operations summary and Peace Project Water Use Plan; Saik'uz v. Rio Tinto Alcan, 2022
+         BCSC 15 (Nechako). Years: the Peace plan and that judgment for the Bennett and Kenney
+         dams, Wikipedia's dam pages for the rest. 1 acre-foot = 1,233.48 cubic metres, rounded
+         to the nearest thousand. */
+      capacityBasis:'usable',
+      reservoirNote:'These are <b>usable</b> storage figures, the water that can actually be drawn down. The four U.S. states list total capacity, so don\u2019t compare the combined totals across the border. Williston, for one, holds about 74 cubic kilometres in all and about 39 of them are usable.',
+      reservoirs:[
+        {name:'Williston Reservoir', river:'Peace River', yearBuilt:1967, capacityAF:32000000, note:'BC Hydro\u2019s largest storage reservoir, behind the W.A.C. Bennett Dam'},
+        {name:'Kinbasket Reservoir', river:'Columbia River', yearBuilt:1973, capacityAF:12000000, note:'Behind Mica Dam. 7 million of it is Columbia River Treaty storage and 5 million is not'},
+        {name:'Arrow Lakes Reservoir', river:'Columbia River', yearBuilt:1968, capacityAF:7100000, note:'Behind Hugh Keenleyside Dam, one of the three Treaty dams'},
+        {name:'Nechako Reservoir', river:'Nechako River', yearBuilt:1952, capacityAF:5756000, note:'Rio Tinto\u2019s Kenney Dam; most of the water leaves west through a 16 km tunnel to the Kemano powerhouse'},
+        {name:'Revelstoke Reservoir', river:'Columbia River', yearBuilt:1984, capacityAF:1500000},
+        {name:'Duncan Reservoir', river:'Duncan River', yearBuilt:1967, capacityAF:1400000, note:'A Treaty dam, upstream of Kootenay Lake'}
+      ],
       quiz:[
         {q:'How does BC\u2019s water-sharing system differ from the American states on this map?',
          opts:['It has more interstate-style compacts','It has almost no interprovincial compacts \u2014 its water diplomacy happens internationally instead','It has no rivers crossing borders','Its rivers are all controlled by Ottawa'], a:1,
@@ -1812,7 +1830,22 @@
            p:'The same aging St. Mary/Milk delivery infrastructure that failed on Montana\u2019s Hi-Line in 2024 runs through Alberta too \u2014 a reminder that century-old international plumbing doesn\u2019t stop being fragile just because it crosses a border.'}
         ]
       },
-      reservoirs:[],  // stub \u2014 same shape as STATES.co.reservoirs, not yet populated
+      /* Usable (live) storage, NOT total capacity like the four U.S. states. Which reservoirs:
+         every one above 200,000 cubic decametres in Alberta's Provincial Reservoir Storage
+         Summary table (read 2 January 2027), whose maximums are the storage figures below,
+         divided by 1.23348 cubic decametres per acre-foot and rounded to the nearest thousand.
+         Years: Alberta's McGregor fact sheet; Wikipedia's dam and lake pages for the rest. */
+      capacityBasis:'usable',
+      reservoirNote:'These are <b>usable</b> storage figures from the province\u2019s reservoir table, covering each reservoir in it above about 162,000 acre-feet. The four U.S. states list total capacity, so don\u2019t compare the combined totals across the border.',
+      reservoirs:[
+        {name:'Abraham Lake', river:'North Saskatchewan River', yearBuilt:1972, capacityAF:1143000, note:'Behind the Bighorn Dam; Alberta\u2019s largest reservoir'},
+        {name:'Oldman Reservoir', river:'Oldman River', yearBuilt:1991, capacityAF:401000, note:'Built over opposition from some members of the Piikani Nation'},
+        {name:'Brazeau Reservoir', river:'Brazeau River', yearBuilt:1963, capacityAF:394000},
+        {name:'St. Mary Reservoir', river:'St. Mary River', yearBuilt:1951, capacityAF:299000, note:'On a river shared with Montana under the 1909 Boundary Waters Treaty'},
+        {name:'McGregor Lake', river:'Bow River water, by canal', yearBuilt:1920, capacityAF:296000, note:'Off-stream irrigation storage'},
+        {name:'Lake Minnewanka', river:'Cascade River', yearBuilt:1941, capacityAF:180000, note:'In Banff National Park; the 1941 dam raised an older lake by about 30 metres'},
+        {name:'Gleniffer Reservoir', river:'Red Deer River', yearBuilt:1983, capacityAF:165000, note:'Behind the Dickson Dam'}
+      ],
       quiz:[
         {q:'What must Alberta guarantee Saskatchewan every year?',
          opts:['Nothing \u2014 Alberta owns all its water','At least 50% of the natural flow of eastward rivers','25% of groundwater reserves','A fixed volume regardless of drought'], a:1,
@@ -2197,6 +2230,18 @@
        url:'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12300000?f=html'},
       {label:'USGS gauge 12355000, Flathead at Flathead, B.C.',
        url:'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12355000?f=html'}
+    ]},
+    {group:'B.C. and Alberta reservoirs', links:[
+      {label:'BC Hydro: Columbia operations summary, 2018 (PDF)',
+       url:'https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/community/columbia-river-operations-summary.pdf'},
+      {label:'BC Hydro: Peace Project Water Use Plan (PDF)',
+       url:'https://ceaa-acee.gc.ca/050/documents/p63919/97604E.pdf'},
+      {label:'Saik\u2019uz v. Rio Tinto Alcan, 2022 BCSC 15: Nechako Reservoir (PDF)',
+       url:'https://caid.ca/SaikDec2022BCSC15.pdf'},
+      {label:'Alberta: provincial reservoir storage table (PDF, 4 MB)',
+       url:'https://rivers.alberta.ca/forecasting/data/reports/Res_storage.pdf'},
+      {label:'Alberta: McGregor Reservoir fact sheet (PDF)',
+       url:'https://open.alberta.ca/dataset/670c2430-a001-43fc-a6d7-3bb40f9c42c6/resource/3de60fc4-e278-4eb9-bc03-483376f083ce/download/trans-mcgregor-reservoir-erosion-protection-fact-sheet-2022-07.pdf'}
     ]}
   ];
 
@@ -2409,10 +2454,13 @@
     /* Bars of average age were replaced by a strip plot of build years. The average was the summary
        of the story; the strip plot IS the story \u2014 you can see the window rather than be told about it. */
     var regions = items.map(function(x){ return {name:x.st.name, list:x.st.reservoirs}; });
+    var win = peakBuildWindow(regions.reduce(function(a,r){
+      return a.concat(r.list.map(function(v){ return v.yearBuilt; }));
+    }, []));
     return '<div class="essay-card static">' +
       '<span class="etag">Data note</span>' +
       '<h2>The West\u2019s Water Infrastructure Is Getting Old</h2>' +
-      '<p>Every dot is one of the ' + count + ' major reservoirs tracked so far, placed on the year it was built. They average <b>' + overallAvg + ' years old</b>, and they bunch: the West did not build its storage steadily, it built almost all of it inside one federal window and has been living off it since. Open a region\u2019s Reservoirs tab for the full list.</p>' +
+      '<p>Every dot is one of the ' + count + ' major reservoirs tracked so far, placed on the year it was built. They average <b>' + overallAvg + ' years old</b>, and they bunch: ' + win.n + ' of the ' + count + ' went in between ' + win.start + ' and ' + (win.start + DAM_WINDOW_YEARS) + '. The West did not build its storage steadily; it has been living off one burst of dam-building since. Open a region\u2019s Reservoirs tab for the full list.</p>' +
       reservoirStripSvg(regions, STRIP_DESK) + reservoirStripSvg(regions, STRIP_MOB) +
     '</div>';
   }
@@ -4786,12 +4834,13 @@
     var list = st.reservoirs || [];
     if (!list.length){
       return '<h2>Reservoirs</h2><p class="sub">Storage data for ' + st.name + ' hasn\u2019t been added yet.</p>' +
-        '<div class="cards"><div class="card"><h3>Coming soon</h3><p>' + st.name + '\u2019s major reservoirs aren\u2019t in the Ledger yet \u2014 the other four U.S. states show the pattern this will follow.</p></div></div>';
+        '<div class="cards"><div class="card"><h3>Coming soon</h3><p>' + st.name + '\u2019s major reservoirs aren\u2019t in the Ledger yet \u2014 other regions show the pattern this will follow.</p></div></div>';
     }
     var thisYear = new Date().getFullYear();
     var sum = reservoirSummary(list);
     /* Lead with average age, not reservoir count \u2014 that's the story this data actually tells:
-       most of the West's biggest reservoirs date to a 30-year federal dam-building window. */
+       most of the West's biggest reservoirs date to one 30-year mid-century dam-building window. */
+    var usable = st.capacityBasis === 'usable';
     var html = '<h2>Reservoirs</h2>' +
       '<p class="sub">' + sum.count + ' major reservoirs in ' + st.name + ', built ' + sum.minYr + '\u2013' + sum.maxYr + '.</p>' +
       '<div class="count blue" style="max-width:340px;margin-bottom:16px">' +
@@ -4801,14 +4850,15 @@
       '<div class="stat-strip">' +
         '<div class="stat"><div class="n">' + sum.count + '</div><div class="l">major reservoirs tracked</div></div>' +
         '<div class="stat"><div class="n">' + sum.minYr + '\u2013' + sum.maxYr + '</div><div class="l">built, oldest to newest</div></div>' +
-        '<div class="stat"><div class="n">' + (sum.totalAF / 1e6).toFixed(2) + 'M</div><div class="l">combined capacity, acre-feet</div></div>' +
-      '</div><div class="cards" style="margin-top:14px">';
+        '<div class="stat"><div class="n">' + (sum.totalAF / 1e6).toFixed(2) + 'M</div><div class="l">combined ' + (usable ? 'usable storage' : 'capacity') + ', acre-feet</div></div>' +
+      '</div>' + (st.reservoirNote ? '<p class="pie-note">' + st.reservoirNote + '</p>' : '') +
+      '<div class="cards" style="margin-top:14px">';
     list.forEach(function(r){
       /* name/river/note are copied in from Wikipedia and operator sites, not hand-authored like the rest of
          the tool's prose \u2014 escaped so a stray '&' or '<' in a future paste can't break the page. */
       html += '<div class="card"><div class="yr">BUILT ' + r.yearBuilt + ' \u00b7 ' + (thisYear - r.yearBuilt) + ' YRS OLD</div><h3>' + escapeHtml(r.name) + '</h3>' +
         '<div class="chips"><span class="chip">' + escapeHtml(r.river) + '</span></div>' +
-        '<p>' + Math.round(r.capacityAF).toLocaleString() + ' acre-feet capacity' + (r.note ? ' \u2014 ' + escapeHtml(r.note) : '') + '</p></div>';
+        '<p>' + Math.round(r.capacityAF).toLocaleString() + ' acre-feet ' + (usable ? 'of usable storage' : 'capacity') + (r.note ? ' \u2014 ' + escapeHtml(r.note) : '') + '</p></div>';
     });
     html += '</div>';
     return html;
